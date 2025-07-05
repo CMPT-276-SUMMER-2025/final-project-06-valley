@@ -4,4 +4,4 @@ Nomalyze
 
 Nicholas Cho, Rio Maruyama, Mohid Rashid, David Xia
 
-A fitness and health tracking website that allows users to track their workouts and the nutritional content in their meals.
+A health and nutrition tracking website that allows users to track their meals and the nutritional content in their meals.
