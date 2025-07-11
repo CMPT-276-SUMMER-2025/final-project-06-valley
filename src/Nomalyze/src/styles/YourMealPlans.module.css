@@ -1,10 +1,12 @@
 
 body {
     background-color: #F8FFE5;
+    margin-left: 20px;
 }
 
 .title {
     color: #0DB58A;
     font-family: 'Gabarito';
     font-weight: 600;
+    font-size: 70px;
 }
