@@ -9,7 +9,7 @@ export default function YourMealPlans () {
     return (
         <div>
             <h1 className={styles.title}>Your Meal Plans</h1>
-            <button type="button" onClick={() => setShow(true)}>Create a Meal Plan</button>
+            <button className={styles.button} type="button" onClick={() => setShow(true)}>Create a Meal Plan</button>
             <CreateMealButton trigger={show} onClose={() => setShow(false)}/>
         </div>
         
