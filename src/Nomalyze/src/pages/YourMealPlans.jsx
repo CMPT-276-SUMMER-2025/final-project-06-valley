@@ -1,4 +1,9 @@
-import style from "../styles/YourMealPlans.module.css"
+import styles from "../styles/YourMealPlans.module.css"
 
-function YourMealPlans () {
+export default function YourMealPlans () {
+    return (
+        <div className={styles.bg}>
+            <h1 className={styles.title}>Your Meal Plans</h1>
+        </div>
+    )
 }
