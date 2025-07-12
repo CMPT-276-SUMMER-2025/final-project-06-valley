@@ -1,8 +1,7 @@
 
 body {
     background-color: #F8FFE5;
-    margin: 20px;
-    margin: 0 10%;
+
 }
 
 .title {
@@ -10,7 +9,7 @@ body {
     font-family: 'Gabarito';
     font-weight: 600;
     font-size: 70px;
-    margin: 0;
+    margin-right: 10%;
 }
 
 .biocontainer {
@@ -30,6 +29,7 @@ body {
     gap: 20px;
     flex-direction: row;
     flex-wrap: wrap;
+    justify-content: center;
 }
 
 @media (max-width: 500px) {
