@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { useState } from "react"
 import styles from "../styles/MealPlanLanding.module.css"
 import CreateMealPlan from "../components/CreateMealPlanButton"
@@ -9,6 +9,9 @@ import YourMealPlans from "./YourMealPlans"
 export default function MealPLanMain () {
 
     const [show, setShow] = useState(false);
+    const navigate = useNavigate();
+
+    console.log("popup visible?", show)
 
     return (
         <div>
@@ -32,7 +35,7 @@ export default function MealPLanMain () {
                     <img className={styles.image} src={NewMealPic} alt="View Meal Plan button"></img>
                 </button>
 
-                <CreateMealPlan trigger={show} onClose={() => setShow(false)}/>
+                <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/mealplan/${encodeURIComponent(name)}`);}}/>
                 
             </div>
         </div>
