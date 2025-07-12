@@ -1,0 +1,19 @@
+html, body {
+    margin: 0;
+    padding: 0;
+}
+.top {
+    margin: 0;
+    padding: 0;
+    background-color: #0DB58A;
+    height: 25vh;
+}
+.title {
+    margin: 0;
+    padding-left: 50px;
+    padding-top: 50px;
+    color: #F8FFE5;
+    font-family: "Gabarito";
+    font-size: 70px;
+    font-weight: 600;
+}

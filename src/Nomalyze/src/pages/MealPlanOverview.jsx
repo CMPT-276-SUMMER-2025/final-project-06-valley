@@ -7,7 +7,18 @@ export default function MealPlanOverview () {
 
     return (
         <div>
-            <h1>{name}</h1>
+            <div className={styles.top}>
+                <h1 className={styles.title}>{name}</h1>
+            </div>
+            <div className={styles.days}>
+                <button>Sunday</button>
+                <button>Monday</button>
+                <button>Tuesday</button>
+                <button>Wednesday</button>
+                <button>Thursday</button>
+                <button>Friday</button>
+                <button>Saturday</button>
+            </div>
         </div>
     )
 }
