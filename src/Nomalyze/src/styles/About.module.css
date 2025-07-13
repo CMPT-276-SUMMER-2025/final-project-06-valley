@@ -1,0 +1,89 @@
+*
+{
+    margin : 0;
+}
+
+#About
+{
+    margin : 0;
+    padding : 0;
+}
+
+#About1
+{
+    background-color: #F8FFE5;
+    width : 100%;
+    font-family : Gabarito;
+    padding : 70px 0px 120px 0px;
+    margin : 0;
+    min-width: 1200px;
+}
+
+#memberList
+{
+    display : flex;
+    justify-content: space-between;
+    width : 1000px;
+    margin : auto;
+    margin-top: 60px;
+
+}
+
+#aboutTitle
+{
+    color : #0DB58A;
+    font-weight: bolder;
+    margin-left : 100px;
+    font-size: 50px;
+    margin-bottom : 30px;
+}
+
+#members
+{
+    color: #31313D;
+    font-weight: bolder;
+    margin-left: 100px;
+    font-size : 30px;
+}
+
+#About2
+{
+    font-family : Gabarito;
+    width : 100%;
+    background-color: #0DB58A;
+    margin : 0;
+    color: #F8FFE5;
+    display : flex;
+    justify-content: space-between;
+    padding: 70px 0px 0px 0px;
+    min-width : 1200px;
+}
+
+#About2 p
+{
+    white-space: pre-line;
+    width : 600px;
+    margin : 40px;
+    margin-bottom: 0px;
+    font-size: larger;
+}
+
+#About2 p div
+{
+    font-weight: bolder;
+}
+
+#About2 img
+{
+    width : 500px;
+    object-fit: contain;
+    margin : 60px;
+    margin-left: 20px;
+    margin-bottom : 0px;
+}
+
+#About2 h2
+{
+    font-size: 30px;
+    margin : 60px;
+}
