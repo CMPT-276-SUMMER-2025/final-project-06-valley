@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Button } from "../src/components/Button.jsx"
 
 function App() {
   const [count, setCount] = useState(0)
@@ -6,9 +7,13 @@ function App() {
   return (
     <>
       <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
+        <Button 
+        text="hello" 
+        bvariant = "green" 
+        tvariant = "textStyle1"
+        arrow = {false}
+        onClick={() => {}}
+        />
         <p>
           Edit <code>src/App.jsx</code> and save to test HMR
         </p>
