@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "../styles/CreateMealPlanButton.module.css"
 import {useState} from "react"
-import Button from "./Button.jsx"
+import {Button} from "./Button.jsx"
 
 //pop up for naming the meal plan 
 export default function CreateMealPlan({trigger, onClose, onDone}) {
@@ -34,7 +34,7 @@ export default function CreateMealPlan({trigger, onClose, onDone}) {
             
                 <div className={styles.buttoncontainer}>
                     <Button text="Done" bvariant="darkGreen" tvariant="textStyle1" arrow={false} onClick={handleSubmit}/>
-                    <Button text="Done" bvariant="darkGreen" tvariant="textStyle1" arrow={false} onClick={onClose}/>
+                    <Button text="Cancel" bvariant="darkGreen" tvariant="textStyle1" arrow={false} onClick={onClose}/>
                 </div>
             </div>
         </div>
