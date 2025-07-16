@@ -19,6 +19,10 @@ export function Button({text, bvariant = "green", tvariant="textStyle1", arrow=f
         },
 
         darkGreen: {
+            backgroundColor: "#0A8465"
+        },
+
+        darkerGreen: {
             backgroundColor: "#243F30"
         },
 
