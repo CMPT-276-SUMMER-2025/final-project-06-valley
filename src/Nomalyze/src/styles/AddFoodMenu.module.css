@@ -1,0 +1,61 @@
+
+.top {
+    margin: 0;
+    padding: 0;
+    width: 40vw;
+    min-width: 400px;
+    height: 50vh;
+    background-color: #0DB58A;
+}
+
+.topRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 50px;
+    margin-right: 5%;
+}
+
+.exit {
+    all: unset;
+    
+}
+
+.exitImage {
+    width: 20px;
+}
+
+.header {
+    margin: 0;
+    padding-left: 40px;
+    font-family: "Gabarito";
+    color: #F8FFE5;
+    font-weight: 600;
+}
+
+.searchContainer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 85%;
+    padding: 5px;
+    margin-left: 40px;
+    margin-top: 30px;
+    border-radius: 15px;
+    background-color: #F8FFE5;
+
+}
+
+.image {
+    width: 16px;
+    margin-left: 5px;
+}
+
+.searchbar {
+    all: unset;
+    font-family: "Gabarito";
+}
+
+.searchbar::placeholder {
+    color: #0A8465
+}
