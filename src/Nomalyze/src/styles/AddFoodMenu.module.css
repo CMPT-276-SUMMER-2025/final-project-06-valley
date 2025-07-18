@@ -13,7 +13,7 @@
     justify-content: space-between;
     align-items: center;
     padding-top: 50px;
-    margin-right: 5%;
+    margin-right: 4.5%;
 }
 
 .exit {
@@ -40,6 +40,7 @@
     width: 85%;
     padding: 5px;
     margin-left: 40px;
+    margin-right: 4%;
     margin-top: 30px;
     border-radius: 15px;
     background-color: #F8FFE5;
