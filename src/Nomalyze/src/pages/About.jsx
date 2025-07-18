@@ -20,11 +20,13 @@ export default function AboutPage()
             </div>
 
             <div id={styles.About2}>
-                <div>
-                    <h2>Why did we make this application?</h2>
-                    <p>Our project started with a simple question: <div>How can technology be used to improve how people take care of their diet?</div> <br></br> {Why}</p>
+                <div id={styles.About2Content}>
+                    <div>
+                        <h2>Why did we make this application?</h2>
+                        <p>Our project started with a simple question: <div>How can technology be used to improve how people take care of their diet?</div> <br></br> {Why}</p>
+                    </div>
+                    <img src={people} alt="Two people talking to each other with speech bubbles that have question marks in them. They seem confused"></img>
                 </div>
-                <img src={people} alt="Two people talking to each other with speech bubbles that have question marks in them. They seem confused"></img>
             </div>
 
         </>
