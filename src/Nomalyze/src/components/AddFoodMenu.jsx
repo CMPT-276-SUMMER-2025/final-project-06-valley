@@ -1,9 +1,9 @@
 import styles from "../styles/AddFoodMenu.module.css"
 import {useState} from "react"
-import SearchBar from "../assets/AddFoodMenu/SearchBar.png"
 import exitButton from "../assets/AddFoodMenu/exit.png"
 import MyMealButton  from "../assets/AddFoodMenu/MyMeals.png"
 import BarcodeButton from "..//assets/AddFoodMenu/Barcode.png"
+import SearchBar from "./SearchBar.jsx"
 
 export default function AddFoodMenu () {
 
@@ -17,9 +17,8 @@ export default function AddFoodMenu () {
                     </button>
                 </div>
 
-                <div className={styles.searchContainer}>  
-                    <img className={styles.image} src={SearchBar} alt="search bar magnifying glass"/>
-                    <input className={styles.searchbar} placeholder="Search for a food" />
+                <div>  
+                    <SearchBar/>
                 </div>  
 
                 <div className={styles.buttonimageContainer}>
