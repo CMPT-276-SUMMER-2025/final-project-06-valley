@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import styles from '../styles/Navbar.module.css';
+import logoGreen from '../assets/Navbar/logoGreen.png';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -14,7 +15,7 @@ const Navbar = () => {
         {/* Logo/Brand */}
         <div className={styles.navLogo}>
           <a href="/" className={styles.logoLink}>
-            Nomalyze
+            <img src={logoGreen} alt="Nomalyze Logo" className={styles.logoImg} />
           </a>
         </div>
 
