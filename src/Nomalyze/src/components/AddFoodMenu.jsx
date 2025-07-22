@@ -13,7 +13,9 @@ export default function AddFoodMenu () {
     const [imageURL, setImageURL] = useState(null);
     const [barcode, setBarcode] = useState("");
     const [product, setProduct] = useState(null);
-    const [error, setError] = useState("")
+    const [error, setError] = useState("");
+
+    const [showScanned, setShowScanned] = useState(false)
 
     const handleImageUpload = async (e) => {
         const file = e.target.files[0];
@@ -42,17 +44,20 @@ export default function AddFoodMenu () {
 
             if (data.status === 1) {
                 setProduct(data.product);
-                setError("")
+                setError("");
+                setShowScanned(true);
             }
 
             else {
                 setProduct(null);
-                setError("Product not found")
+                setError("Product not found");
+                setShowScanned(true);
             }
         }
         catch (error) {
             console.error("API error:", error)
             setError("Failed to fetch product data")
+            setShowScanned(true);
         }
     }
 
@@ -69,9 +74,12 @@ export default function AddFoodMenu () {
                 <div>  
                     <SearchBar/>
                 </div>  
-
-                <div className={styles.buttonimageContainer}>
+                
+                {showScanned && (
                     <div className={styles.ScannedFood}>
+                        <button className={styles.closeButton} onClick={() => setShowScanned(false)}>
+                            <img src={exitButton} alt="Exit button" className={styles.exitImage}/>
+                        </button>
                         {barcode && (
                         <p className={styles.barcodeText}>Scanned Barcode: {barcode}</p>
                         )}
@@ -88,7 +96,11 @@ export default function AddFoodMenu () {
                                 <p>Allergens: {product.allergens || "None listed" } </p>
                             </div>
                         )}
-                    </div>
+                    </div>    
+                )}  
+
+                <div className={styles.buttonimageContainer}>
+                    
                     <button className={styles.button}><img className={styles.buttonimage} src={MyMealButton} alt="My Meals Button"/></button>
                     <button className={styles.button} onClick={() => document.getElementById('barcode-file-input').click()}>
                         <img className={styles.buttonimage} src={BarcodeButton} alt="Scan a Barcode Button"/> 
@@ -96,7 +108,7 @@ export default function AddFoodMenu () {
 
                     <input type="file" accept="image/*" onChange={handleImageUpload} style={{display: 'none'}} id="barcode-file-input">
                     </input>                  
-                </div>      
+                </div>
             </div>
             
             <div className={styles.bottom}>

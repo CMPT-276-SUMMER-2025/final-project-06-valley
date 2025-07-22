@@ -32,34 +32,6 @@
     font-weight: 600;
 }
 
-.searchContainer {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 85%;
-    padding: 5px;
-    margin-left: 40px;
-    margin-right: 4%;
-    margin-top: 30px;
-    border-radius: 15px;
-    background-color: #F8FFE5;
-
-}
-
-.image {
-    width: 16px;
-    margin-left: 5px;
-}
-
-.searchbar {
-    all: unset;
-    font-family: "Gabarito";
-}
-
-.searchbar::placeholder {
-    color: #0A8465
-}
-
 .buttonimageContainer {
     display: flex;
     flex-direction: row;
@@ -70,6 +42,11 @@
     padding-top: 30px;
     padding-bottom: 30px;
     gap: 10px;
+}
+
+.ScannedFood {
+    position: fixed;
+    margin-left: 40px;
 }
 
 .button {
