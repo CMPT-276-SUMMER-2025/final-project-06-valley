@@ -1,0 +1,64 @@
+import React from 'react';
+import styles from '../styles/Home.module.css'
+import heroGuy from '/src/assets/Home/heroGuy.png';
+import whiteLogo from '/src/assets/Home/whiteLogo.png';
+import createMealPlanCard from '/src/assets/Home/createMealPlanCard.png';
+import scanBarcodeCard from '/src/assets/Home/scanBarcodeCard.png';
+import viewMacroCard from '/src/assets/Home/viewMacroCard.png';
+
+
+function Home(){
+    return (
+        <div className={styles.app}>
+            {/* Hero section */}
+            <section className={styles.hero}>
+                <div className={styles.heroText}>
+                    <h1>nomalyze</h1>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit officia dolorum qui, minus officiis iure ratione quae eum totam provident voluptatum corrupti blanditiis eos numquam aliquam corporis veniam suscipit amet.</p>
+                    <div className={styles.buttons}>
+                        {/* Place get started and learn more buttons here later */}
+                    </div>
+                </div>
+                <div className={styles.heroImg}>
+                    <img src={heroGuy} alt="Man lifting weights with dumbbells in hand and a barbell on the ground"/>
+                </div>
+            </section>
+
+            {/* Banner section */}
+            <section className={styles.banner}>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aliquam perferendis iure mollitia explicabo esse hic. Quas et animi temporibus est dicta, corrupti odit non vitae. Ipsam accusamus numquam eos cupiditate?</p>
+                <div className={styles.logoInline}>
+                    <img src={whiteLogo} alt="white Nomalyze logo" />
+                </div>
+            </section>
+
+            {/* Meal plans section */}
+            <section className={styles.mealPlans}>
+                <div className={styles.mealPlansHeader}>
+                    <h2>Meal Plans</h2>
+                    <button className={styles.primaryBtn}>Create a Meal Plan</button>
+                </div>
+                <p className={styles.mealPlansDesc}>
+                Lorem ipsum dolor sit amet consectetur. Malesuada risus dignissim sit
+                ipsum sodales nunc neque. Ipsum urna praesent libero nisl id lacus
+                auctor elementum dolor.
+                </p>
+
+                <div className={styles.cards}>
+                    <div className={styles.card}>
+                        <img src={createMealPlanCard} alt="Meal Containers" />
+                    </div>
+                    <div className={styles.card}>
+                        <img src={scanBarcodeCard} alt="Barcode scanner" />
+                    </div>
+                    <div className={styles.card}>
+                        <img src={viewMacroCard} alt="Person eating" />
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    );
+}
+
+export default Home
