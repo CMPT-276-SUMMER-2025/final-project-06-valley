@@ -89,22 +89,28 @@
 .mealPlansHeader h2 {
   font-size: 2rem;
   color: #0DB58A;
-  margin-left: 2.7rem;
 }
 
 .mealPlansDesc {
-  margin: 1rem auto 3rem auto;
   max-width: 700px;
   color: #555;
+  text-align: left;
 }
 
+/* features cards section */
 .cards {
   display: flex;
-  gap: 2rem;
-  justify-content: center;
+  justify-content: center;  
+  gap: 2rem;                
   margin-top: 2rem;
+  width: 100%;             
 }
 
-/* .card:hover {
-  transform: translateY(-5px);
-} */
+.card {
+  max-width: 25rem;        
+}
+
+.card img {
+  width: 100%;             
+}
+
