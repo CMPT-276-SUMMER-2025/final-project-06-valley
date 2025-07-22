@@ -10,6 +10,10 @@ import {BrowserMultiFormatReader} from '@zxing/library'
 export default function AddFoodMenu () {
 
     const barcodeReader = new BrowserMultiFormatReader()
+    const [imageURL, setImageURL] = useState(null);
+    const [barcode, setBarcode] = useState("");
+    const [product, setProduct] = useState(null);
+    const [error, setError] = useState("")
 
     const handleImageUpload = async (e) => {
         const file = e.target.files[0];
@@ -23,6 +27,7 @@ export default function AddFoodMenu () {
                 const scannedCode = result.getText();
                 setBarcode(scannedCode);
                 fetchProduct(scannedCode);
+                console.log(`barcode is, ${scannedCode}`)
             })
             .catch((error) => {
                 console.error("Failed to decode barcode:", error)
@@ -32,7 +37,7 @@ export default function AddFoodMenu () {
 
     const fetchProduct = async (code) => {
         try {
-            const result = await fetch(`https://world.openfoodfacts.org/api/v0/product/${code}.json`)
+            const result = await fetch(`https://world.openfoodfacts.org/api/v0/product/${code}.json?lc=en`)
             const data = await result.json()
 
             if (data.status === 1) {
@@ -66,12 +71,31 @@ export default function AddFoodMenu () {
                 </div>  
 
                 <div className={styles.buttonimageContainer}>
+                    <div className={styles.ScannedFood}>
+                        {barcode && (
+                        <p className={styles.barcodeText}>Scanned Barcode: {barcode}</p>
+                        )}
+
+                        {error && (
+                            <p className={styles.errorText}> {error} </p>
+                        )}
+
+                        {product && (
+                            <div className={styles.productInfo}>
+                                <h1>{product.product_name}</h1>
+                                <p>Brand: {product.brand}</p>
+                                <p>Calories: {product.nutriments["energy-kcal"] }</p>
+                                <p>Allergens: {product.allergens || "None listed" } </p>
+                            </div>
+                        )}
+                    </div>
                     <button className={styles.button}><img className={styles.buttonimage} src={MyMealButton} alt="My Meals Button"/></button>
-                    <button className={styles.button} onClick={() => document.getElementById('barcode-file-input)').click()}>
+                    <button className={styles.button} onClick={() => document.getElementById('barcode-file-input').click()}>
                         <img className={styles.buttonimage} src={BarcodeButton} alt="Scan a Barcode Button"/> 
                     </button> 
 
-                    <input type="file" accept="image/*" onChange={handleImageUpload} style={{display: 'none'}} id="barcode-file-input"/>                  
+                    <input type="file" accept="image/*" onChange={handleImageUpload} style={{display: 'none'}} id="barcode-file-input">
+                    </input>                  
                 </div>      
             </div>
             
