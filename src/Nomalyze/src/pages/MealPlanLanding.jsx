@@ -5,6 +5,7 @@ import CreateMealPlan from "../components/CreateMealPlanButton"
 import ViewMealPic from "../assets/MealPlanLanding/ViewMealPlan.png"
 import NewMealPic from "../assets/MealPlanLanding/NewMealPlan.png"
 import YourMealPlans from "./YourMealPlans"
+import Navbar from "../components/Navbar"
 
 export default function MealPLanMain () {
 
@@ -15,6 +16,7 @@ export default function MealPLanMain () {
 
     return (
         <div>
+            <Navbar />
             <h1 className={styles.title}>Meal Plan</h1>
             <div className={styles.biocontainer}>
                 <p className={styles.bio}> 

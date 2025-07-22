@@ -1,7 +1,7 @@
 
 body {
     background-color: #F8FFE5;
-
+    padding-top: 90px; /* Account for sticky navbar */
 }
 
 .title {
