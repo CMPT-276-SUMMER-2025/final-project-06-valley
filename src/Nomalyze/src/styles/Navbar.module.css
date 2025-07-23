@@ -4,9 +4,8 @@
   top: 0;
   left: 0;
   right: 0;
-  background: rgba(255, 255, 255, 0.95);
+  background: #F8FFE5;
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   z-index: 1000;
   transition: all 0.3s ease;
 }
@@ -14,7 +13,7 @@
 .navContainer {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 100px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -22,27 +21,14 @@
 }
 
 /* Logo Styles */
-.navLogo {
-  flex-shrink: 0;
-}
+
 
 .logoImg {
-  height: 40px;
+  height: 50px;
   width: auto;
   display: block;
 }
 
-.logoLink {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #333;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.logoLink:hover {
-  color: #007bff;
-}
 
 /* Desktop Navigation */
 .navMenu {
@@ -52,8 +38,9 @@
 }
 
 .navLink {
-  color: #333;
+  color: #0DB58A;
   text-decoration: none;
+  font-family: 'Gabarito', sans-serif;
   font-weight: 500;
   padding: 0.5rem 1rem;
   border-radius: 6px;
@@ -61,26 +48,6 @@
   position: relative;
 }
 
-.navLink:hover {
-  color: #007bff;
-  background: rgba(0, 123, 255, 0.1);
-}
-
-.navLink::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background: #007bff;
-  transition: all 0.3s ease;
-  transform: translateX(-50%);
-}
-
-.navLink:hover::after {
-  width: 80%;
-}
 
 /* Responsive Design */
 @media (max-width: 768px) {

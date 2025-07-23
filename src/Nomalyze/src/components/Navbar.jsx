@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import styles from '../styles/Navbar.module.css';
 import logoGreen from '../assets/Navbar/logoGreen.png';
+import { Link } from 'react-router-dom';
+import { Button } from './Button';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,26 +14,17 @@ const Navbar = () => {
   return (
     <nav className={styles.navbar}>
       <div className={styles.navContainer}>
-        {/* Logo/Brand */}
         <div className={styles.navLogo}>
-          <a href="/" className={styles.logoLink}>
+          <Link to="/home" className={styles.logoLink}>
             <img src={logoGreen} alt="Nomalyze Logo" className={styles.logoImg} />
-          </a>
+          </Link>
         </div>
 
         <div className={styles.navMenu}>
-          <a href="/" className={styles.navLink}>
-            Home
-          </a>
-          <a href="/meal-plans" className={styles.navLink}>
-            Meal Plans
-          </a>
-          <a href="/create" className={styles.navLink}>
-            Create
-          </a>
-          <a href="/about" className={styles.navLink}>
-            About
-          </a>
+          <Link to="/about" className={`${styles.navLink} ${styles.aboutLink}`}>ABOUT US</Link>
+          <Link to="/meal-plan-landing" style={{ textDecoration: 'none' }}>
+            <Button text="MEAL PLANS" bvariant="green" tvariant="textStyle1" />
+          </Link>
         </div>
       </div>
     </nav>
