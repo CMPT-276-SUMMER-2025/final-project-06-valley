@@ -5,6 +5,7 @@ import whiteLogo from '/src/assets/Home/whiteLogo.png';
 import createMealPlanCard from '/src/assets/Home/createMealPlanCard.png';
 import scanBarcodeCard from '/src/assets/Home/scanBarcodeCard.png';
 import viewMacroCard from '/src/assets/Home/viewMacroCard.png';
+import InfoCard from '../components/InfoCard';
 
 
 function Home(){
@@ -39,22 +40,18 @@ function Home(){
                     <button className={styles.primaryBtn}>Create a Meal Plan</button>
                 </div>
                 <p className={styles.mealPlansDesc}>
-                Lorem ipsum dolor sit amet consectetur. Malesuada risus dignissim sit
-                ipsum sodales nunc neque. Ipsum urna praesent libero nisl id lacus
-                auctor elementum dolor.
+                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Magni nihil placeat laborum voluptatibus laboriosam architecto, eius debitis odit soluta, ipsam doloremque excepturi consequuntur officiis accusamus neque iure commodi quasi! Optio.
                 </p>
+                
 
-                <div className={styles.cards}>
-                    <div className={styles.card}>
-                        <img src={createMealPlanCard} alt="Meal Containers" />
-                    </div>
-                    <div className={styles.card}>
-                        <img src={scanBarcodeCard} alt="Barcode scanner" />
-                    </div>
-                    <div className={styles.card}>
-                        <img src={viewMacroCard} alt="Person eating" />
-                    </div>
+                <div className={styles.cards2}>
+                    <InfoCard title="Create Meal Plan" desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam expedita exercitationem a amet quibusdam doloremque vero ut dolor dolorem, dignissimos consequatur officia reprehenderit nisi porro? Sequi adipisci cumque repellendus tempora!" image={createMealPlanCard} alt="three food containers stacked on top of each other"/>
+
+                    <InfoCard title="Scan a Barcode" desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam expedita exercitationem a amet quibusdam doloremque vero ut dolor dolorem, dignissimos consequatur officia reprehenderit nisi porro? Sequi adipisci cumque repellendus tempora!" image={scanBarcodeCard} alt="a shopping basket with groceries and a barcode on the top left"/>
+
+                    <InfoCard title="View Your Macros" desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam expedita exercitationem a amet quibusdam doloremque vero ut dolor dolorem, dignissimos consequatur officia reprehenderit nisi porro? Sequi adipisci cumque repellendus tempora!" image={viewMacroCard} alt="A woman eating salad with a pie chart behind her"/>
                 </div>
+
             </section>
 
         </div>
