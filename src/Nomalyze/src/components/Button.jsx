@@ -62,3 +62,5 @@ export function Button({text, bvariant = "green", tvariant="textStyle1", arrow=f
         </button>
     );
 }
+
+export default Button

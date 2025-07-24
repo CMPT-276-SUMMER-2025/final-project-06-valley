@@ -52,7 +52,6 @@
   font-size: 1rem;
   cursor: pointer;
   transition: 0.3s;
-  margin-right: 2.75rem;
 }
 
 .primaryBtn:hover {
@@ -75,9 +74,9 @@
 
 /* Meal Plans Section */
 .mealPlans {
+  position: relative;
   padding: 4rem 8rem;
   background-color: #F8FFE5;
-  text-align: center;
 }
 
 .mealPlansHeader {
@@ -92,7 +91,8 @@
 }
 
 .mealPlansDesc {
-  max-width: 700px;
+  margin: 0 0 1rem 0;
+  max-width: 100%;
   color: #555;
   text-align: left;
 }
@@ -103,14 +103,12 @@
   justify-content: center;  
   gap: 2rem;                
   margin-top: 2rem;
-  width: 100%;             
 }
 
-.card {
-  max-width: 25rem;        
+.cards2{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  position: relative;
+  /* max-width: ; */
 }
-
-.card img {
-  width: 100%;             
-}
-
