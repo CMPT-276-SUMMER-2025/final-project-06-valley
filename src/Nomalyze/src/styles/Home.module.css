@@ -94,12 +94,14 @@
   margin: 0 0 1rem 0;
   max-width: 100%;
   color: #555;
+  text-align: left;
 }
 
+/* features cards section */
 .cards {
   display: flex;
-  gap: 2rem;
-  justify-content: center;
+  justify-content: center;  
+  gap: 2rem;                
   margin-top: 2rem;
 }
 
