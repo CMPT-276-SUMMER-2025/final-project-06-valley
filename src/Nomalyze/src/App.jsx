@@ -14,8 +14,6 @@ function App() {
         <Route path="/mealplan/:name" element={<MealPlanOverview/>}/>
       </Routes>
     </BrowserRouter>
-
-    <Home />
   )
 }
 
