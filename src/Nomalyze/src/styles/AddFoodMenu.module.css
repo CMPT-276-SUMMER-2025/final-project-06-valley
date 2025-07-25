@@ -1,0 +1,75 @@
+
+.top {
+    margin: 0;
+    padding: 0;
+    width: 40vw;
+    min-width: 400px;
+    background-color: #0DB58A;
+}
+
+.topRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 50px;
+    margin-right: 4.5%;
+}
+
+.exit {
+    all: unset;
+    
+}
+
+.exitImage {
+    width: 20px;
+}
+
+.header {
+    margin: 0;
+    padding-left: 40px;
+    font-family: "Gabarito";
+    color: #F8FFE5;
+    font-weight: 600;
+}
+
+.buttonimageContainer {
+    display: flex;
+    flex-direction: row;
+    margin-left: 40px;
+    margin-right: 4%;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    gap: 10px;
+}
+
+
+
+.button {
+    all: unset;
+    cursor: pointer;
+}
+
+.buttonimage {
+    width: 100%;
+}
+
+.bottom {
+    margin: 0;
+    padding: 0;
+    width: 40vw;
+    min-width: 400px;
+    height: 50vh;
+    background-color: #0A8465;
+}
+
+.subheader {
+    margin: 0;
+    padding-left: 40px;
+    padding-top: 25px;
+    font-family: "Gabarito";
+    color: #F8FFE5;
+    font-weight: 600;
+    font-size: 25px;
+}

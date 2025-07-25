@@ -1,0 +1,30 @@
+.ScannedFoodContainer {
+    position:fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.ScannedFood {
+    background-color: #0A8465;
+    width: 40vw;
+    min-width: 400px;
+}
+
+.closeButton {
+    all: unset;
+    cursor: pointer;
+}
+
+.exitImage {
+    width: 16px;
+    padding: 10px;
+    display: flex;
+}
+
+.productInfo {
+    font-family: "Gabarito";
+    color: #F8FFE5;
+    padding-left: 10px;
+}
