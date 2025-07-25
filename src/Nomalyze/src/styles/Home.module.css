@@ -1,0 +1,114 @@
+/* Global Container */
+.app {
+  background-color: #F8FFE5;
+  color: #333;
+  font-family: 'Gabarito', sans-serif;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4rem 8rem;
+  background-color: #F8FFE5;
+}
+
+.heroText {
+  max-width: 50%;
+}
+
+.heroText h1 {
+  font-size: 168px;
+  font-weight: 800;
+  color: #0DB58A;
+  margin-top: -8rem;
+  margin-bottom: 1rem;
+}
+
+.heroText p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  color: #444;
+}
+
+.heroButtons {
+  display: flex;
+  gap: 1rem;
+}
+
+.heroImage img {
+  width: 380px;
+  height: auto;
+}
+
+/* Buttons */
+.primaryBtn {
+  background-color: #0DB58A;
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.primaryBtn:hover {
+  background-color: #0aa078;
+}
+
+/* Banner Section */
+.banner {
+  background-color: #0DB58A;
+  text-align: center;
+  color: white;
+  padding: 2rem 1rem;
+}
+
+.bannerLogo {
+  margin-top: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Meal Plans Section */
+.mealPlans {
+  position: relative;
+  padding: 4rem 8rem;
+  background-color: #F8FFE5;
+}
+
+.mealPlansHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mealPlansHeader h2 {
+  font-size: 2rem;
+  color: #0DB58A;
+}
+
+.mealPlansDesc {
+  margin: 0 0 1rem 0;
+  max-width: 100%;
+  color: #555;
+  text-align: left;
+}
+
+/* features cards section */
+.cards {
+  display: flex;
+  justify-content: center;  
+  gap: 2rem;                
+  margin-top: 2rem;
+}
+
+.cards2{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  position: relative;
+  /* max-width: ; */
+}
