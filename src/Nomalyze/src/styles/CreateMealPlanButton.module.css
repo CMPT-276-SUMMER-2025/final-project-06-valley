@@ -1,0 +1,58 @@
+
+.popupoverlay {
+    display: flex;
+    position: fixed;
+    justify-content: center;
+    align-items: center;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background-color: rgba(0,0,0,0.2);
+}
+
+.popupcontainer {
+    background-color: #0DB58A;
+    padding: 0 30px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.header {
+    font-family: 'Gabarito';
+    color: #F8FFE5;
+}
+
+
+.input {
+    all: unset;
+    background-color: #F8FFE5;
+    margin-bottom: 20px;
+    font-size: 20px;
+    padding: 10px 20px;
+    font-family: 'Gabarito';
+    color: #0DB58A;
+    border-radius: 20px;
+}
+
+.buttoncontainer {
+    display: flex;
+    gap: 50px;
+    padding: 15px;
+
+}
+
+.button {
+    all: unset;
+    background-color: #0A8465;
+    padding: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    border-radius: 20px;
+    font-family: 'Gabarito';
+    color: #F8FFE5;
+    cursor:pointer;
+}

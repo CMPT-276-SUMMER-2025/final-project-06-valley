@@ -1,0 +1,61 @@
+.title {
+    color: #0DB58A;
+    font-family: 'Gabarito';
+    font-weight: 600;
+    font-size: 70px;
+    padding-left: 20px;
+}
+
+.container {
+    padding-left: 20px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.mealplancontainer {
+    width: 300px;
+    background-color: #0DB58A;
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.mealplan {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    text-decoration: none;
+    color: #F8FFE5;
+    font-family: 'Gabarito';
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.dots {
+    width: 18px;
+}
+
+.createplancontainer {
+    width: 300px;
+    background-color: #0DB58A;
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.createplan {
+    all: unset;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    text-decoration: none;
+    color: #F8FFE5;
+    font-family: 'Gabarito';
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.plus {
+    width: 18px;
+}
