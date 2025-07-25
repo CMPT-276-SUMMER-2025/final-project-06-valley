@@ -5,6 +5,7 @@ import MealPlanOverview from "./pages/MealPlanOverview"
 
 function App() {
   return (
+
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<MealPlanLanding/>}/>
@@ -12,6 +13,7 @@ function App() {
         <Route path="/mealplan/:name" element={<MealPlanOverview/>}/>
       </Routes>
     </BrowserRouter>
+
   )
 }
 
