@@ -43,4 +43,5 @@ export default function MealPLanMain () {
                 
             </div>
         </div>
-    )
+    );
+}
