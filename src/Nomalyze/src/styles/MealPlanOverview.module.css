@@ -1,4 +1,4 @@
-html, body {
+/* html, body {
     margin: 0;
     padding: 0;
 }
@@ -16,4 +16,80 @@ html, body {
     font-family: "Gabarito";
     font-size: 70px;
     font-weight: 600;
+} */
+
+.container {
+  padding: 20px;
+  background-color: #f8ffe5;
+  color: #333;
+  font-family: 'Gabarito', sans-serif;
+}
+
+/* Day selector container */
+.daySelector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #F8FFE5;
+  border: 2px solid #31313D;
+  width: fit-content; 
+  margin: 0 auto 20px auto; 
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Individual day buttons */
+.dayButton {
+  flex: 1;
+  min-width: 80px; 
+  padding: 10px 15px;
+  font-size: 14px;
+  background: #F8FFE5;
+  border: none;
+  color: #31313D;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* .dayButton:hover {
+  background: #555;  subtle hover 
+} */
+
+/* Active day */
+.activeDay {
+  background: #1d1d1d; 
+  color: #f8ffe5;
+  font-weight: bold;
+}
+
+/* Layout for meals + chart */
+.content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* Meal list styling */
+.mealList {
+  flex: 1;
+  margin-right: 30px;
+  background: #0DB58A;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.mealItem {
+  margin-bottom: 8px;
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Pie chart section */
+.pieChartContainer {
+  flex: 1;
+  background: #0db58a10;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
 }
