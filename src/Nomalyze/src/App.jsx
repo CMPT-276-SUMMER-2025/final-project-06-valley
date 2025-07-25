@@ -18,7 +18,7 @@ function App() {
         Click on the Vite and React logos to learn more
       </p>
 
-      <Footer beigeBG={false}></Footer>
+      <Footer beigeBG={true}></Footer>
 
     </>
   )

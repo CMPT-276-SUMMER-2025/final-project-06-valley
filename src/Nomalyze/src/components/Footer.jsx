@@ -1,13 +1,14 @@
 import LogoB from "../assets/logoImageB.png"
 import LogoG from "../assets/logoImageG.png"
 import style from "../styles/Footer.module.css"
+import {Link} from "react-router-dom"
 
 export default function Footer({beigeBG})
 {
     return(
-        <div id={style.footer}>
+        <div className={`${style.footer} ${beigeBG ? style.green : style.beige}`}>
             <hr></hr>
-            <div className={`${style.logo} ${beigeBG ? style.green : style.beige}`}>
+            <div id={style.logo}>
                 <img src={beigeBG ? LogoB : LogoG} alt="Nomalyze logo"></img>
             </div>
 
@@ -16,7 +17,7 @@ export default function Footer({beigeBG})
                     <p>About</p>
                     <a href="https://github.com/CMPT-276-SUMMER-2025/final-project-06-valley">GitHub</a>
                     <button>APIs</button>
-                    <button>Contact</button>
+                    <a href="mailto:nomalyze@gmail.com">Contact</a>
                 </div>
 
                 <div id={style.copyright}>

@@ -1,0 +1,75 @@
+.footer
+{
+    width : 100%;
+    font-family: Gabarito;
+    margin : 0px;
+    padding-bottom: 5%;
+    font-size : 1.3rem;
+}
+
+button
+{
+    background-color: transparent;
+    border: 0px;
+    font-family: inherit;
+    font-size: inherit;
+    color : inherit;
+    padding : 0;
+}
+
+.beige
+{
+    background-color: #F8FFE5;
+    color : #0DB58A;
+}
+
+.green
+{
+    color: #F8FFE5;
+    background-color : #0DB58A;
+}
+
+#logo
+{
+    margin : 40px auto;
+    width : fit-content;
+}
+
+#logo img
+{
+    height : 40%;
+    object-fit: contain;
+    margin : 0;
+    padding : 0;
+}
+
+#links
+{
+    display : flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width : 300px;
+    margin : 0;
+    padding : 0;
+}
+
+a
+{
+    text-decoration: none;
+    color : inherit;
+}
+
+#class
+{
+    margin : 0;
+    padding : 0;
+}
+
+#footerContent
+{
+    max-width: 2000px;
+    display : flex;
+    justify-content: space-between;
+    margin : 0 auto;
+    padding : 0 50px;
+}
