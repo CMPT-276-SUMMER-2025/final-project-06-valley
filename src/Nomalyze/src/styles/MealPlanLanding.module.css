@@ -1,6 +1,12 @@
 body {
     background-color: #F8FFE5;
-    padding-top: 90px; /* Account for sticky navbar */
+
+}
+
+.wrapper {
+    width: 900px;
+    max-width: 100%;
+    margin: 0 auto;
 }
 
 .title {
@@ -8,7 +14,6 @@ body {
     font-family: 'Gabarito';
     font-weight: 600;
     font-size: 70px;
-    margin-right: 10%;
 }
 
 .biocontainer {
@@ -45,6 +50,5 @@ body {
 }
 
 .image {
-    width: 450px;
+    width: 440px;
 }
-
