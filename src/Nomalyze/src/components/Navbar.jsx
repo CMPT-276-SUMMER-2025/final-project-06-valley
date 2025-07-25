@@ -15,7 +15,7 @@ const Navbar = () => {
     <nav className={styles.navbar}>
       <div className={styles.navContainer}>
         <div className={styles.navLogo}>
-          <Link to="/home" className={styles.logoLink}>
+          <Link to="/" className={styles.logoLink}>
             <img src={logoGreen} alt="Nomalyze Logo" className={styles.logoImg} />
           </Link>
         </div>
