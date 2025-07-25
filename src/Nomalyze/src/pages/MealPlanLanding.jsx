@@ -5,6 +5,7 @@ import CreateMealPlan from "../components/CreateMealPlanButton"
 import ViewMealPic from "../assets/MealPlanLanding/ViewMealPlan.png"
 import NewMealPic from "../assets/MealPlanLanding/NewMealPlan.png"
 import YourMealPlans from "./YourMealPlans"
+import Navbar from "../components/Navbar.jsx"
 
 export default function MealPLanMain () {
 
@@ -14,7 +15,10 @@ export default function MealPLanMain () {
     console.log("popup visible?", show)
 
     return (
-        <div className={styles.wrapper}>
+        <div>
+
+            <Navbar />
+
             <h1 className={styles.title}>Meal Plan</h1>
             <div className={styles.biocontainer}>
                 <p className={styles.bio}> 
@@ -39,5 +43,5 @@ export default function MealPLanMain () {
                 
             </div>
         </div>
-    )
+    );
 }
