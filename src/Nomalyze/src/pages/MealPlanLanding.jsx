@@ -14,7 +14,7 @@ export default function MealPLanMain () {
     console.log("popup visible?", show)
 
     return (
-        <div>
+        <div className={styles.wrapper}>
             <h1 className={styles.title}>Meal Plan</h1>
             <div className={styles.biocontainer}>
                 <p className={styles.bio}> 
