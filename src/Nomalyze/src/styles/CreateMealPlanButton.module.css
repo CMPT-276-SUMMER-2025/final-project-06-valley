@@ -8,8 +8,8 @@
     left: 0;
     right: 0;
     bottom: 0;
-
     background-color: rgba(0,0,0,0.2);
+    animation: fadeIn 0.5s ease-out;
 }
 
 .popupcontainer {
@@ -19,6 +19,7 @@
     display: flex;
     align-items: center;
     flex-direction: column;
+    animation: slideIn 0.3s ease-out;
 }
 
 .header {
@@ -55,4 +56,24 @@
     font-family: 'Gabarito';
     color: #F8FFE5;
     cursor:pointer;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 1;
+        transform: translateY(1000px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        background-color: rgba(0,0,0,0);
+    }
+    to {
+        background-color: rgba(0,0,0,0.2);
+    }
 }
