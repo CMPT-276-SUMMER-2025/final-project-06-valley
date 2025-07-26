@@ -1,0 +1,54 @@
+import React, {useState} from 'react'
+import Search from "../assets/AddFoodMenu/SearchBar.png"
+import styles from "../styles/SearchBar.module.css"
+import AddButton from "../assets/AddFoodMenu/AddButton.png"
+
+export default function SearchBar () {
+    
+    const [input, setInput] = useState("");
+    const [results, setResults] = useState([])
+
+    const fetchData = (value) => {
+        fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(value)}&search_simple=1&action=process&json=1`)
+            .then((response) => response.json())
+            .then((json) => {
+                if (json.products) {
+                    const topfour = json.products.slice(0,4)
+                    setResults(topfour)
+                };
+            })
+        
+    }
+
+    const handleChange = (value) => {
+        setInput(value)
+        fetchData(value)
+    }
+
+    return (
+        <div>
+            <div className={styles.searchContainer}>  
+                <img className={styles.image} src={Search} alt="search bar magnifying glass"/>
+                <input className={styles.searchbar} placeholder="Search for a food" 
+                    value={input} 
+                    onChange={(e) => handleChange(e.target.value)} 
+                />
+            </div>
+
+            <div className={styles.resultsContainer}>
+                {input.length >0 && results.length > 0 && (results.map((result, index) => (
+                    <div key={index} className={styles.resultContainer}>
+                        <div className={styles.result}>
+                            <p className={styles.resultProduct}>{result.product_name || "Unknown Product"}</p>
+                            <p className={styles.resultBrand}>{result.brands || "Unknown Brand"}</p>
+                        </div>
+                        <button className={styles.resultButton}>
+                            <img className = {styles.resultImage} src={AddButton} alt=""/>
+                        </button>
+                    </div>
+                ))
+            )}
+            </div>
+        </div>
+    )
+    }

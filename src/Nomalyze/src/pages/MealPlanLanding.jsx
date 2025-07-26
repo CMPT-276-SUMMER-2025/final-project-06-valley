@@ -4,7 +4,6 @@ import styles from "../styles/MealPlanLanding.module.css"
 import CreateMealPlan from "../components/CreateMealPlanButton"
 import ViewMealPic from "../assets/MealPlanLanding/ViewMealPlan.png"
 import NewMealPic from "../assets/MealPlanLanding/NewMealPlan.png"
-import YourMealPlans from "./YourMealPlans"
 
 export default function MealPLanMain () {
 
@@ -12,9 +11,12 @@ export default function MealPLanMain () {
     const navigate = useNavigate();
 
     console.log("popup visible?", show)
+    const navigate = useNavigate();
+
+    console.log("popup visible?", show)
 
     return (
-        <div>
+        <div className={styles.wrapper}>
             <h1 className={styles.title}>Meal Plan</h1>
             <div className={styles.biocontainer}>
                 <p className={styles.bio}> 
@@ -35,6 +37,7 @@ export default function MealPLanMain () {
                     <img className={styles.image} src={NewMealPic} alt="View Meal Plan button"></img>
                 </button>
 
+                <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/mealplan/${encodeURIComponent(name)}`);}}/>
                 <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/mealplan/${encodeURIComponent(name)}`);}}/>
                 
             </div>
