@@ -29,10 +29,66 @@ const MealPlanOverview = () => {
   const [selectedDay, setSelectedDay] = useState("Sunday");
 
   // Empty initial data (Get from API later)
-  const currentDayData = {
-    meals: [],
-    macros: { protein: 0, carbs: 0, fats: 0 },
+  const mealData = {
+    Sunday: {
+      macros: { protein: 80, carbs: 120, fats: 50 },
+      meals: [
+        { type: "Breakfast", item: "Yogurt & Berries" },
+        { type: "Lunch", item: "Pasta with Chicken" },
+        { type: "Dinner", item: "Grilled Salmon" },
+      ],
+    },
+    Monday: {
+      macros: { protein: 60, carbs: 150, fats: 30 },
+      meals: [
+        { type: "Breakfast", item: "Oatmeal with Banana" },
+        { type: "Lunch", item: "Turkey Sandwich" },
+        { type: "Dinner", item: "Vegetable Stir Fry" },
+      ],
+    },
+    Tuesday: {
+      macros: { protein: 100, carbs: 90, fats: 40 },
+      meals: [
+        { type: "Breakfast", item: "Protein Shake" },
+        { type: "Lunch", item: "Chicken Salad" },
+        { type: "Dinner", item: "Steak with Rice" },
+      ],
+    },
+    Wednesday: {
+      macros: { protein: 50, carbs: 200, fats: 20 },
+      meals: [
+        { type: "Breakfast", item: "Toast & Eggs" },
+        { type: "Lunch", item: "Pasta Primavera" },
+        { type: "Dinner", item: "Baked Cod" },
+      ],
+    },
+    Thursday: {
+      macros: { protein: 90, carbs: 110, fats: 45 },
+      meals: [
+        { type: "Breakfast", item: "Smoothie Bowl" },
+        { type: "Lunch", item: "Burrito Bowl" },
+        { type: "Dinner", item: "Shrimp Tacos" },
+      ],
+    },
+    Friday: {
+      macros: { protein: 70, carbs: 130, fats: 35 },
+      meals: [
+        { type: "Breakfast", item: "Greek Yogurt & Honey" },
+        { type: "Lunch", item: "Sushi Rolls" },
+        { type: "Dinner", item: "Chicken Parmesan" },
+      ],
+    },
+    Saturday: {
+      macros: { protein: 120, carbs: 80, fats: 60 },
+      meals: [
+        { type: "Breakfast", item: "Pancakes" },
+        { type: "Lunch", item: "Burger & Sweet Potato Fries" },
+        { type: "Dinner", item: "Roast Chicken" },
+      ],
+    },
   };
+
+  const currentDayData = mealData[selectedDay];
 
   const hasData =
     currentDayData.macros.protein +
@@ -50,12 +106,12 @@ const MealPlanOverview = () => {
         { name: "Protein", value: 1 },
         { name: "Carbohydrates", value: 1 },
         { name: "Fats", value: 1 },
-      ]; // equal dummy slices
+      ];
 
-  // Normal colors when there is data 
+  // Normal colors when there is data
   // OR greyed-out colors when no data
   const COLORS = hasData
-    ? ["#0DB58A", "#FFD95A", "#A07AFF"] // normal colors
+    ? ["#54E8AC", "#0A8465", "#E6FF93"] // normal colors
     : ["#ccc", "#bbb", "#aaa"]; // greyed-out placeholder colors
 
   const daysOfWeek = [
