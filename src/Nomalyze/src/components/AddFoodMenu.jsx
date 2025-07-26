@@ -7,7 +7,7 @@ import SearchBar from "./SearchBar.jsx"
 import BarcodeScan from "./BarcodeScan.jsx"
 
 
-export default function AddFoodMenu () {
+export default function AddFoodMenu ({mealPlanName}) {
 
     const [showScanned, setShowScanned] = useState(false);
     const scannerRef = useRef();
@@ -28,7 +28,7 @@ export default function AddFoodMenu () {
                         <img className={styles.exitImage} src={exitButton}/>
                     </button>
                 </div>  
-                <SearchBar/>
+                <SearchBar mealPlanName={mealPlanName}/>
 
                 {showScanned && (
                 <BarcodeScan ref={scannerRef} onClose={() => setShowScanned(false)} />

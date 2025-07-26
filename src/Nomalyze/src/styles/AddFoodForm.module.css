@@ -1,0 +1,16 @@
+.container {
+    background-color: #0DB58A;
+    padding: 0 30px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 30%;
+    margin: 0 auto;
+}
+
+.title {
+    font-family: 'Gabarito';
+    color: #F8FFE5;
+}

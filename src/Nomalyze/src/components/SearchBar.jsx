@@ -2,11 +2,13 @@ import React, {useState} from 'react'
 import Search from "../assets/AddFoodMenu/SearchBar.png"
 import styles from "../styles/SearchBar.module.css"
 import AddButton from "../assets/AddFoodMenu/AddButton.png"
+import AddFoodForm from "./AddFoodForm"
 
-export default function SearchBar () {
+export default function SearchBar ({mealPlanName}) {
     
     const [input, setInput] = useState("");
     const [results, setResults] = useState([])
+    const [showForm, setShowForm] = useState(null)
 
     const fetchData = (value) => {
         fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(value)}&search_simple=1&action=process&json=1`)
@@ -42,13 +44,17 @@ export default function SearchBar () {
                             <p className={styles.resultProduct}>{result.product_name || "Unknown Product"}</p>
                             <p className={styles.resultBrand}>{result.brands || "Unknown Brand"}</p>
                         </div>
-                        <button className={styles.resultButton}>
+                        <button className={styles.resultButton} onClick={() => setShowForm(result)}>
                             <img className = {styles.resultImage} src={AddButton} alt=""/>
                         </button>
                     </div>
                 ))
             )}
             </div>
+
+            {showForm && (
+                <AddFoodForm foodItem={showForm} mealPlanName= {mealPlanName}/>
+            )}
         </div>
     )
     }
