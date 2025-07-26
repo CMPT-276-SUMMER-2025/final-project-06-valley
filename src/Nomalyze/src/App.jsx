@@ -21,11 +21,7 @@ function App() {
         </Routes>
       </BrowserRouter>
     </div>
-<<<<<<< HEAD
-=======
-
->>>>>>> ff789640e4bc82cdc1a4576ec6313d62796d0c9c
-  )
+  
 }
 
 export default App
