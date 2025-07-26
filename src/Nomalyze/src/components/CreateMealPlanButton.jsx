@@ -15,9 +15,16 @@ export default function CreateMealPlan({trigger, onClose, onDone}) {
 
     //submits the name and saves to localstorage and opens the new meal plan
     const handleSubmit = () => {
-        const current = JSON.parse(localStorage.getItem("MealPlans")) || [];
-        current.push({"name": name});
-        localStorage.setItem("MealPlans", JSON.stringify(current));
+        const allmealPlansJSON = localStorage.getItem("MealPlans")
+        const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {}
+
+        allmealPlans[name] = {
+            name: name,
+            items: allmealPlans[name]?.items || []
+        }
+
+        localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
+        
         onDone(name);
         setName("");
     };
