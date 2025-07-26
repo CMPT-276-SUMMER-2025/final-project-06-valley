@@ -1,3 +1,4 @@
+
 import whitearrow from "../assets/Button/WhiteArrow.png"
 
 export function Button({text, bvariant = "green", tvariant="textStyle1", arrow=false, onClick}) {
@@ -19,6 +20,10 @@ export function Button({text, bvariant = "green", tvariant="textStyle1", arrow=f
         },
 
         darkGreen: {
+            backgroundColor: "#0A8465"
+        },
+
+        darkerGreen: {
             backgroundColor: "#243F30"
         },
 
@@ -58,3 +63,6 @@ export function Button({text, bvariant = "green", tvariant="textStyle1", arrow=f
         </button>
     );
 }
+
+export default Button
+
