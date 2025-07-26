@@ -1,7 +1,6 @@
 import React from "react";
 import styles from "../styles/CreateMealPlanButton.module.css"
 import {useState} from "react"
-import {Button} from "./Button.jsx"
 
 //pop up for naming the meal plan 
 export default function CreateMealPlan({trigger, onClose, onDone}) {
@@ -16,9 +15,16 @@ export default function CreateMealPlan({trigger, onClose, onDone}) {
 
     //submits the name and saves to localstorage and opens the new meal plan
     const handleSubmit = () => {
-        const current = JSON.parse(localStorage.getItem("MealPlans")) || [];
-        current.push({"name": name});
-        localStorage.setItem("MealPlans", JSON.stringify(current));
+        const allmealPlansJSON = localStorage.getItem("MealPlans")
+        const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {}
+
+        allmealPlans[name] = {
+            name: name,
+            items: allmealPlans[name]?.items || []
+        }
+
+        localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
+        
         onDone(name);
         setName("");
     };
@@ -33,8 +39,8 @@ export default function CreateMealPlan({trigger, onClose, onDone}) {
                 </div>
             
                 <div className={styles.buttoncontainer}>
-                    <Button text="Done" bvariant="darkGreen" tvariant="textStyle1" arrow={false} onClick={handleSubmit}/>
-                    <Button text="Cancel" bvariant="darkGreen" tvariant="textStyle1" arrow={false} onClick={onClose}/>
+                    <button className={styles.button} onClick={handleSubmit}>Done</button>
+                    <button className={styles.button} onClick={onClose}>Cancel</button>
                 </div>
             </div>
         </div>
