@@ -44,8 +44,14 @@ export default function SearchBar ({mealPlanName}) {
                             <p className={styles.resultProduct}>{result.product_name || "Unknown Product"}</p>
                             <p className={styles.resultBrand}>{result.brands || "Unknown Brand"}</p>
                         </div>
+                        <div>
+                            <p>
+                                {(result.image_front__url || result.image_thumb_url) && (
+                                 <img src={result.image_front_url} alt={result.product_name} width="100"/> )}
+                            </p>
+                        </div>
                         <button className={styles.resultButton} onClick={() => setShowForm(result)}>
-                            <img className = {styles.resultImage} src={AddButton} alt=""/>
+                            <img className = {styles.resultAdd} src={AddButton} alt=""/>
                         </button>
                     </div>
                 ))
