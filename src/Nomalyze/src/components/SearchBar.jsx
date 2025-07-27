@@ -28,7 +28,7 @@ export default function SearchBar ({mealPlanName}) {
     }
 
     return (
-        <div>
+        <>
             <div className={styles.searchContainer}>  
                 <img className={styles.image} src={Search} alt="search bar magnifying glass"/>
                 <input className={styles.searchbar} placeholder="Search for a food" 
@@ -37,8 +37,9 @@ export default function SearchBar ({mealPlanName}) {
                 />
             </div>
 
-            <div className={styles.resultsContainer}>
-                {input.length >0 && results.length > 0 && (results.map((result, index) => (
+            {!showForm && (
+                 <div className={styles.resultsContainer}>
+                    {input.length >0 && results.length > 0 && (results.map((result, index) => (
                     <div key={index} className={styles.resultContainer}>
                         <div className={styles.result}>
                             <p className={styles.resultProduct}>{result.product_name || "Unknown Product"}</p>
@@ -47,20 +48,22 @@ export default function SearchBar ({mealPlanName}) {
                         <div>
                             <p>
                                 {(result.image_front__url || result.image_thumb_url) && (
-                                 <img src={result.image_front_url} alt={result.product_name} width="100"/> )}
+                                 <img src={result.image_front_url || result.image_thumb_url} alt={result.product_name} width="100"/> )}
                             </p>
                         </div>
                         <button className={styles.resultButton} onClick={() => setShowForm(result)}>
                             <img className = {styles.resultAdd} src={AddButton} alt=""/>
                         </button>
                     </div>
-                ))
+                    ))
+                )}
+                </div>
             )}
-            </div>
-
+           
             {showForm && (
-                <AddFoodForm foodItem={showForm} mealPlanName= {mealPlanName}/>
+                <AddFoodForm className={styles.addfood} foodItem={showForm} mealPlanName= {mealPlanName} onAdded={() => setShowForm(null)}/>
+                
             )}
-        </div>
+        </>
     )
     }
