@@ -12,6 +12,8 @@
 
 }
 
+
+
 .image {
     width: 16px;
     margin-left: 5px;
@@ -77,6 +79,11 @@
     cursor: pointer;
 }
 
-.resultImage {
+.resultAdd {
     width: 15px;
+}
+
+.addfood {
+    display: flex;
+    margin: 0 auto
 }

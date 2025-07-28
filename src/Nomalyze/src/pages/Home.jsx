@@ -1,5 +1,5 @@
 import React from 'react';
-// import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import styles from '../styles/Home.module.css'
 import Button from "../components/Button.jsx"
 import heroGuy from '/src/assets/Home/heroGuy.png';
@@ -12,6 +12,11 @@ import InfoCard from '../components/InfoCard';
 
 
 function Home(){
+    const navigate = useNavigate();
+
+    const handleCreateMealPlan = () => {
+        navigate('/meal-plan-landing');
+    };
 
     return (
         <div className={styles.app}>
@@ -41,7 +46,7 @@ function Home(){
             <section className={styles.mealPlans}>
                 <div className={styles.mealPlansHeader}>
                     <h2>Meal Plans</h2>
-                    <Button text="Create a Meal Plan" bvariant="green" tvariant="textStyle1" arrow={true}/>
+                    <Button text="Create a Meal Plan" bvariant="green" tvariant="textStyle1" arrow={true} onClick={handleCreateMealPlan}/>
                     {/* <button className={styles.primaryBtn}>Create a Meal Plan</button> */}
                 </div>
                 <p className={styles.mealPlansDesc}>
