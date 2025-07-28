@@ -27,7 +27,7 @@ export default function YourMealPlans () {
                         ) : (
                             mealPlans.map((plan, index) => (
                                 <div className={styles.mealplancontainer}>
-                                    <Link className={styles.mealplan} key={index} to={`/mealplan/${encodeURIComponent(plan.name)}`}>
+                                    <Link className={styles.mealplan} key={index} to={`/meal-plan/${encodeURIComponent(plan.name)}`}>
                                         <span className={styles.text}>{plan.name}</span>
                                         <img className={styles.dots} src={dots} alt="3 dots"/>
                                     </Link>

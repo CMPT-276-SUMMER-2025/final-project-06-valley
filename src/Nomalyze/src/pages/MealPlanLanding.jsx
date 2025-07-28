@@ -26,7 +26,7 @@ export default function MealPLanMain () {
             </div>
 
             <div className={styles.buttoncontainer}>
-                <Link className={styles.button} to="YourMealPlans">
+                <Link className={styles.button} to="your-meal-plans">
                     <img className={styles.image} src={ViewMealPic} alt="View Meal Plan button"></img>
                 </Link>
 
