@@ -1,0 +1,33 @@
+.container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #243F30;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: 0 auto;
+}
+
+.title {
+    font-family: 'Gabarito';
+    color: #F8FFE5;
+}
+.productName {
+    font-family: "Gabarito";
+    color: #F8FFE5;
+    font-weight: 600;
+}
+
+.input {
+    all: unset;
+    padding: 3px;
+    background-color: #F8FFE5;
+    border-radius: 5px;
+    margin-bottom: 7px;
+}
+
