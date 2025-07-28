@@ -5,8 +5,6 @@ import MealPlanOverview from "./pages/MealPlanOverview"
 import Home from './pages/Home';
 import Navbar from "./components/Navbar"
 import './App.css'
-import AddFoodForm from "./components/AddFoodForm";
-import AddFoodMenu from "./components/AddFoodMenu";
 
 function App() {
   return (
