@@ -1,9 +1,9 @@
-import {useState} from "react";
+import React, {useState} from "react";
 import { calculateCalories, calculateFat, calculateCarohydrates, calculateProtein, calculateSodium, calculateSugar} from "./mealPlanUtil";
 import styles from "../styles/AddFoodForm.module.css"
 import Button from "../components/Button"
 
-export default function AddFoodForm({foodItem, mealPlanName, onAdded}) {
+export default function AddFoodForm({foodItem, mealPlanName, onAdded, onClose}) {
     const [amount, setAmount] = useState("");
     const calories = calculateCalories(foodItem.nutriments, parseFloat(amount) || 0)
     const fat = calculateFat(foodItem.nutriments, parseFloat(amount) || 0)
@@ -51,7 +51,10 @@ export default function AddFoodForm({foodItem, mealPlanName, onAdded}) {
 
         if (onAdded) {
             onAdded(newFood) 
-            setShow(false)
+        }
+
+        if (onClose) {
+            onClose
         }
 
     }
