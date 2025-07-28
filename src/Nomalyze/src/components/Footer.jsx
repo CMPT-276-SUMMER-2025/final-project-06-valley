@@ -17,7 +17,7 @@ export default function Footer({beigeBG})
                     <p>About</p>
                     <a href="https://github.com/CMPT-276-SUMMER-2025/final-project-06-valley">GitHub</a>
                     <button>APIs</button>
-                    <a href="mailto:nomalyze@gmail.com">Contact</a>
+                    <button>Contact</button>
                 </div>
 
                 <div id={style.copyright}>
