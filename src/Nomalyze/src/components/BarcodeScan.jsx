@@ -1,21 +1,25 @@
-import React, { useState, useRef, useImperativeHandle, forwardRef } from 'react';
+import React, { useEffect, useState, useRef, useImperativeHandle, forwardRef } from 'react';
 import { BrowserMultiFormatReader } from '@zxing/library';
 import styles from "../styles/BarcodeScan.module.css";
 import exitButton from "../assets/AddFoodMenu/exit.png";
+import AddFoodForm from './AddFoodForm';
 
-const BarcodeScan = forwardRef(({ onClose }, ref) => {
+const BarcodeScan = forwardRef(({ onClose, mealPlanName }, ref) => {
     const barcodeReader = new BrowserMultiFormatReader();
     const [imageURL, setImageURL] = useState(null);
     const [barcode, setBarcode] = useState("");
     const [product, setProduct] = useState(null);
     const [error, setError] = useState("");
     const fileInputRef = useRef(null);
+    const [showForm, setShowForm] = useState(null);
+
 
     useImperativeHandle(ref, () => ({
         openFileDialog: () => {
             fileInputRef.current?.click();
         }
     }));
+
 
     const handleImageUpload = async (e) => {
         const file = e.target.files[0];
@@ -29,7 +33,6 @@ const BarcodeScan = forwardRef(({ onClose }, ref) => {
                 const scannedCode = result.getText();
                 setBarcode(scannedCode);
                 fetchProduct(scannedCode);
-                console.log(`barcode is, ${scannedCode}`);
             })
             .catch((error) => {
                 console.error("Failed to decode barcode:", error);
@@ -55,35 +58,66 @@ const BarcodeScan = forwardRef(({ onClose }, ref) => {
         }
     };
 
+    const closeAndReset = () => {
+        if (fileInputRef.current) {
+            fileInputRef.current.value = null;
+        }
+        onClose();
+    }
+    
+
     return (
         <div>
             <input
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
-                onChange={handleImageUpload}
+                onChange={(e) => {
+                        if (e.target.files.length === 0) {
+                        closeAndReset(); 
+                        return;
+                        
+                        } 
+                        handleImageUpload(e);
+                    }}
                 style={{ display: 'none' }}
             />
 
             {imageURL && (
                 <div className={styles.ScannedFoodContainer}>
                     <div className={styles.ScannedFood}>
-                        <button className={styles.closeButton} onClick={onClose}>
-                            <img src={exitButton} alt="Exit button" className={styles.exitImage} />
-                        </button>
+                        <div className={styles.exitRow}>
+                            <button className={styles.closeButton} onClick={closeAndReset}>
+                                <img src={exitButton} alt="Exit button" className={styles.exitImage} />
+                            </button>
+                        </div>
 
                         {error && <p className={styles.errorText}>{error}</p>}
 
                         {product && (
                             <div className={styles.productInfo}>
-                                <h1 className={styles.productName}>{product.product_name}</h1>
-                                <p>Brand: {product.brand}</p>
-                                {barcode && <p className={styles.barcodeText}>Scanned Barcode: {barcode}</p>}
-                                <p>Calories: {product.nutriments["energy-kcal"]}</p>
-                                <p>Allergens: {product.allergens || "None listed"}</p>
+                                <div>
+                                    <h1 className={styles.productName}>{product.product_name}</h1>
+                                    <p>Brand: {product.brand || "Unknown"}</p>
+                                    {barcode && <p className={styles.barcodeText}>Scanned Barcode: {barcode}</p>}
+                                    <p>Calories per 100 gram: {product.nutriments["energy-kcal"]}</p>
+                                    <p>Allergens: {product.allergens || "None listed"}</p>
+                                </div>
+                                <div>
+                                    {(product.image_front__url || product.image_thumb_url) && (
+                                    <img src={product.image_front_url || product.image_thumb_url} alt={product.product_name} width="100"/> )}
+                                </div>
                             </div>
+                            
+                        )}
+                        <div className={styles.buttonContainer}>
+                            <button className={styles.addButton} onClick={() => setShowForm(product)}>Add to Meal Plan</button>
+                        </div>
+                        {showForm && (
+                        <AddFoodForm foodItem={showForm} mealPlanName={mealPlanName} onAdded={() => setShowForm(null)}/>
                         )}
                     </div>
+
                 </div>
             )}
         </div>
