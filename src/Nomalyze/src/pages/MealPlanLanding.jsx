@@ -10,8 +10,8 @@ export default function MealPLanMain () {
     const [show, setShow] = useState(false);
     const navigate = useNavigate();
 
-    console.log("popup visible?", show)
-    const navigate = useNavigate();
+    // console.log("popup visible?", show)
+    // const navigate = useNavigate();
 
     console.log("popup visible?", show)
 

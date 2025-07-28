@@ -2,28 +2,7 @@ import styles from "../styles/MealPlanOverview.module.css";
 import { useParams } from "react-router-dom";
 import React, { useState } from "react";
 import { PieChart, Pie, Cell, Legend, Tooltip } from "recharts";
-
-// export default function MealPlanOverview () {
-
-//     const { name } = useParams();
-
-//     return (
-//         <div>
-//             <div className={styles.top}>
-//                 <h1 className={styles.title}>{name}</h1>
-//             </div>
-//             <div className={styles.days}>
-//                 <button>Sunday</button>
-//                 <button>Monday</button>
-//                 <button>Tuesday</button>
-//                 <button>Wednesday</button>
-//                 <button>Thursday</button>
-//                 <button>Friday</button>
-//                 <button>Saturday</button>
-//             </div>
-//         </div>
-//     )
-// }
+import AddFoodMenu from "../components/AddFoodMenu"; // adjust path if needed
 
 const MealPlanOverview = () => {
   const [selectedDay, setSelectedDay] = useState("Sunday");
@@ -141,9 +120,9 @@ const MealPlanOverview = () => {
         ))}
       </div>
 
-      <div className={styles.content}>
+      <div className={styles.mainContent}>
         {/* Meal List */}
-        <div className={styles.mealList}>
+        {/* <div className={styles.mealList}>
           {currentDayData.meals.length > 0 ? (
             currentDayData.meals.map((meal, index) => (
               <div key={index} className={styles.mealItem}>
@@ -153,10 +132,15 @@ const MealPlanOverview = () => {
           ) : (
             <p>No meals for {selectedDay}</p>
           )}
+        </div> */}
+
+        {/* LEFT: Add Food Menu */}
+        <div className={styles.leftPanel}>
+          <AddFoodMenu />
         </div>
 
-        {/* Pie Chart */}
-        <div className={styles.pieChartContainer}>
+        {/* RIGHT: Pie Chart */}
+        <div className={styles.rightPanel}>
           <h3>Your Macronutrients Overview</h3>
           <PieChart width={250} height={250}>
             <Pie
