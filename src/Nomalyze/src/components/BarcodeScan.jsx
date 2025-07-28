@@ -115,7 +115,7 @@ const BarcodeScan = forwardRef(({ onClose, mealPlanName }, ref) => {
                             <button className={styles.addButton} onClick={() => setShowForm(product)}>Add to Meal Plan</button>
                         </div>
                         {showForm && (
-                        <AddFoodForm foodItem={showForm} mealPlanName={mealPlanName} onAdded={() => setShowForm(null)}/>
+                        <AddFoodForm foodItem={showForm} mealPlanName={mealPlanName} onAdded={() => setShowForm(null)} onClose={() => setShowForm(null)}/>
                         )}
                     </div>
 
