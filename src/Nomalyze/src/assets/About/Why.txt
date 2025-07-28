@@ -1,0 +1,5 @@
+There are so many different types of goals that can come with eating, such as fitness, managing dietary restrictions, or just cutting out junk food, and how to achieve them can be a loaded question as the landscape of dieting is prone to change with new discoveries being made everyday. 
+
+The burden of catching up and keeping up with all of this can be heavy, and our goal is to help our users take control of their nutrition where they can know their commitment is going to the right place. To make taking care of your health less overwhelming, Nomalyze brings together the capabilities of Gemini Flash and OpenFoodFacts into an intuitive, user-friendly application that anyone can use to track their progress in achieving a clearly defined eating objective.
+
+Ultimately, Nomalyze aims to make healthy eating smarter, convenient, and more accessible to anyone with experience ranging from beginner to expert.

@@ -1,0 +1,40 @@
+#memCard
+{
+    display : flex;
+    flex-direction: column;
+    align-items:center;
+    width : 100%;
+    max-width: 200px;
+}
+
+#memCard > img
+{
+    width: 75%;
+    object-fit: contain;
+    border-radius: 150px;
+}
+
+#memCard > div
+{
+    align-items: center;
+    display : flex;
+    flex-direction: column;
+}
+
+.memNames
+{
+    color : #31313D;
+    font-size: 1.5rem;
+    font-weight: bolder;
+    height: fit-content;
+    margin-bottom: 0;
+}
+
+.memPositions
+{
+    color : #0DB58A;
+    font-size : 1rem;
+    height: fit-content;
+    margin : 0;
+}
+
