@@ -1,5 +1,5 @@
 import styles from "../styles/AddFoodMenu.module.css"
-import {useState, useRef, useEffect} from "react"
+import React, {useState, useRef, useEffect} from "react"
 import exitButton from "../assets/AddFoodMenu/exit.png"
 import MyMealButton  from "../assets/AddFoodMenu/MyMeals.png"
 import BarcodeButton from "..//assets/AddFoodMenu/Barcode.png"
