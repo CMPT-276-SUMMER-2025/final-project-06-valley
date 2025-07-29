@@ -1,0 +1,96 @@
+.mealSection {
+  margin-bottom: 0.5rem;
+  background: #0DB58A;
+  color: white;
+  padding: 0;
+  border-radius: 8px;
+  font-family: 'Gabarito', sans-serif;
+  overflow: hidden;
+}
+
+.mealHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 12px 16px;
+  background: #0DB58A;
+}
+
+.mealTitle {
+  color: white;
+}
+
+.addButton {
+  background: transparent;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.addButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.foodList {
+  background: white;
+  padding: 0;
+}
+
+.foodItem {
+  background: white;
+  color: #333;
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.foodItem:last-child {
+  border-bottom: none;
+}
+
+.removeButton {
+  background: transparent;
+  border: none;
+  color: #999;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.removeButton:hover {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.dropdownToggle {
+  text-align: center;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 8px;
+  background: #0DB58A;
+  color: white;
+}
+
+.dropdownToggle:hover {
+  background: #0a9d76;
+}

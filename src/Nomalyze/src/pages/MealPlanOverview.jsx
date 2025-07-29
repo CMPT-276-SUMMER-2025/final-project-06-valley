@@ -90,7 +90,7 @@ const MealPlanOverview = () => {
   // Normal colors when there is data
   // OR greyed-out colors when no data
   const COLORS = hasData
-    ? ["#54E8AC", "#0A8465", "#E6FF93"] // normal colors
+    ? ["#54E8AC", "#4FC3F7", "#E6FF93"] // normal colors
     : ["#ccc", "#bbb", "#aaa"]; // greyed-out placeholder colors
 
   const daysOfWeek = [
@@ -102,6 +102,10 @@ const MealPlanOverview = () => {
     "Friday",
     "Saturday",
   ];
+
+  const toggleMeal = (mealType) => {
+    setExpandedMeal(expandedMeal === mealType ? null : mealType);
+  };
 
   return (
     <div className={styles.container}>
@@ -120,20 +124,8 @@ const MealPlanOverview = () => {
         ))}
       </div>
 
+      {/* Meal List and pie chart */}
       <div className={styles.mainContent}>
-        {/* Meal List */}
-        {/* <div className={styles.mealList}>
-          {currentDayData.meals.length > 0 ? (
-            currentDayData.meals.map((meal, index) => (
-              <div key={index} className={styles.mealItem}>
-                <strong>{meal.type}</strong>: {meal.item}
-              </div>
-            ))
-          ) : (
-            <p>No meals for {selectedDay}</p>
-          )}
-        </div> */}
-
         {/* LEFT: Add Food Menu */}
         <div className={styles.leftPanel}>
           <AddFoodMenu />
@@ -141,29 +133,61 @@ const MealPlanOverview = () => {
 
         {/* RIGHT: Pie Chart */}
         <div className={styles.rightPanel}>
-          <h3>Your Macronutrients Overview</h3>
-          <PieChart width={250} height={250}>
-            <Pie
-              data={pieData}
-              dataKey="value"
-              cx="50%"
-              cy="50%"
-              outerRadius={90}
-              label={hasData} // Only show if there’s data
-            >
-              {pieData.map((entry, index) => (
-                <Cell
-                  key={`cell-${index}`}
-                  fill={COLORS[index % COLORS.length]}
-                />
-              ))}
-            </Pie>
-            <Tooltip />
-            {hasData && <Legend />}
-          </PieChart>
+          <div className={styles.chartLayout}>
+            {/* Left side: title + legend */}
+            <div className={styles.leftChartInfo}>
+              <h3 className={styles.chartTitle}>
+                Your Macronutrients Overview
+              </h3>
+              <div className={styles.customLegend}>
+                <div className={styles.legendItem}>
+                  <span
+                    className={styles.colorBox}
+                    style={{ backgroundColor: "#54E8AC" }}
+                  ></span>
+                  <span>Protein</span>
+                </div>
+                <div className={styles.legendItem}>
+                  <span
+                    className={styles.colorBox}
+                    style={{ backgroundColor: "#4FC3F7" }}
+                  ></span>
+                  <span>Carbohydrates</span>
+                </div>
+                <div className={styles.legendItem}>
+                  <span
+                    className={styles.colorBox}
+                    style={{ backgroundColor: "#E6FF93" }}
+                  ></span>
+                  <span>Fats</span>
+                </div>
+              </div>
+            </div>
 
-          {/* Show when no meals */}
-          {!hasData && <p>No meals logged yet</p>}
+            {/* Right side: actual pie chart */}
+            <div className={styles.chartWrapper}>
+              <PieChart width={300} height={300}>
+                <Pie
+                  data={pieData}
+                  dataKey="value"
+                  cx="50%"
+                  cy="50%"
+                  outerRadius={90}
+                  label={hasData}
+                >
+                  {pieData.map((entry, index) => (
+                    <Cell
+                      key={`cell-${index}`}
+                      fill={COLORS[index % COLORS.length]}
+                    />
+                  ))}
+                </Pie>
+                <Tooltip />
+              </PieChart>
+            </div>
+          </div>
+
+          {!hasData && <p className={styles.noMeals}>No meals logged yet</p>}
         </div>
       </div>
     </div>
