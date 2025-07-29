@@ -50,7 +50,7 @@ export default function YourMealPlans () {
                         <span>Create a Meal Plan</span> 
                         <img className={styles.plus} src={plusSign} alt="plus sign"></img>
                     </button>
-                    <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/mealplan/${encodeURIComponent(name)}`);}}/>    
+                    <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/meal-plan/${encodeURIComponent(name)}`);}}/>    
                 </div>
             </div>
         </div>
