@@ -12,8 +12,15 @@ export default function YourMealPlans () {
     const [mealPlans, setMealPlans] = useState([]);
 
     useEffect(() => {
-        const savedPlans = JSON.parse(localStorage.getItem("MealPlans")) || [];
-        setMealPlans(savedPlans)
+        try {
+            const stored = localStorage.getItem("MealPlans")
+            const parsed = stored ? JSON.parse(stored) : {};
+
+            const plansArray = Object.values(parsed);
+            setMealPlans(plansArray)
+        } catch (e) {
+            setMealPlans([])
+        }
 
     }, [])
 

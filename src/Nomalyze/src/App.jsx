@@ -17,7 +17,7 @@ function App() {
           <Route path="/" element={<Home/>}/>
           <Route path="/about" element={<About/>}/>
           <Route path="/meal-plan-landing" element={<MealPlanLanding/>}/>
-          <Route path="/meal-plan-landing/your-meal-plans" element={<YourMealPlans/>}/>
+          <Route path="/your-meal-plans" element={<YourMealPlans/>}/>
           <Route path="/meal-plan/:name" element={<MealPlanOverview/>}/>
         </Routes>
       </BrowserRouter>

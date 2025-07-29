@@ -10,8 +10,6 @@ export default function MealPLanMain () {
     const [show, setShow] = useState(false);
     const navigate = useNavigate();
 
-    console.log("popup visible?", show)
-
     return (
         <div className={styles.wrapper}>
             <h1 className={styles.title}>Meal Plan</h1>
@@ -26,7 +24,7 @@ export default function MealPLanMain () {
             </div>
 
             <div className={styles.buttoncontainer}>
-                <Link className={styles.button} to="your-meal-plans">
+                <Link className={styles.button} to="/your-meal-plans">
                     <img className={styles.image} src={ViewMealPic} alt="View Meal Plan button"></img>
                 </Link>
 
