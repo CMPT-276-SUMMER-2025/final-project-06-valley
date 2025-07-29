@@ -1,3 +1,15 @@
+.wrapper {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+}
+
+.p {
+    color:#0DB58A;
+    font-family: "Gabarito";
+    font-size: 25px;
+}
+
 .title {
     color: #0DB58A;
     font-family: 'Gabarito';
@@ -19,6 +31,7 @@
     background-color: #0DB58A;
     border-radius: 15px;
     padding: 15px;
+    display: flex;
 }
 
 .mealplan {
@@ -56,6 +69,84 @@
     font-size: 25px;
     cursor: pointer;
 }
+
+.dropdown {
+    display: flex;
+}
+
+.options {
+    display: flex;
+    position: absolute;
+    flex-direction: column;
+    justify-content: flex-end;
+    right: 0;
+    top: 100%;
+    z-index: 100;
+    gap: 3px;
+}
+
+.optionButton {
+    all: unset;
+    background-color: #0A8465;
+    color: #F8FFE5;
+    padding: 7px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: "Gabarito";
+    width: 140px;
+}
+
+.deleteButton {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.trash {
+    width: 10px
+}
+
+.dotsButton {
+    all: unset;
+    cursor: pointer;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.2);
+    z-index: 99;
+}
+
+.warnWrapper {
+    position: fixed;
+    display: flex;
+    top: 50vh;
+    left: 50vw;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    background-color: #0DB58A;
+    border-radius: 10px;
+    padding: 15px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.warn {
+    color:#F8FFE5;
+    font-family: "Gabarito";
+}
+
+.warnButtonContainer {
+    display: flex;
+    gap: 50px;
+}
+
+
 
 .plus {
     width: 18px;
