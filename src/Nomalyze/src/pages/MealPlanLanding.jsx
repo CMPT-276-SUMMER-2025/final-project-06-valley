@@ -10,11 +10,6 @@ export default function MealPLanMain () {
     const [show, setShow] = useState(false);
     const navigate = useNavigate();
 
-    // console.log("popup visible?", show)
-    // const navigate = useNavigate();
-
-    console.log("popup visible?", show)
-
     return (
         <div className={styles.wrapper}>
             <h1 className={styles.title}>Meal Plan</h1>
@@ -29,7 +24,7 @@ export default function MealPLanMain () {
             </div>
 
             <div className={styles.buttoncontainer}>
-                <Link className={styles.button} to="YourMealPlans">
+                <Link className={styles.button} to="/your-meal-plans">
                     <img className={styles.image} src={ViewMealPic} alt="View Meal Plan button"></img>
                 </Link>
 
@@ -37,8 +32,7 @@ export default function MealPLanMain () {
                     <img className={styles.image} src={NewMealPic} alt="View Meal Plan button"></img>
                 </button>
 
-                <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/mealplan/${encodeURIComponent(name)}`);}}/>
-                <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/mealplan/${encodeURIComponent(name)}`);}}/>
+                <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/meal-plan/${encodeURIComponent(name)}`);}}/>
                 
             </div>
         </div>

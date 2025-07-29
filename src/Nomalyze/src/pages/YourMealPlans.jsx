@@ -12,8 +12,15 @@ export default function YourMealPlans () {
     const [mealPlans, setMealPlans] = useState([]);
 
     useEffect(() => {
-        const savedPlans = JSON.parse(localStorage.getItem("MealPlans")) || [];
-        setMealPlans(savedPlans)
+        try {
+            const stored = localStorage.getItem("MealPlans")
+            const parsed = stored ? JSON.parse(stored) : {};
+
+            const plansArray = Object.values(parsed);
+            setMealPlans(plansArray)
+        } catch (e) {
+            setMealPlans([])
+        }
 
     }, [])
 
@@ -27,7 +34,7 @@ export default function YourMealPlans () {
                         ) : (
                             mealPlans.map((plan, index) => (
                                 <div className={styles.mealplancontainer}>
-                                    <Link className={styles.mealplan} key={index} to={`/mealplan/${encodeURIComponent(plan.name)}`}>
+                                    <Link className={styles.mealplan} key={index} to={`/meal-plan/${encodeURIComponent(plan.name)}`}>
                                         <span className={styles.text}>{plan.name}</span>
                                         <img className={styles.dots} src={dots} alt="3 dots"/>
                                     </Link>
@@ -43,7 +50,7 @@ export default function YourMealPlans () {
                         <span>Create a Meal Plan</span> 
                         <img className={styles.plus} src={plusSign} alt="plus sign"></img>
                     </button>
-                    <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/mealplan/${encodeURIComponent(name)}`);}}/>    
+                    <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/meal-plan/${encodeURIComponent(name)}`);}}/>    
                 </div>
             </div>
         </div>

@@ -7,7 +7,7 @@ import Why from '../assets/About/Why.txt?raw'
 export default function AboutPage()
 {
     return(
-        <>
+        <div id={styles.About}>
             <div id={styles.About1}>
                 <h1 id={styles.aboutTitle}>About Nomalyze</h1>
                 <h2 id={styles.members}>Team Members</h2>
@@ -28,7 +28,6 @@ export default function AboutPage()
                     <img src={people} alt="Two people talking to each other with speech bubbles that have question marks in them. They seem confused"></img>
                 </div>
             </div>
-
-        </>
+        </div>
     )
 }

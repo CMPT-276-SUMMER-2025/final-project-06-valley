@@ -17,6 +17,24 @@
     font-family: 'Gabarito';
     color: #F8FFE5;
 }
+
+.exitContainer {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.exitButton {
+    all: unset;
+    display: flex;
+    cursor: pointer;
+}
+
+.exitImage {
+    width: 15px;
+    display: flex;
+}
+
 .productName {
     font-family: "Gabarito";
     color: #F8FFE5;
@@ -29,5 +47,17 @@
     background-color: #F8FFE5;
     border-radius: 5px;
     margin-bottom: 7px;
+    color:#0DB58A;
+    font-family: "Gabarito";
 }
 
+.mealType {
+    all: unset;
+    background-color:#F8FFE5;
+    padding: 3px;
+    border-radius: 3px;
+    color: #0DB58A;
+    font-family: "Gabarito";
+    cursor: pointer;
+    margin: 13px 0;
+}

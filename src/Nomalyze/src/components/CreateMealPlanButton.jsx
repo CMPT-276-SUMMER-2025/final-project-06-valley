@@ -20,7 +20,10 @@ export default function CreateMealPlan({trigger, onClose, onDone}) {
 
         allmealPlans[name] = {
             name: name,
-            items: allmealPlans[name]?.items || []
+            Breakfast: {items: []},
+            Lunch: {items:[]},
+            Dinner: {items:[]},
+            Snack: {items:[]},
         }
 
         localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
