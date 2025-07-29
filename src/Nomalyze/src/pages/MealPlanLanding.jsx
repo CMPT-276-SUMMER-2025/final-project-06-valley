@@ -32,7 +32,7 @@ export default function MealPLanMain () {
                     <img className={styles.image} src={NewMealPic} alt="View Meal Plan button"></img>
                 </button>
 
-                <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/mealplan/${encodeURIComponent(name)}`);}}/>
+                <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/meal-plan/${encodeURIComponent(name)}`);}}/>
                 
             </div>
         </div>
