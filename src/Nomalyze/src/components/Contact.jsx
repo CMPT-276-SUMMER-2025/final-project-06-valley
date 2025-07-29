@@ -19,11 +19,18 @@ export default function Contact()
     return(
         <>
             {sendStatus=="empty" && (
-                <form onSubmit={send} id="contactForm">
-                <label for="email" className="contLabel">Please enter an email if further contact is needed:</label>
-                <input type="email" name="email" required placeholder="Please enter your email here..."></input>
-                <label for="message" className="contLabel">Please enter your message:</label>
-                <textarea name="message" required placeholder="Please type a message here..."></textarea>
+                <form onSubmit={send} id={style.contactForm}>
+                <div id={style.contactFields}>
+                    <div id={style.email}>
+                        <label for="email" className={style.contLabel}>Please enter an email if further contact is needed:</label>
+                        <input type="email" name="email" required placeholder="Enter your email here..."></input>
+                    </div>
+
+                    <div id={style.message}>
+                        <label for="message" className={style.contLabel}>Please enter your message:</label>
+                        <textarea name="message" required placeholder="Type a message here..."></textarea>
+                    </div>
+                </div>
                 <button type="submit">Send</button>
             </form>)
             }

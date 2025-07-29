@@ -15,6 +15,7 @@ button
     font-size: inherit;
     color : inherit;
     padding : 0;
+    cursor : pointer;
 }
 
 .beige
@@ -72,4 +73,45 @@ a
     justify-content: space-between;
     margin : 0 auto;
     padding : 0 50px;
+}
+
+#contactBox
+{
+    position : fixed;
+    width: 50%;
+    min-width : 500px;
+    align-items: center;
+    z-index : 1001;
+    display : flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #0DB58A;
+    padding: 2% 0;
+    border-radius: 30px;
+    
+}
+
+#contactDim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+#contactBox button
+{
+    width: fit-content;
+    align-self: flex-end;
+    margin-right : 5%;
+}
+
+#contactBox img
+{
+    width: 20px;
 }

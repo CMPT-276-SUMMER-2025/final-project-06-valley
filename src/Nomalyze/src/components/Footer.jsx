@@ -38,10 +38,14 @@ export default function Footer({beigeBG})
 
             </div>
 
-            {contact && (<>
-                <Contact></Contact>
-                <button onClick={() => {setContact(false)}}><img src={exit} alt="exit button"></img></button>
-                </>)}
+            {contact && (
+                <div id={style.contactDim}>
+                    <div id={style.contactBox}>
+                        <button onClick={() => {setContact(false)}}><img src={exit} alt="exit button"></img></button>
+                        <Contact></Contact>
+                    </div>
+                </div>
+            )}
         </div>
     )
 }
