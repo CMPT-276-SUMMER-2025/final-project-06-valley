@@ -2,9 +2,15 @@ import LogoB from "../assets/logoImageB.png"
 import LogoG from "../assets/logoImageG.png"
 import style from "../styles/Footer.module.css"
 import {Link} from "react-router-dom"
+import {useState} from "react"
+import Contact from "./Contact.jsx"
+import exit from "../assets/exit.png"
+
 
 export default function Footer({beigeBG})
 {
+    const [contact, setContact] = useState(false)
+    
     return(
         <div className={`${style.footer} ${beigeBG ? style.green : style.beige}`}>
             <hr></hr>
@@ -17,7 +23,7 @@ export default function Footer({beigeBG})
                     <p>About</p>
                     <a href="https://github.com/CMPT-276-SUMMER-2025/final-project-06-valley">GitHub</a>
                     <button>APIs</button>
-                    <button>Contact</button>
+                    <button onClick={() => {setContact(true)}}>Contact</button>
                 </div>
 
                 <div id={style.copyright}>
@@ -27,8 +33,15 @@ export default function Footer({beigeBG})
                 <div id={style.class}>
                     <p>CMPT 276 D200 - Summer 2025</p>
                 </div>
+
+                
+
             </div>
 
+            {contact && (<>
+                <Contact></Contact>
+                <button onClick={() => {setContact(false)}}><img src={exit} alt="exit button"></img></button>
+                </>)}
         </div>
     )
 }
