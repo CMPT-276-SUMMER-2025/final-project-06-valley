@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import styles from '../styles/ChatBot.module.css';
+import { sendMessageToAI } from '../utils/chatApi';
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     {
       id: 1,
-      text: "Hello! I'm your AI assistant. How can I help you today?",
+      text: "Hello! I'm your nutrition assistant for Nomalyze! 🥗 I can help you with meal planning, nutrition advice, and healthy eating tips. What would you like to know today?",
       sender: 'bot',
       timestamp: new Date()
     }
@@ -17,7 +18,7 @@ const ChatBot = () => {
     setIsOpen(!isOpen);
   };
 
-  const handleSendMessage = (e) => {
+  const handleSendMessage = async (e) => {
     e.preventDefault();
     
     if (!inputMessage.trim()) return;
@@ -29,15 +30,53 @@ const ChatBot = () => {
       timestamp: new Date()
     };
 
-    const botMessage = {
-      id: Date.now() + 1,
-      text: "Thanks for your message! I'm here to help.",
-      sender: 'bot',
-      timestamp: new Date()
-    };
-
-    setMessages(prev => [...prev, userMessage, botMessage]);
+    // Add user message immediately
+    setMessages(prev => [...prev, userMessage]);
     setInputMessage('');
+
+    try {
+      // Get conversation history for context
+      const conversationHistory = messages.map(msg => ({
+        role: msg.sender === 'user' ? 'user' : 'model',
+        message: msg.text,
+        isUser: msg.sender === 'user'
+      }));
+
+      // Send message to AI API
+      const response = await sendMessageToAI(inputMessage, conversationHistory);
+      
+      if (response.success) {
+        const botMessage = {
+          id: Date.now() + 1,
+          text: response.message,
+          sender: 'bot',
+          timestamp: new Date()
+        };
+        
+        setMessages(prev => [...prev, botMessage]);
+      } else {
+        // Handle error response
+        const errorMessage = {
+          id: Date.now() + 1,
+          text: "Sorry, I'm having trouble connecting right now. Please try again later.",
+          sender: 'bot',
+          timestamp: new Date()
+        };
+        
+        setMessages(prev => [...prev, errorMessage]);
+      }
+    } catch (error) {
+      console.error('Error sending message:', error);
+      
+      const errorMessage = {
+        id: Date.now() + 1,
+        text: "Sorry, I'm having trouble connecting right now. Please try again later.",
+        sender: 'bot',
+        timestamp: new Date()
+      };
+      
+      setMessages(prev => [...prev, errorMessage]);
+    }
   };
 
   const formatTime = (timestamp) => {
