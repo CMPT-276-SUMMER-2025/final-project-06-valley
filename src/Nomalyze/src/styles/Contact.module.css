@@ -2,9 +2,9 @@
 {
     display : flex;
     align-items: flex-end;
-    width : 40%;
+    width : 80%;
     min-width : 400px;
-    height: 300px;
+    height: 250px;
     font-family : Gabarito;
 }
 
@@ -14,7 +14,7 @@
     flex-direction: column;
     justify-content: space-between;
     height: 100%;
-    width: 70%;
+    width: 100%;
 }
 
 #email
@@ -38,6 +38,7 @@ form button
     margin-bottom: 5px;
     background-color: #0A8465; 
     padding : 10px;
+    color:#F8FFE5;
     border-radius: 50px;
 }
 
@@ -45,7 +46,6 @@ form button:hover
 {
     background-color: #0da57f;
 }
-
 
 .contLabel
 {
@@ -85,3 +85,21 @@ textarea
     height : 150px;
 }
 
+.status
+{
+    color : #F8FFE5;
+    font-size: xx-large;
+}
+
+.anotherMsg
+{
+    color : #F8FFE5;
+    background-color: #0da57f;
+    padding: 10px;
+    border-radius: 20px;
+}
+
+.anotherMsg:hover
+{
+    background-color: #0A8465;
+}

@@ -37,14 +37,14 @@ export default function Contact()
 
             {sendStatus=="sending" &&
             (
-                <h4>Sending...</h4>
+                <h4 className={style.status}>Sending...</h4>
             )}
 
             {sendStatus=="sent" &&
             (
                 <>
-                    <h4>Success!</h4>
-                    <button onClick={() => {gotSent("empty")}}>Send another message?</button>
+                    <h4 className={style.status}>Success!</h4>
+                    <button onClick={() => {gotSent("empty")}} className={style.anotherMsg}>Send another message?</button>
                 </>
             )}
         </>

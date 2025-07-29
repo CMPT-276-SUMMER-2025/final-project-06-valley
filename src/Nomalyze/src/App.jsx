@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Footer from "./components/Footer.jsx"
 
+
 function App() {
   const [count, setCount] = useState(0)
 
@@ -18,7 +19,7 @@ function App() {
         Click on the Vite and React logos to learn more
       </p>
 
-      <Footer beigeBG={true}></Footer>
+      <Footer beigeBG={false}></Footer>
 
     </>
   )
