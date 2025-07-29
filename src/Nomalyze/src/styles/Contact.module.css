@@ -4,10 +4,14 @@
     align-items: flex-end;
     width : 80%;
     min-width : 400px;
-    height: 250px;
+    height: 300px;
     font-family : Gabarito;
 }
 
+label
+{
+    margin-bottom : 10px;
+}
 #contactFields
 {
     display : flex;

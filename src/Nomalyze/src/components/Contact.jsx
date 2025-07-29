@@ -22,7 +22,7 @@ export default function Contact()
                 <form onSubmit={send} id={style.contactForm}>
                 <div id={style.contactFields}>
                     <div id={style.email}>
-                        <label for="email" className={style.contLabel}>Please enter an email if further contact is needed:</label>
+                        <label for="email" className={style.contLabel}>Please enter an email for followup:</label>
                         <input type="email" name="email" required placeholder="Enter your email here..."></input>
                     </div>
 

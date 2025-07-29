@@ -14,10 +14,10 @@ export default function Footer({beigeBG})
     const [APIs, showAPIs] = useState(false)
     
     return(
-        <div className={`${style.footer} ${beigeBG ? style.green : style.beige}`}>
+        <div className={`${style.footer} ${beigeBG ? style.beige : style.green}`}>
             <hr></hr>
             <div id={style.logo}>
-                <img src={beigeBG ? LogoB : LogoG} alt="Nomalyze logo"></img>
+                <img src={beigeBG ? LogoG : LogoB} alt="Nomalyze logo"></img>
             </div>
 
             <div id={style.footerContent}>
