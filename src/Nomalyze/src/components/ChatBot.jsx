@@ -114,7 +114,7 @@ const ChatBot = () => {
                 </svg>
               </div>
               <div>
-                <h3>AI Assistant</h3>
+                <h3>The Nomalyzer</h3>
                 <span className={styles.status}>Online</span>
               </div>
             </div>

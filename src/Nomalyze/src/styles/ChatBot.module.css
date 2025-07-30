@@ -11,13 +11,13 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #0DB58A;
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: #F8FFE5;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   transition: all 0.3s ease;
   position: relative;
@@ -28,14 +28,14 @@
   box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
 }
 
-.chatToggle.active {
+/* .chatToggle.active {
   background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-}
+} */
 
 .notificationDot {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 7px;
+  right: 7px;
   width: 12px;
   height: 12px;
   background: #ff4757;
@@ -65,7 +65,6 @@
   right: 0;
   width: 350px;
   height: 500px;
-  background: white;
   border-radius: 20px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
   display: flex;
@@ -87,8 +86,8 @@
 
 /* Chat Header */
 .chatHeader {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: #0DB58A;
+  color: #F8FFE5;
   padding: 20px;
   display: flex;
   align-items: center;
@@ -125,7 +124,7 @@
 .closeButton {
   background: none;
   border: none;
-  color: white;
+  color: #F8FFE5;
   cursor: pointer;
   padding: 4px;
   border-radius: 4px;
@@ -145,7 +144,7 @@
 .clearButton {
   background: none;
   border: none;
-  color: white;
+  color: #F8FFE5;
   cursor: pointer;
   padding: 4px;
   border-radius: 4px;
@@ -161,7 +160,7 @@
   flex: 1;
   padding: 20px;
   overflow-y: auto;
-  background: #f8f9fa;
+  background: #F8FFE5;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -202,15 +201,15 @@
 }
 
 .userMessage .messageContent {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: #0DB58A;
+  color: #F8FFE5;
   border-bottom-right-radius: 4px;
 }
 
 .botMessage .messageContent {
-  background: white;
+  background: #E8EFD3;
   color: #333;
-  border: 1px solid #e9ecef;
+  border: 1px solid #E8EFD3;
   border-bottom-left-radius: 4px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
@@ -264,8 +263,8 @@
 /* Input Container */
 .inputContainer {
   padding: 20px;
-  background: white;
-  border-top: 1px solid #e9ecef;
+  background: #F8FFE5;
+  
   display: flex;
   gap: 12px;
   align-items: center;
@@ -282,7 +281,7 @@
 }
 
 .messageInput:focus {
-  border-color: #667eea;
+  border-color: #0DB58A;
 }
 
 .messageInput:disabled {
@@ -294,9 +293,9 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #0DB58A;
   border: none;
-  color: white;
+  color: #F8FFE5;
   cursor: pointer;
   display: flex;
   align-items: center;
