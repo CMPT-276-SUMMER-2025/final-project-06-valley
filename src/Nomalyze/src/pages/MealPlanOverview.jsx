@@ -1,24 +1,58 @@
 import styles from "../styles/MealPlanOverview.module.css"
 import { useParams } from "react-router-dom"
+import Footer from '../components/Footer.jsx'
+import React, { useState } from "react";
+import MealSection from "../components/MealSection";
+import NutritionPieChart from "../components/PieChart";
 
-export default function MealPlanOverview () {
+const MealPlanOverview = () => {
+  const [selectedDay, setSelectedDay] = useState("Sunday");
 
-    const { name } = useParams();
+  const daysOfWeek = [
+    "Sunday",
+    "Monday", 
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+  ];
 
-    return (
-        <div>
-            <div className={styles.top}>
-                <h1 className={styles.title}>{name}</h1>
-            </div>
-            <div className={styles.days}>
-                <button>Sunday</button>
-                <button>Monday</button>
-                <button>Tuesday</button>
-                <button>Wednesday</button>
-                <button>Thursday</button>
-                <button>Friday</button>
-                <button>Saturday</button>
-            </div>
+  return (
+    <div className={styles.container}>
+      {/* Day Selector Bar */}
+      <div className={styles.daySelector}>
+        {daysOfWeek.map((day) => (
+          <button
+            key={day}
+            className={`${styles.dayButton} ${
+              selectedDay === day ? styles.activeDay : ""
+            }`}
+            onClick={() => setSelectedDay(day)}
+          >
+            {day.toUpperCase()}
+          </button>
+        ))}
+      </div>
+
+      {/* Meal List and pie chart - Original Layout */}
+      <div className={styles.mainContent}>
+        {/* LEFT: Meal Sections */}
+        <div className={styles.leftPanel}>
+          <MealSection type="Breakfast" selectedDay={selectedDay} />
+          <MealSection type="Lunch" selectedDay={selectedDay} />
+          <MealSection type="Dinner" selectedDay={selectedDay} />
         </div>
-    )
-}
+
+        {/* RIGHT: Pie Chart Component */}
+        <NutritionPieChart selectedDay={selectedDay} />
+      </div>
+
+        <div className={styles.footer}>
+            <Footer beigeBG={true}></Footer>
+        </div>
+    </div>
+  );
+};
+
+export default MealPlanOverview;

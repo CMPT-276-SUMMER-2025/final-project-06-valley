@@ -1,12 +1,22 @@
-html, body {
-    margin: 0;
-    padding: 0;
+.container {
+  padding: 1.25rem;
+  background-color: #f8ffe5;
+  color: #333;
+  font-family: 'Gabarito', sans-serif;
 }
-.top {
-    margin: 0;
-    padding: 0;
-    background-color: #0DB58A;
-    height: 25vh;
+
+/* Day selector container - styled like the target image */
+.daySelector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #F8FFE5;
+  border: 2px solid #31313D;
+  width: 100%;
+  max-width: 75rem; /* Match the max-width of mainContent */
+  margin: 0 auto 1.25rem auto; 
+  border-radius: 0.5rem;
+  overflow: hidden;
 }
 .title {
     margin: 0;
@@ -16,4 +26,208 @@ html, body {
     font-family: "Gabarito";
     font-size: 70px;
     font-weight: 600;
+}
+
+.footer
+{
+    margin-top : 25%;
+}
+
+/* Individual day buttons */
+.dayButton {
+  flex: 1;
+  padding: 1rem;
+  font-size: 0.875rem;
+  background: #F8FFE5;
+  border: none;
+  color: #31313D;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s ease, color 0.2s ease;
+  font-weight: 600;
+  font-family: 'Gabarito', sans-serif;
+}
+
+/* Active day - dark background like target */
+.activeDay {
+  background: #31313D; 
+  color: #f8ffe5;
+  font-weight: bold;
+}
+
+/* Hover effect for non-active days */
+.dayButton:not(.activeDay):hover {
+  background: #e8f5e8;
+}
+
+/* Main content container */
+.mainContent {
+  display: flex;
+  justify-content: center; 
+  align-items: flex-start;
+  gap: 2rem; 
+  margin-top: 1rem;
+  max-width: 75rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* LEFT: MealSection components - same as before */
+.leftPanel {
+  flex: 0 0 35rem; /* Fixed width for consistent layout */
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Small gap between meal sections for visual separation */
+}
+
+/* RIGHT: Pie chart - adjusted for better containment and sizing */
+.rightPanel {
+  flex: 0 0 28rem; /* Fixed width */
+  background: #1d1d1d;
+  color: #f8ffe5;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 28rem;
+  overflow: hidden; /* Prevent content from overflowing */
+}
+
+.chartLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+  height: 100%;
+}
+
+/* Left section: Title and custom legend */
+.leftChartInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.chartTitle {
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Custom legend styles */
+.customLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  font-size: 0.9rem;
+  width: 100%;
+  max-width: 20rem;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0.25rem;
+}
+
+.colorBox {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 0.1875rem;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Pie chart section - made much larger */
+.chartWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  width: 100%;
+  max-width: 100%; /* Allow full width usage */
+  margin: 0 auto;
+  overflow: visible; /* Allow chart to use available space */
+}
+
+.noMeals {
+  margin-top: 0.625rem;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+/* Override MealSection margins in this context */
+.leftPanel :global(.mealSection) {
+  margin-bottom: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 75rem) {
+  .mainContent {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .leftPanel {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+
+  .rightPanel {
+    flex: none;
+    width: 100%;
+    min-height: auto;
+  }
+
+  .chartLayout {
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .chartWrapper {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 48rem) {
+  .container {
+    padding: 1rem;
+  }
+
+  .daySelector {
+    margin-bottom: 1rem;
+  }
+
+  .dayButton {
+    padding: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .rightPanel {
+    padding: 1rem;
+  }
+
+  .chartTitle {
+    font-size: 1rem;
+  }
+
+  .customLegend {
+    font-size: 0.8125rem;
+    gap: 0.5rem;
+  }
+}
+
+.footer
+{
+    margin-top: 50px;
 }

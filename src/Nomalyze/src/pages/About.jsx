@@ -3,6 +3,7 @@ import empty from '../assets/About/emptyPFP.png'
 import people from '../assets/About/About-page-people.png'
 import styles from '../styles/About.module.css'
 import Why from '../assets/About/Why.txt?raw'
+import Footer from '../components/Footer.jsx'
 
 export default function AboutPage()
 {
@@ -28,6 +29,8 @@ export default function AboutPage()
                     <img src={people} alt="Two people talking to each other with speech bubbles that have question marks in them. They seem confused"></img>
                 </div>
             </div>
+
+            <Footer beigeBG={false} className={styles.foot}/>
         </div>
     )
 }

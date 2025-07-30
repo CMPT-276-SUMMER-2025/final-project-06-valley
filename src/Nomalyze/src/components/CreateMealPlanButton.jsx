@@ -37,14 +37,15 @@ export default function CreateMealPlan({trigger, onClose, onDone}) {
             <div className={styles.popupcontainer}>
                 <h1 className={styles.header}> Create a Meal Plan</h1>
                 
-                <div className={styles.inputcontainer}>
-                    <input className={styles.input} placeholder="Input Meal Plan Name" type="text" value= {name} onChange={handleInputChange} />
-                </div>
-            
-                <div className={styles.buttoncontainer}>
-                    <button className={styles.button} onClick={handleSubmit}>Done</button>
-                    <button className={styles.button} onClick={onClose}>Cancel</button>
-                </div>
+                <form>
+                    <div className={styles.inputcontainer}>
+                        <input className={styles.input} placeholder="Input Meal Plan Name" type="text" value= {name} onChange={handleInputChange} />
+                    </div>
+                    <div className={styles.buttoncontainer}>
+                        <button className={styles.button} onClick={handleSubmit}>Done</button>
+                        <button className={styles.button} onClick={onClose}>Cancel</button>
+                    </div>
+                </form>
             </div>
         </div>
     )

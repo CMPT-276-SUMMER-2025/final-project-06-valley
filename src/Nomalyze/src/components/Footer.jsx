@@ -15,7 +15,9 @@ export default function Footer({beigeBG})
     
     return(
         <div className={`${style.footer} ${beigeBG ? style.beige : style.green}`}>
+            
             <hr></hr>
+            
             <div id={style.logo}>
                 <img src={beigeBG ? LogoG : LogoB} alt="Nomalyze logo"></img>
             </div>
@@ -45,7 +47,7 @@ export default function Footer({beigeBG})
                     <div className={style.popupBox}>
                         <button onClick={() => {showAPIs(false)}}><img src={exit} alt="exit button"></img></button>
                         <a className={style.APIdocs} href="https://openfoodfacts.github.io/openfoodfacts-server/api/">OpenFoodFacts <img src={arrow} alt="arrow"></img></a>
-                        <a className={style.APIdocs} href="https://cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/1-5-flash">Gemini 1.5 Flash <img src={arrow} alt="arrow"></img></a>
+                        <a className={style.APIdocs} href="https://cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/2-0-flash">Gemini 2.0 Flash <img src={arrow} alt="arrow"></img></a>
                         <a className={style.APIdocs} href="https://www.emailjs.com/docs/tutorial/overview/">EmailJS <img src={arrow} alt="arrow"></img></a>
                     </div>
 
