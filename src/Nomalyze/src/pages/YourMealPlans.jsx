@@ -9,21 +9,21 @@ import Button from "../components/Button";
 import Rename from "../components/RenameMealPlan";
 
 export default function YourMealPlans() {
-  const [show, setShow] = useState(false);
-  const navigate = useNavigate();
-  const [mealPlans, setMealPlans] = useState([]);
-      const [showOptions, setShowOptions] = useState(null);
+    const [show, setShow] = useState(false);
+    const navigate = useNavigate();
+    const [mealPlans, setMealPlans] = useState([]);
+    const [showOptions, setShowOptions] = useState(null);
     const [warn, setWarn] = useState(null);
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem("MealPlans");
-      const parsed = stored ? JSON.parse(stored) : {};
+        const stored = localStorage.getItem("MealPlans");
+        const parsed = stored ? JSON.parse(stored) : {};
 
-      const plansArray = Object.values(parsed);
-      setMealPlans(plansArray);
-    } catch (e) {
-      setMealPlans([]);
+        const plansArray = Object.values(parsed);
+        setMealPlans(plansArray);
+        } catch (e) {
+        setMealPlans([]);
     }
   }, []);
 
@@ -68,86 +68,86 @@ export default function YourMealPlans() {
 
   return (
     <div>
-      <h1 className={styles.title}>Your Meal Plans</h1>
+        <h1 className={styles.title}>Your Meal Plans</h1>
 
-      <div className={styles.container}>
-        {mealPlans.length === 0 ? (
-          <p className={styles.p}>
-            Nothing here so far! Create a new meal plan
-          </p>
-        ) : (
-          mealPlans
-            .filter((plan) => plan && plan.name)
-            .map((plan, index) => (
-                <div key={plan.name} className={styles.wrapper}>
-                <div className={styles.mealplancontainer}>
-                    <Link className={styles.mealplan} key={index} to={`/meal-plan/${encodeURIComponent(plan.name)}`}>
-                        <span className={styles.text}>{plan.name}</span>
-                    </Link>
+        <div className={styles.container}>
+            {mealPlans.length === 0 ? (
+                <p className={styles.p}>
+                Nothing here so far! Create a new meal plan
+                </p>
+            ) : (
+                mealPlans
+                .filter((plan) => plan && plan.name)
+                .map((plan, index) => (
+                    <div key={plan.name} className={styles.wrapper}>
+                    <div className={styles.mealplancontainer}>
+                        <Link className={styles.mealplan} key={index} to={`/meal-plan/${encodeURIComponent(plan.name)}`}>
+                            <span className={styles.text}>{plan.name}</span>
+                        </Link>
 
-                    <div className={styles.dropdown}>
-                        <button className={styles.dotsButton} onClick={() => setShowOptions(showOptions === index ? null : index)}>
-                            <img className={styles.dots} src={dots} alt="3 dots"/>
-                        </button>
-                    </div>
-                </div>
-                
-                {showOptions === index && (
-                    <div key={plan.name} className={styles.options}>
-                        <Rename className={styles.optionButton} name={plan.name} onRenameComplete={(oldName, newName) => onRenameComplete(plan.name, newName)} onCancel={() => setShowOptions(null)}/>
-                        <button className={styles.optionButton}>
-                            <div className={styles.deleteButton} onClick={() => setWarn(true)}>
-                                <span>Delete Meal Plan</span>
-                                <img className={styles.trash} src={trash} alt="trash button"/>
-                            </div>
-                        </button>
-                    </div>
-                )}
-
-                {warn && (
-                    <>
-                        <div className={styles.overlay}></div>
-                        <div className={styles.warnWrapper}>
-                            <h1 className={styles.warn}>Are you sure you want delete {plan.name} ?</h1>
-                            <div className={styles.warnButtonContainer}>
-                                <Button text="Yes" bvariant="darkGreen" className={styles.warnButton} onClick={(name) => onDelete(plan.name)}/>
-                                <Button text="No" bvariant="darkGreen" className={styles.warnButton} onClick={() => {setWarn(null); setShowOptions(null)}}/>
-                            </div>
+                        <div className={styles.dropdown}>
+                            <button className={styles.dotsButton} onClick={() => setShowOptions(showOptions === index ? null : index)}>
+                                <img className={styles.dots} src={dots} alt="3 dots"/>
+                            </button>
                         </div>
-                    </>
-                
-                )}
-            </div>
-            ))
-          // mealPlans.map((plan, index) => (
-          //     <div className={styles.mealplancontainer}>
-          //         <Link className={styles.mealplan} key={index} to={`/meal-plan/${encodeURIComponent(plan.name)}`}>
-          //             <span className={styles.text}>{plan.name}</span>
-          //             <img className={styles.dots} src={dots} alt="3 dots"/>
-          //         </Link>
-          //     </div>
-          // ))
-        )}
+                    </div>
+                    
+                    {showOptions === index && (
+                        <div key={plan.name} className={styles.options}>
+                            <Rename className={styles.optionButton} name={plan.name} onRenameComplete={(oldName, newName) => onRenameComplete(plan.name, newName)} onCancel={() => setShowOptions(null)}/>
+                            <button className={styles.optionButton}>
+                                <div className={styles.deleteButton} onClick={() => {setWarn(plan.name); setShowOptions(null)}}>
+                                    <span>Delete Meal Plan</span>
+                                    <img className={styles.trash} src={trash} alt="trash button"/>
+                                </div>
+                            </button>
+                        </div>
+                    )}
 
-        <div className={styles.createplancontainer}>
-          <button
-            className={styles.createplan}
-            type="button"
-            onClick={() => setShow(true)}
-          >
-            <span>Create a Meal Plan</span>
-            <img className={styles.plus} src={plusSign} alt="plus sign"></img>
-          </button>
-          <CreateMealPlan
-            trigger={show}
-            onClose={() => setShow(false)}
-            onDone={(name) => {
-              setShow(false);
-              navigate(`/meal-plan/${encodeURIComponent(name)}`);
-            }}
-          />
+                    {warn === plan.name && (
+                        <>
+                            <div className={styles.overlay}></div>
+                            <div className={styles.warnWrapper}>
+                                <h1 className={styles.warn}>Are you sure you want delete {plan.name} ?</h1>
+                                <div className={styles.warnButtonContainer}>
+                                    <Button text="Yes" bvariant="darkGreen" className={styles.warnButton} onClick={(name) => onDelete(plan.name)}/>
+                                    <Button text="No" bvariant="darkGreen" className={styles.warnButton} onClick={() => {setWarn(null); setShowOptions(null)}}/>
+                                </div>
+                            </div>
+                        </>
+                    
+                    )}
+                </div>
+                ))
+                // mealPlans.map((plan, index) => (
+                //     <div className={styles.mealplancontainer}>
+                //         <Link className={styles.mealplan} key={index} to={`/meal-plan/${encodeURIComponent(plan.name)}`}>
+                //             <span className={styles.text}>{plan.name}</span>
+                //             <img className={styles.dots} src={dots} alt="3 dots"/>
+                //         </Link>
+                //     </div>
+                // ))
+            )}
+
+            <div className={styles.createplancontainer}>
+                <button
+                className={styles.createplan}
+                type="button"
+                onClick={() => setShow(true)}
+                >
+                <span>Create a Meal Plan</span>
+                <img className={styles.plus} src={plusSign} alt="plus sign"></img>
+                </button>
+                <CreateMealPlan
+                trigger={show}
+                onClose={() => setShow(false)}
+                onDone={(name) => {
+                    setShow(false);
+                    navigate(`/meal-plan/${encodeURIComponent(name)}`);
+                }}
+                />
+            </div>
         </div>
-      </div>
     </div>
   );
 }
