@@ -1,15 +1,11 @@
 .footer
 {
+    padding-top: 2%;
+    padding-bottom: 2%;
     width : 100vw;
     font-family: 'Gabarito', sans-serif;
     margin : 0px;
-    padding-bottom: 5%;
     font-size : 1.1rem;
-}
-
-hr
-{
-    width : 90%;
 }
 
 button
