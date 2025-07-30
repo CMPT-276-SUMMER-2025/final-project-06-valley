@@ -44,11 +44,10 @@ export default function AddFoodForm({foodItem, mealPlanName, onAdded, onClose}) 
             fat: Math.round(fat),
         };
     
-
         const allmealPlansJSON = localStorage.getItem("MealPlans");
-    
         const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
-    
+        
+        // Use the mealPlanName directly (it already contains day_mealtype format)
         if (!allmealPlans[mealPlanName]) {
             allmealPlans[mealPlanName] = { name: mealPlanName};
         }
@@ -59,8 +58,10 @@ export default function AddFoodForm({foodItem, mealPlanName, onAdded, onClose}) 
 
         allmealPlans[mealPlanName][mealType].items.push(newFood);
 
-
         localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
+
+        // Dispatch custom event to notify MealSection components
+        window.dispatchEvent(new CustomEvent('mealPlanUpdated'));
 
         if (onAdded) {
             onAdded(newFood) 
@@ -69,9 +70,7 @@ export default function AddFoodForm({foodItem, mealPlanName, onAdded, onClose}) 
         if (onClose) {
             onClose()
         }
-
     }
-
 
     return (
         <div className={styles.container}>
@@ -91,7 +90,6 @@ export default function AddFoodForm({foodItem, mealPlanName, onAdded, onClose}) 
                 <option value="Snack">Snack</option>
             </select>
             <Button text="Add to Meal" bvarient="darkerGreen" tvariant="textStyle1" onClick={handleAdd}/>
-
         </div>
     )
 }
