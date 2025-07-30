@@ -94,7 +94,7 @@ export default function YourMealPlans() {
                     
                     {showOptions === index && (
                         <div key={plan.name} className={styles.options}>
-                            <Rename className={styles.optionButton} name={plan.name} onRenameComplete={(oldName, newName) => onRenameComplete(plan.name, newName)} onCancel={() => setShowOptions(null)}/>
+                            <Rename className={styles.optionButton} name={plan.name} onRenameComplete={onRenameComplete} onCancel={() => setShowOptions(null)}/>
                             <button className={styles.optionButton}>
                                 <div className={styles.deleteButton} onClick={() => {setWarn(plan.name); setShowOptions(null)}}>
                                     <span>Delete Meal Plan</span>
