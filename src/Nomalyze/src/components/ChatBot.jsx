@@ -127,7 +127,7 @@ const ChatBot = () => {
             - If user just says hello: respond warmly and briefly (max 20 words)
             - Be friendly and conversational
             - Be concise and specific - no disclaimers, warnings, or limitations
-            - Instead of using markdown, use HTML-like elements to format the response
+            - Instead of using markdown, use HTML elements to format the response
 
             User message: "${currentInput}"`;
 
