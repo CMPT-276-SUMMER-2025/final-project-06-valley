@@ -1,6 +1,6 @@
 .footer
 {
-    width : 100vw;
+    width : 100%;
     font-family: Gabarito;
     margin : 0px;
     padding-bottom: 5%;
@@ -10,6 +10,8 @@
 hr
 {
     width : 90%;
+    margin: 0 auto;
+    padding: 0;
 }
 
 button

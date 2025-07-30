@@ -1,5 +1,6 @@
 import styles from "../styles/MealPlanOverview.module.css"
 import { useParams } from "react-router-dom"
+import Footer from '../components/Footer.jsx'
 
 export default function MealPlanOverview () {
 
@@ -18,6 +19,10 @@ export default function MealPlanOverview () {
                 <button>Thursday</button>
                 <button>Friday</button>
                 <button>Saturday</button>
+            </div>
+
+            <div className={styles.footer}>
+                <Footer beigeBG={true}/>
             </div>
         </div>
     )

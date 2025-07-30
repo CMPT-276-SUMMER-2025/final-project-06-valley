@@ -8,7 +8,7 @@ import createMealPlanCard from '/src/assets/Home/createMealPlanCard.png';
 import scanBarcodeCard from '/src/assets/Home/scanBarcodeCard.png';
 import viewMacroCard from '/src/assets/Home/viewMacroCard.png';
 import InfoCard from '../components/InfoCard';
-
+import Footer from '../components/Footer.jsx';
 
 
 function Home(){
@@ -63,7 +63,7 @@ function Home(){
                 </div>
 
             </section>
-
+            <Footer beigeBG={true}/>
         </div>
     );
 }

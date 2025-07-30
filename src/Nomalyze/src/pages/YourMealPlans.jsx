@@ -7,6 +7,7 @@ import React, {useEffect, useState} from "react"
 import { useNavigate, Link } from "react-router-dom";
 import trash from "../assets/YourMealPlans/trash.png"
 import Button from "../components/Button"
+import Footer from '../components/Footer.jsx'
 
 export default function YourMealPlans () {
 
@@ -105,7 +106,7 @@ export default function YourMealPlans () {
                                         <>
                                             <div className={styles.overlay}></div>
                                             <div className={styles.warnWrapper}>
-                                                <h1 className={styles.warn}>Are you sure you want delete {plan.name} ?</h1>
+                                                <h1 className={styles.warn}>Are you sure you want to delete {plan.name} ?</h1>
                                                 <div className={styles.warnButtonContainer}>
                                                     <Button text="Yes" bvariant="darkGreen" className={styles.warnButton} onClick={(name) => onDelete(plan.name)}/>
                                                     <Button text="No" bvariant="darkGreen" className={styles.warnButton} onClick={() => {setWarn(null); setShowOptions(null)}}/>
@@ -129,6 +130,10 @@ export default function YourMealPlans () {
                     </button>
                     <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/meal-plan/${encodeURIComponent(name)}`);}}/>    
                 </div>
+            </div>
+
+            <div className={styles.footer}>
+                <Footer beigeBG={true}/>
             </div>
         </div>
         
