@@ -1,5 +1,17 @@
 .app-container {
   padding-top: 80px; /* Adjust this value based on your navbar height */
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
-} 
+}
+
+/* Make the main content area grow to fill available space */
+.app-container > * {
+  flex-shrink: 0;
+}
+
+/* Target the routes/main content area to grow */
+.app-container > div:nth-child(2) {
+  flex: 1;
+}
