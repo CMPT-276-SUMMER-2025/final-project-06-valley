@@ -1,0 +1,61 @@
+.ScannedFoodContainer {
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ScannedFood {
+    background-color: #0A8465;
+    width: 40vw;
+    min-width: 400px;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.closeButton {
+    all: unset;
+    cursor: pointer;
+    display: flex;
+    align-items: right;
+    justify-content: flex-end;
+}
+
+.exitRow {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.exitImage {
+    width: 16px;
+    padding: 10px;
+    display: flex;
+}
+
+.productInfo {
+    font-family: "Gabarito";
+    color: #F8FFE5;
+    padding-left: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.buttonContainer {
+    display: flex;
+    background-color: #F8FFE5;
+    max-width: 140px;
+    padding: 10px;
+    border-radius: 10px;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.addButton {
+    all: unset;
+    font-family: "Gabarito";
+    color: #0A8465;
+    cursor: pointer;
+}

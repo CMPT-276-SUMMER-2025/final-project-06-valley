@@ -1,0 +1,75 @@
+/* Navbar Container */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #F8FFE5;
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.navContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+/* Logo Style */
+.logoImg {
+  height: 50px;
+  width: auto;
+  display: block;
+}
+
+
+/* Desktop Navigation */
+.navMenu {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.navLink {
+  color: #0DB58A;
+  text-decoration: none;
+  font-family: 'Gabarito', sans-serif;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navMenu {
+    display: none;
+  }
+  
+  .navContainer {
+    padding: 0 15px;
+    height: 60px;
+  }
+  
+  .logoLink {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navContainer {
+    padding: 0 10px;
+  }
+  
+  .logoLink {
+    font-size: 1.2rem;
+  }
+
+}
