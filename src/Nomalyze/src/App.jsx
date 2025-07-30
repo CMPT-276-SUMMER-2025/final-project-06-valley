@@ -4,6 +4,7 @@ import MealPlanLanding from "./pages/MealPlanLanding"
 import MealPlanOverview from "./pages/MealPlanOverview"
 import Home from './pages/Home';
 import Navbar from "./components/Navbar"
+import ChatBot from "./components/ChatBot"
 import About from './pages/About.jsx'
 import './App.css'
 
@@ -20,6 +21,7 @@ function App() {
           <Route path="/your-meal-plans" element={<YourMealPlans/>}/>
           <Route path="/meal-plan/:name" element={<MealPlanOverview/>}/>
         </Routes>
+        <ChatBot />
       </BrowserRouter>
     </div>
   )
