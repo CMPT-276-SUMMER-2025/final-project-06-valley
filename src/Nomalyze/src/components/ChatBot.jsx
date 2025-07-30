@@ -12,6 +12,7 @@ const ChatBot = () => {
     });
 
     const [isOpen, setIsOpen] = useState(false);
+    const [isClosing, setIsClosing] = useState(false);
     const [messages, setMessages] = useState([
         {
         id: 1,
@@ -126,6 +127,7 @@ const ChatBot = () => {
             - If user just says hello: respond warmly and briefly (max 20 words)
             - Be friendly and conversational
             - Be concise and specific - no disclaimers, warnings, or limitations
+            - Instead of using markdown, use HTML-like elements to format the response
 
             User message: "${currentInput}"`;
 
@@ -199,13 +201,35 @@ const ChatBot = () => {
 
     const toggleChat = () => {
         if (isOpen) {
-            // Save scroll position before closing
+            // Start closing animation
+            setIsClosing(true);
             saveScrollPosition();
-        }
-        setIsOpen(!isOpen);
-        if (!isOpen) {
+            
+            // Wait for animation to complete before hiding
+            setTimeout(() => {
+                setIsOpen(false);
+                setIsClosing(false);
+            }, 300);
+        } else {
+            setIsOpen(true);
             setHasNewMessage(false);
         }
+    };
+
+    const parseMarkdown = (text) => {
+        // Convert markdown to HTML-like elements
+        return text
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') // Bold
+            .replace(/\*(.*?)\*/g, '<em>$1</em>') // Italic
+            .replace(/`(.*?)`/g, '<code>$1</code>') // Inline code
+            .split('\n').map((line, index) => 
+                line.trim() ? `<span key="${index}">${line}</span>` : '<br />'
+            ).join('');
+    };
+
+    const renderMessage = (text) => {
+        const parsedText = parseMarkdown(text);
+        return <div dangerouslySetInnerHTML={{ __html: parsedText }} />;
     };
 
     return (
@@ -229,8 +253,7 @@ const ChatBot = () => {
         </button>
 
         {/* Chat Window */}
-        {isOpen && (
-            <div className={styles.chatWindow}>
+        <div className={`${styles.chatWindow} ${isOpen ? styles.open : ''} ${isClosing ? styles.closing : ''}`}>
             {/* Chat Header */}
             <div className={styles.chatHeader}>
                 <div className={styles.chatTitle}>
@@ -251,6 +274,7 @@ const ChatBot = () => {
                 <button 
                     className={styles.clearButton}
                     onClick={clearChat}
+                    disabled={isClosing}
                     aria-label="Clear chat"
                     title="Clear chat"
                 >
@@ -261,6 +285,7 @@ const ChatBot = () => {
                 <button 
                     className={styles.closeButton}
                     onClick={toggleChat}
+                    disabled={isClosing}
                     aria-label="Close chat"
                 >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -278,7 +303,7 @@ const ChatBot = () => {
                     className={`${styles.message} ${message.sender === 'user' ? styles.userMessage : styles.botMessage}`}
                 >
                     <div className={`${styles.messageContent} ${message.isError ? styles.errorMessage : ''}`}>
-                    <p>{message.text}</p>
+                    {renderMessage(message.text)}
                     <span className={styles.timestamp}>{message.timestamp}</span>
                     </div>
                 </div>
@@ -307,11 +332,11 @@ const ChatBot = () => {
                 onKeyDown={handleKeyDown}
                 placeholder="Type your message..."
                 className={styles.messageInput}
-                disabled={isLoading}
+                disabled={isLoading || isClosing}
                 />
                 <button 
                 onClick={handleSendMessage}
-                disabled={!inputMessage.trim() || isLoading}
+                disabled={!inputMessage.trim() || isLoading || isClosing}
                 className={styles.sendButton}
                 aria-label="Send message"
                 >
@@ -320,8 +345,7 @@ const ChatBot = () => {
                 </svg>
                 </button>
             </div>
-            </div>
-        )}
+        </div>
         </div>
     );
 };
