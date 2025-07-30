@@ -8,6 +8,7 @@
     color:#0DB58A;
     font-family: "Gabarito";
     font-size: 25px;
+    margin: 0;
 }
 
 .title {
@@ -24,6 +25,8 @@
     gap: 20px;
     flex-wrap: wrap;
     margin-top: 40px;
+    margin-bottom: 40px;
+    align-items: center;
 }
 
 .mealplancontainer {
