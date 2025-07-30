@@ -1,5 +1,6 @@
 import React, {useState} from "react";
 import styles from "../styles/RenameMealPlan.module.css"
+import Button from "./Button";
 
 export default function Rename({name, onRenameComplete, onCancel}) {
     const [newName, setnewName] = useState("");
@@ -23,8 +24,8 @@ export default function Rename({name, onRenameComplete, onCancel}) {
                         <h1 className={styles.title}>Rename Your Meal Plan</h1>
                         <input className={styles.input} placeholder="Enter a new name" value={newName} onChange={handleInputChange}/>
                         <div className={styles.button2Container}>
-                            <button className={styles.button2} onClick={handleSubmit}>Rename</button>
-                            <button className={styles.button2} onClick = {() => onCancel()}>Cancel</button>
+                            <Button text="Rename" bvariant="darkGreen" className={styles.warnButton} onClick={handleSubmit}/>
+                            <Button text="Cancel" bvariant="darkGreen" className={styles.warnButton} onClick={(name) => onCancel()}/>
                         </div>
                     </div>
                 </>
