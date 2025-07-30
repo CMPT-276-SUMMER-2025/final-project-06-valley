@@ -10,12 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "-": "^0.0.1",
     "emailjs-com": "^3.2.0",
+    "@zxing/library": "^0.21.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-router-dom": "^7.7.1",
-    "save": "^2.9.0"
+    "react-router-dom": "^7.7.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.30.1",
