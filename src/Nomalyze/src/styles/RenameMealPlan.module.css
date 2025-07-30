@@ -9,13 +9,12 @@
 .input {
     all: unset;
     background-color: #F8FFE5;
-    border-radius: 3px;
-    border: 2px solid ;
-    width: 150px;
-    height: 30px;
     margin-bottom: 20px;
-    padding: 3px;
-    font-family: "Gabarito";
+    font-size: 20px;
+    padding: 10px 20px;
+    font-family: 'Gabarito';
+    color: #0DB58A;
+    border-radius: 20px;
 }
 
 .button {
@@ -57,10 +56,12 @@
     padding: 15px;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-align: center;
 }
 
 .button2Container {
     display: flex;
-    gap: 5px;
+    justify-content: space-between;
+    
 }
