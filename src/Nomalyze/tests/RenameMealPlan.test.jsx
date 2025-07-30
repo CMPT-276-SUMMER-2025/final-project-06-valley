@@ -54,10 +54,3 @@ describe ("Rename meal plan component", () => {
         
     })
 })
-
-
-/* rename test:
-1. check if the new name properly trims
-2. check if input properly triggers event listener   
-3. the pop up appears
-4. cancel button works */
