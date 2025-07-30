@@ -266,7 +266,7 @@ const ChatBot = () => {
                     }}
                 />
                 <div>
-                    <h3>The Nomalyze</h3>
+                    <h3>The Nomalyzer</h3>
                     <div className={styles.status}>Online</div>
                 </div>
                 </div>

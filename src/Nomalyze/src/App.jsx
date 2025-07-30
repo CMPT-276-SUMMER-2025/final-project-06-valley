@@ -1,11 +1,11 @@
 import { BrowserRouter, Routes, Route} from "react-router-dom"
+import About from './pages/About'
 import YourMealPlans from "./pages/YourMealPlans"
 import MealPlanLanding from "./pages/MealPlanLanding"
 import MealPlanOverview from "./pages/MealPlanOverview"
-import Home from './pages/Home';
+import Home from './pages/Home'
 import Navbar from "./components/Navbar"
 import ChatBot from "./components/ChatBot"
-import About from './pages/About.jsx'
 import './App.css'
 
 
