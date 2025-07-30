@@ -1,0 +1,165 @@
+.footer
+{
+    padding-top: 2%;
+    padding-bottom: 2%;
+    width : 100vw;
+    font-family: 'Gabarito', sans-serif;
+    margin : 0px;
+    font-size : 1.1rem;
+}
+
+button
+{
+    background-color: transparent;
+    border: 0px;
+    font-family: inherit;
+    font-size: inherit;
+    color : inherit;
+    padding : 0;
+    cursor : pointer;
+}
+
+.aboutLink
+{
+    font-family: inherit;
+    font-size: inherit;
+    color : inherit;
+    padding : 0;
+    cursor : pointer;
+}
+
+.beige
+{
+    background-color: #F8FFE5;
+    color : #0DB58A;
+}
+
+.green
+{
+    color: #F8FFE5;
+    background-color : #0DB58A;
+}
+
+#logo
+{
+    margin : auto;
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+}
+
+#logo img
+{
+    width : 50%;
+    object-fit: contain;
+    margin : 20px;
+    padding : 0;
+}
+
+#links
+{
+    display : flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width : 250px;
+    margin : 0;
+    padding : 0;
+}
+
+a
+{
+    text-decoration: none;
+    color : inherit;
+}
+
+#class
+{
+    margin : 0;
+    padding : 0;
+}
+
+#footerContent
+{
+    max-width: 1500px;
+    display : flex;
+    justify-content: space-between;
+    margin : 20px auto;
+    padding : 0 50px;
+    margin-bottom: 0;
+}
+
+.popupBox
+{
+    position : fixed;
+    width: 50%;
+    min-width : 500px;
+    align-items: center;
+    z-index : 1001;
+    display : flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #0DB58A;
+    padding: 2% 0;
+    border-radius: 30px;
+}
+
+.dim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popupBox button
+{
+    width: fit-content;
+    align-self: flex-end;
+    margin-right : 5%;
+}
+
+.popupBox img
+{
+    width: 20px;
+}
+
+
+.APIdocs
+{
+    color : #F8FFE5;
+    align-self: flex-start;
+    margin-left : 10%;
+    margin-bottom : 5%;
+    width : 70%;
+    background-color: #0c9a76;
+    padding : 10px;
+    display : flex;
+    justify-content: space-between;
+}
+
+.APIdocs:hover
+{
+    background-color: #0A8465;
+}
+
+@media only screen and (max-width : 850px)
+{
+    #footerContent
+    {
+        max-width: 1500px;
+        display : flex;
+        flex-direction: column;
+        width : 60%;
+        margin : 20px auto;
+        padding : 0 50px;
+        margin-bottom: 0;
+        align-items: center;
+        justify-content: center;
+    }
+    
+}

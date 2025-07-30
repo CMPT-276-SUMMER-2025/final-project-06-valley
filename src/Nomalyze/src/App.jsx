@@ -1,11 +1,13 @@
-import { BrowserRouter, Routes, Route} from "react-router-dom"
-import YourMealPlans from "./pages/YourMealPlans"
-import MealPlanLanding from "./pages/MealPlanLanding"
-import MealPlanOverview from "./pages/MealPlanOverview"
+import { BrowserRouter, Routes, Route} from "react-router-dom";
+import About from './pages/About';
+import YourMealPlans from "./pages/YourMealPlans";
+import MealPlanLanding from "./pages/MealPlanLanding";
+import MealPlanOverview from "./pages/MealPlanOverview";
 import Home from './pages/Home';
-import Navbar from "./components/Navbar"
-import About from './pages/About.jsx'
-import './App.css'
+import Navbar from "./components/Navbar";
+import ChatBot from "./components/ChatBot";
+import Footer from "./components/Footer";
+import './App.css';
 
 
 function App() {
@@ -20,6 +22,8 @@ function App() {
           <Route path="/your-meal-plans" element={<YourMealPlans/>}/>
           <Route path="/meal-plan/:name" element={<MealPlanOverview/>}/>
         </Routes>
+        <ChatBot />
+        <Footer beigeBG={false}/>
       </BrowserRouter>
     </div>
   )

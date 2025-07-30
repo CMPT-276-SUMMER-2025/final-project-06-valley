@@ -4,6 +4,8 @@ import plusSign from "../assets/YourMealPlans/plusSign.png";
 import CreateMealPlan from "../components/CreateMealPlanButton";
 import React, { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import trash from "../assets/YourMealPlans/trash.png"
+import Button from "../components/Button"
 
 export default function YourMealPlans() {
   const [show, setShow] = useState(false);

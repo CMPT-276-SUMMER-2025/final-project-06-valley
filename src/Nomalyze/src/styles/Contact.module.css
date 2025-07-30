@@ -1,0 +1,109 @@
+#contactForm
+{
+    display : flex;
+    align-items: flex-end;
+    width : 80%;
+    min-width : 400px;
+    height: 300px;
+    font-family : Gabarito;
+}
+
+label
+{
+    margin-bottom : 10px;
+}
+#contactFields
+{
+    display : flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+}
+
+#email
+{
+    display: flex;
+    flex-direction: column;
+}
+
+#message
+{
+    display: flex;
+    flex-direction: column;
+}
+
+form button
+{
+    width : fit-content;
+    height: fit-content;
+    font-size: 1rem;
+    margin : 20px;
+    margin-bottom: 5px;
+    background-color: #0A8465; 
+    padding : 10px;
+    color:#F8FFE5;
+    border-radius: 50px;
+}
+
+form button:hover
+{
+    background-color: #0da57f;
+}
+
+.contLabel
+{
+    font-size: 1rem;
+    color : #F8FFE5;
+}
+
+input
+{
+    font-family: inherit;
+    font-size: 0.8rem;
+    border: none;
+    background-color: #F8FFE5;
+    color : #0DB58A;
+    border-radius : 30px;
+    outline : none;
+    padding : 10px;
+
+}
+
+::placeholder
+{
+    color : #0A8465;
+}
+
+textarea
+{
+    font-family: inherit;
+    font-size: 0.8rem;
+    resize: none;
+    border: none;
+    background-color: #F8FFE5;
+    color : #0DB58A;
+    outline : none;
+    padding : 7px;
+    border-radius: 10px;
+    height : 150px;
+}
+
+.status
+{
+    color : #F8FFE5;
+    font-size: xx-large;
+}
+
+.anotherMsg
+{
+    color : #F8FFE5;
+    background-color: #0da57f;
+    padding: 10px;
+    border-radius: 20px;
+}
+
+.anotherMsg:hover
+{
+    background-color: #0A8465;
+}
