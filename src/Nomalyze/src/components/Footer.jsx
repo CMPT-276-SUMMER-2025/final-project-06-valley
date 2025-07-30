@@ -15,6 +15,9 @@ export default function Footer({beigeBG})
     
     return(
         <div className={`${style.footer} ${beigeBG ? style.beige : style.green}`}>
+            
+            <hr></hr>
+            
             <div id={style.logo}>
                 <img src={beigeBG ? LogoG : LogoB} alt="Nomalyze logo"></img>
             </div>

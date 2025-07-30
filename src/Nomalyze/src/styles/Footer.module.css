@@ -55,7 +55,7 @@ button
 
 #logo img
 {
-    width : 50%;
+    width : clamp(100px, 30%, 300px);
     object-fit: contain;
     margin : 20px;
     padding : 0;
@@ -81,15 +81,19 @@ a
 {
     margin : 0;
     padding : 0;
+    flex : 1;
+    min-width : 150px;
+    text-align: center;
 }
 
 #footerContent
 {
-    max-width: 1500px;
+    flex-wrap: wrap;
+    max-width: 100%;
     display : flex;
     justify-content: space-between;
     margin : 20px auto;
-    padding : 0 50px;
+    padding : 0 5vw;
     margin-bottom: 0;
 }
 

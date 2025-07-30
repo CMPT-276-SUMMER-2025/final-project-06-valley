@@ -1,7 +1,6 @@
 import styles from "../styles/MealPlanOverview.module.css"
 import { useParams } from "react-router-dom"
 import Footer from '../components/Footer.jsx'
-import styles from "../styles/MealPlanOverview.module.css";
 import React, { useState } from "react";
 import MealSection from "../components/MealSection";
 import NutritionPieChart from "../components/PieChart";
@@ -48,6 +47,10 @@ const MealPlanOverview = () => {
         {/* RIGHT: Pie Chart Component */}
         <NutritionPieChart selectedDay={selectedDay} />
       </div>
+
+        <div className={styles.footer}>
+            <Footer beigeBG={true}></Footer>
+        </div>
     </div>
   );
 };

@@ -77,6 +77,10 @@ export default function YourMealPlans() {
           />
         </div>
       </div>
+
+      <div className={styles.footer}>
+            <Footer beigeBG={true}></Footer>
+      </div>
     </div>
   );
 }

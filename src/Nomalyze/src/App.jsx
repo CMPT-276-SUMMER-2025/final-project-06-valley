@@ -23,7 +23,6 @@ function App() {
           <Route path="/meal-plan/:name" element={<MealPlanOverview/>}/>
         </Routes>
         <ChatBot />
-        <Footer beigeBG={false}/>
       </BrowserRouter>
     </div>
   )
