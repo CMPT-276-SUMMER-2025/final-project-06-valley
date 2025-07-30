@@ -1,0 +1,78 @@
+.wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 3px;
+
+}
+
+.input {
+    all: unset;
+    background-color: #F8FFE5;
+    border-radius: 3px;
+    border: 2px solid ;
+    width: 140px;
+    margin-bottom: 20px;
+    padding: 3px;
+    font-family: "Gabarito";
+}
+
+.button {
+    all: unset;
+    background-color: #0A8465;
+    color: #F8FFE5;
+    padding: 7px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: "Gabarito";
+    width: 140px;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.2);
+    z-index: 99;
+}
+
+
+.title {
+    font-family: "Gabarito";
+    color:#F8FFE5;
+    text-align: center;
+    font-size: 25px;
+}
+
+.renameContainer {
+    position: fixed;
+    z-index: 100;
+    top: 50vh;
+    left:50vw;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #0A8465;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.button2Container {
+    display: flex;
+    gap: 5px;
+}
+
+.button2 {
+    all: unset;
+    background-color: #243F30;
+    border: 2px solid #F8FFE5;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 7px;
+    color: #F8FFE5;
+    font-family: "Gabarito";
+    font-size: 13px;
+}

@@ -1,0 +1,396 @@
+#About
+{
+    margin : 0;
+    padding : 0;
+}
+
+body
+{
+    font-size: 100%;
+}
+
+#About1
+{
+    background-color: #F8FFE5;
+    width : 100%;
+    font-family : Gabarito;
+    padding : 70px 0px 120px 0px;
+}
+
+#About2 img
+{
+    display : none;
+}
+
+
+@media only screen and (min-width : 1200px) {
+
+    #memberList
+    {
+        display : flex;
+        justify-content: space-between;
+        width : 70%;
+        margin-left: 15%;
+        margin-top: 60px;
+        max-width: 1000px;
+    }
+
+    #aboutTitle
+    {
+        color : #0DB58A;
+        font-weight: bolder;
+        margin-left : 15%;
+        font-size: 3.125rem;
+        margin-bottom : 30px;
+    }
+
+    #members
+    {
+        color: #31313D;
+        font-weight: bolder;
+        margin-left: 15%;
+        font-size : 1.875rem;
+    }
+
+    #About2
+    {
+        font-family : Gabarito;
+        width : 100%;
+        background-color: #0DB58A;
+        color: #F8FFE5;
+        padding: 70px 0px 0px 0px;
+    }
+
+    #About2Content
+    {
+        display : flex;
+        margin-left : 15%;
+    }
+
+    #About2Content > div
+    {
+        width : 42.5%;
+        max-width: 800px;
+    }
+
+    #About2 p
+    {
+        white-space: pre-line;
+        margin : 0px;
+        font-size: 1rem;
+    }
+
+    #About2 p div
+    {
+        font-weight: bolder;
+    }
+
+    #About2 img
+    {
+        display: block;
+        height : 70%;
+        object-fit: contain;
+        max-width: 700px;
+    }
+
+    #About2 h2
+    {
+        font-size: 3.125rem;
+        margin: 0px 0px 10% 0px;
+        font-weight: bold;
+    }
+}
+
+@media only screen and (min-width : 992px) and (max-width : 1199px){
+
+    #memberList
+    {
+        display : flex;
+        justify-content: space-between;
+        width : 80%;
+        margin-left : 15%;
+        margin-top: 60px;
+    }
+
+    #aboutTitle
+    {
+        color : #0DB58A;
+        font-weight: bolder;
+        margin-left : 15%;
+        font-size: 3.125rem;
+        margin-bottom : 30px;
+    }
+
+    #members
+    {
+        color: #31313D;
+        font-weight: bolder;
+        margin-left: 15%;
+        font-size : 1.875rem;
+    }
+
+    #About2
+    {
+        font-family : Gabarito;
+        width : 100%;
+        background-color: #0DB58A;
+        color: #F8FFE5;
+        padding: 70px 0px 0px 0px;
+
+    }
+
+    #About2Content
+    {
+        display : flex;
+        margin-left : 15%;
+    }
+
+    #About2Content > div
+    {
+        max-width: 800px;
+        width : 80%;
+    }
+
+    #About2 p
+    {
+        white-space: pre-line;
+        margin : 0px;
+        font-size: 1rem;
+    }
+
+    #About2 p div
+    {
+        font-weight: bolder;
+    }
+    
+    #About2 h2
+    {
+        font-size: 3.125rem;
+        margin: 0px 0px 30px 0px;
+        font-weight: bold;
+    }
+}
+
+@media only screen and (min-width : 768px) and (max-width : 991px){
+
+    #memberList
+    {
+        display : flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        width : 60%;
+        min-width: 450px;
+        max-width : 500px;
+        margin : auto;
+        margin-top: 60px;
+    }
+
+    #aboutTitle
+    {
+        color : #0DB58A;
+        font-weight: bolder;
+        margin-left : 15%;
+        font-size: 3.125rem;
+        margin-bottom : 30px;
+    }
+
+    #members
+    {
+        color: #31313D;
+        font-weight: bolder;
+        margin-left: 15%;
+        font-size : 1.875rem;
+    }
+
+    #About2
+    {
+        font-family : Gabarito;
+        width : 100%;
+        background-color: #0DB58A;
+        color: #F8FFE5;
+        padding: 70px 0px 0px 0px;
+
+    }
+
+    #About2Content
+    {
+        display : flex;
+        margin-left : 15%;
+    }
+
+    #About2Content > div
+    {
+        max-width: 800px;
+        width : 80%;
+    }
+
+    #About2 p
+    {
+        white-space: pre-line;
+        margin : 0px;
+        font-size: 1rem;
+    }
+
+    #About2 p div
+    {
+        font-weight: bolder;
+    }
+
+    #About2 h2
+    {
+        font-size: 3.125rem;
+        margin: 0px 0px 30px 0px;
+        font-weight: bold;
+    }
+}
+
+@media only screen and (min-width : 601px) and (max-width : 767px){
+
+    #memberList
+    {
+        display : flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        width : 60%;
+        min-width: 450px;
+        max-width : 500px;
+        margin : auto;
+        margin-top: 60px;
+    }
+
+    #aboutTitle
+    {
+        color : #0DB58A;
+        font-weight: bolder;
+        margin-left : 15%;
+        font-size: 3.125rem;
+        margin-bottom : 30px;
+    }
+
+    #members
+    {
+        color: #31313D;
+        font-weight: bolder;
+        margin-left: 15%;
+        font-size : 1.875rem;
+    }
+
+    #About2
+    {
+        font-family : Gabarito;
+        width : 100%;
+        background-color: #0DB58A;
+        color: #F8FFE5;
+        padding: 70px 0px 0px 0px;
+
+    }
+
+    #About2Content
+    {
+        display : flex;
+        margin-left : 15%;
+    }
+
+    #About2Content > div
+    {
+        max-width: 800px;
+        width : 80%;
+    }
+
+    #About2 p
+    {
+        white-space: pre-line;
+        margin : 0px;
+        font-size: 1rem;
+    }
+
+    #About2 p div
+    {
+        font-weight: bolder;
+    }
+
+    #About2 h2
+    {
+        font-size: 3.125rem;
+        margin: 0px 0px 30px 0px;
+        font-weight: bold;
+    }
+}
+
+@media only screen and (max-width : 600px) {
+
+    #aboutTitle
+    {
+        color : #0DB58A;
+        font-weight: bolder;
+        margin: 0 auto;
+        font-size: 3.125rem;
+        width : fit-content;
+    }
+
+    #members
+    {
+        color: #31313D;
+        font-weight: bolder;
+        width : fit-content;
+        margin : 0 auto;
+        font-size : 1.875rem;
+    }
+
+    #memberList
+    {
+        display : flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        width : 90%;
+        max-width: 450px;
+        margin : 0 auto;
+        margin-top: 60px;
+        height : fit-content;
+    }
+
+    #About2
+    {
+        font-family : Gabarito;
+        width : 100%;
+        background-color: #0DB58A;
+        color: #F8FFE5;
+        padding: 70px 0px 0px 0px;
+
+    }
+
+    #About2Content
+    {
+        display : flex;
+        margin-left : 15%;
+
+    }
+
+    #About2Content > div
+    {
+        width : 90%;
+        max-width: 800px;
+    }
+
+    #About2 p
+    {
+        white-space: pre-line;
+        margin : 0px;
+        font-size: 1rem;
+    }
+
+    #About2 p div
+    {
+        font-weight: bolder;
+    }
+
+    #About2 h2
+    {
+        font-size: 2.5rem;
+        margin: 0px 0px 30px 0px;
+        font-weight: bold;
+        width : fit-content;
+        margin: auto;
+        margin-bottom: 30px;
+    }
+}
