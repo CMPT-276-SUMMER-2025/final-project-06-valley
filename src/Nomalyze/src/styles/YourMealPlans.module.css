@@ -149,8 +149,11 @@
     gap: 50px;
 }
 
-
-
 .plus {
     width: 18px;
+}
+
+.footer
+{
+    margin-top : 50px;
 }

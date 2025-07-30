@@ -1,11 +1,16 @@
 .footer
 {
-    padding-top: 2%;
-    padding-bottom: 2%;
-    width : 100vw;
-    font-family: 'Gabarito', sans-serif;
+    width : 100%;
+    font-family: Gabarito;
     margin : 0px;
     font-size : 1.1rem;
+}
+
+hr
+{
+    width : 90%;
+    margin: 0 auto;
+    padding: 0;
 }
 
 button
@@ -50,7 +55,7 @@ button
 
 #logo img
 {
-    width : 50%;
+    width : clamp(100px, 30%, 300px);
     object-fit: contain;
     margin : 20px;
     padding : 0;
@@ -76,15 +81,19 @@ a
 {
     margin : 0;
     padding : 0;
+    flex : 1;
+    min-width : 150px;
+    text-align: center;
 }
 
 #footerContent
 {
-    max-width: 1500px;
+    flex-wrap: wrap;
+    max-width: 100%;
     display : flex;
     justify-content: space-between;
     margin : 20px auto;
-    padding : 0 50px;
+    padding : 0 5vw;
     margin-bottom: 0;
 }
 

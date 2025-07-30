@@ -18,6 +18,20 @@
   border-radius: 0.5rem;
   overflow: hidden;
 }
+.title {
+    margin: 0;
+    padding-left: 50px;
+    padding-top: 50px;
+    color: #F8FFE5;
+    font-family: "Gabarito";
+    font-size: 70px;
+    font-weight: 600;
+}
+
+.footer
+{
+    margin-top : 25%;
+}
 
 /* Individual day buttons */
 .dayButton {
@@ -211,4 +225,9 @@
     font-size: 0.8125rem;
     gap: 0.5rem;
   }
+}
+
+.footer
+{
+    margin-top: 50px;
 }
