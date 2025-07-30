@@ -2,30 +2,74 @@ import React, { useState, useEffect } from "react";
 import styles from "../styles/MealSection.module.css";
 import AddFoodMenu from "./AddFoodMenu";
 
-const MealSection = ({ type }) => {
+const MealSection = ({ type, selectedDay = "Sunday" }) => {
   const [expanded, setExpanded] = useState(true);
   const [items, setItems] = useState([]);
   const [showAddFoodMenu, setShowAddFoodMenu] = useState(false);
+  const [expandedItems, setExpandedItems] = useState({}); // Track which items are expanded
 
-  // Load items from localStorage on component mount
+  // Create a unique storage key for each day and meal type
+  const storageKey = `${selectedDay}_MealPlan`;
+
+  // Load items from localStorage using day-specific structure
   useEffect(() => {
-    const savedItems = localStorage.getItem(`meal_${type.toLowerCase()}`);
-    if (savedItems) {
-      setItems(JSON.parse(savedItems));
+    const allmealPlansJSON = localStorage.getItem("MealPlans");
+    const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
+    
+    // Check if this day's meal plan exists and has items for this meal type
+    if (allmealPlans[storageKey] && allmealPlans[storageKey][type] && allmealPlans[storageKey][type].items) {
+      setItems(allmealPlans[storageKey][type].items);
+    } else {
+      setItems([]);
     }
-  }, [type]);
+  }, [storageKey, type, selectedDay]);
 
-  // Save items to localStorage whenever items change
+  // Listen for localStorage changes (when AddFoodForm adds items)
   useEffect(() => {
-    localStorage.setItem(`meal_${type.toLowerCase()}`, JSON.stringify(items));
-  }, [items, type]);
+    const handleStorageChange = () => {
+      const allmealPlansJSON = localStorage.getItem("MealPlans");
+      const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
+      
+      if (allmealPlans[storageKey] && allmealPlans[storageKey][type] && allmealPlans[storageKey][type].items) {
+        setItems(allmealPlans[storageKey][type].items);
+      } else {
+        setItems([]);
+      }
+    };
+
+    // Listen for storage events (when localStorage is modified)
+    window.addEventListener('storage', handleStorageChange);
+    
+    // Also listen for custom events we'll dispatch when items are added
+    window.addEventListener('mealPlanUpdated', handleStorageChange);
+
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('mealPlanUpdated', handleStorageChange);
+    };
+  }, [storageKey, type]);
 
   const handleAddClick = () => {
     setShowAddFoodMenu(true);
   };
 
   const handleRemoveItem = (indexToRemove) => {
-    setItems(prevItems => prevItems.filter((_, index) => index !== indexToRemove));
+    const allmealPlansJSON = localStorage.getItem("MealPlans");
+    const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
+
+    if (allmealPlans[storageKey] && allmealPlans[storageKey][type] && allmealPlans[storageKey][type].items) {
+      // Remove the item at the specified index
+      allmealPlans[storageKey][type].items = allmealPlans[storageKey][type].items.filter((_, index) => index !== indexToRemove);
+      
+      // Save back to localStorage
+      localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
+      
+      // Update local state
+      setItems(allmealPlans[storageKey][type].items);
+      
+      // Dispatch custom event to notify other components
+      window.dispatchEvent(new CustomEvent('mealPlanUpdated'));
+    }
   };
 
   const handleCloseAddFoodMenu = () => {
@@ -33,10 +77,51 @@ const MealSection = ({ type }) => {
   };
 
   const handleAddFoodItem = (foodItem) => {
+    // This is for the simple "My Meals" button functionality
+    // The actual food adding with nutrition info is handled by AddFoodForm
     if (foodItem && foodItem.trim()) {
-      setItems(prevItems => [...prevItems, foodItem.trim()]);
+      const allmealPlansJSON = localStorage.getItem("MealPlans");
+      const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
+
+      // Initialize structure if it doesn't exist
+      if (!allmealPlans[storageKey]) {
+        allmealPlans[storageKey] = { name: storageKey };
+      }
+
+      if (!allmealPlans[storageKey][type]) {
+        allmealPlans[storageKey][type] = { items: [] };
+      }
+
+      // Create a simple food object (for manually added items)
+      const newFood = {
+        product_name: foodItem.trim(),
+        amount: "0g",
+        calories: 0,
+        protein: 0,
+        sodium: 0,
+        sugar: 0,
+        carbs: 0,
+        fat: 0,
+        fiber: 0,
+      };
+
+      allmealPlans[storageKey][type].items.push(newFood);
+      localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
+      
+      // Update local state
+      setItems(allmealPlans[storageKey][type].items);
+      
+      // Dispatch custom event to notify other components
+      window.dispatchEvent(new CustomEvent('mealPlanUpdated'));
     }
     setShowAddFoodMenu(false);
+  };
+
+  const toggleItemExpansion = (index) => {
+    setExpandedItems(prev => ({
+      ...prev,
+      [index]: !prev[index]
+    }));
   };
 
   return (
@@ -55,14 +140,70 @@ const MealSection = ({ type }) => {
           <div className={styles.foodList}>
             {items.map((item, i) => (
               <div key={i} className={styles.foodItem}>
-                <span>{item}</span>
-                <button 
-                  className={styles.removeButton}
-                  onClick={() => handleRemoveItem(i)}
-                  title="Remove item"
+                <div 
+                  className={styles.foodHeader}
+                  onClick={() => toggleItemExpansion(i)}
                 >
-                  ×
-                </button>
+                  <div className={styles.foodInfo}>
+                    <span className={styles.foodName}>{item.product_name || item}</span>
+                    {item.amount && item.amount !== "0g" && (
+                      <span className={styles.foodAmount}>({item.amount})</span>
+                    )}
+                  </div>
+                  <div className={styles.foodHeaderRight}>
+                    <button 
+                      className={styles.removeButton}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleRemoveItem(i);
+                      }}
+                      title="Remove item"
+                    >
+                      ×
+                    </button>
+                    {item.amount && item.amount !== "0g" && (
+                      <span className={styles.dropdownArrow}>
+                        {expandedItems[i] ? "▲" : "▼"}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                
+                {/* Collapsible nutrition info */}
+                {expandedItems[i] && item.amount && item.amount !== "0g" && (
+                  <div className={styles.nutritionSection}>
+                    <div className={styles.amountRow}>
+                      <span className={styles.amountLabel}>Amount</span>
+                      <span className={styles.amountValue}>{item.amount}</span>
+                    </div>
+                    <div className={styles.nutritionGrid}>
+                      <div className={styles.nutritionItem}>
+                        <span className={styles.nutritionValue}>{item.calories || 0}</span>
+                        <span className={styles.nutritionLabel}>Calories</span>
+                      </div>
+                      <div className={styles.nutritionItem}>
+                        <span className={styles.nutritionValue}>{item.carbs || 0}g</span>
+                        <span className={styles.nutritionLabel}>Carbs</span>
+                      </div>
+                      <div className={styles.nutritionItem}>
+                        <span className={styles.nutritionValue}>{item.protein || 0}g</span>
+                        <span className={styles.nutritionLabel}>Protein</span>
+                      </div>
+                      <div className={styles.nutritionItem}>
+                        <span className={styles.nutritionValue}>{item.fat || 0}g</span>
+                        <span className={styles.nutritionLabel}>Fat</span>
+                      </div>
+                      <div className={styles.nutritionItem}>
+                        <span className={styles.nutritionValue}>{item.sugar || 0}g</span>
+                        <span className={styles.nutritionLabel}>Sugar</span>
+                      </div>
+                      <div className={styles.nutritionItem}>
+                        <span className={styles.nutritionValue}>{item.fiber || 0}g</span>
+                        <span className={styles.nutritionLabel}>Fiber</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -76,7 +217,7 @@ const MealSection = ({ type }) => {
 
       {/* AddFoodMenu with sliding animation */}
       <AddFoodMenu 
-        mealPlanName={type}
+        mealPlanName={storageKey}
         isOpen={showAddFoodMenu}
         onClose={handleCloseAddFoodMenu}
         onAddFood={handleAddFoodItem}

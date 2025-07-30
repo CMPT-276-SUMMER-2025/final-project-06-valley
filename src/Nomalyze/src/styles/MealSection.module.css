@@ -1,11 +1,13 @@
+/* MealSection.module.css */
+
 .mealSection {
   margin-bottom: 0.5rem;
   background: #0DB58A;
   color: white;
-  padding: 0;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   font-family: 'Gabarito', sans-serif;
   overflow: hidden;
+  padding-bottom: 0.625rem;
 }
 
 .mealHeader {
@@ -14,7 +16,7 @@
   align-items: center;
   font-weight: bold;
   font-size: 1rem;
-  padding: 12px 16px;
+  padding: 0.75rem 1rem;
   background: #0DB58A;
 }
 
@@ -24,17 +26,16 @@
 
 .addButton {
   background: transparent;
-  border: 2px solid white;
+  border: 0.125rem solid white;
   border-radius: 50%;
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
   color: white;
-  font-size: 16px;
+  font-size: 1rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  line-height: 1;
 }
 
 .addButton:hover {
@@ -42,35 +43,68 @@
 }
 
 .foodList {
-  background: white;
-  padding: 0;
+  background: #F8FFE5;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .foodItem {
   background: white;
   color: #333;
-  margin: 0;
-  padding: 12px 16px;
-  border-bottom: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.0625rem 0.25rem rgba(0,0,0,0.1);
   font-size: 0.9rem;
+  overflow: hidden;
+}
+
+.foodHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 0.875rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-.foodItem:last-child {
-  border-bottom: none;
+.foodHeader:hover {
+  background: #f8f9fa;
+}
+
+.foodInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.foodName {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #0A8465;
+}
+
+.foodAmount {
+  font-size: 0.875rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.foodHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .removeButton {
   background: transparent;
   border: none;
   color: #999;
-  font-size: 18px;
+  font-size: 1.125rem;
   cursor: pointer;
-  padding: 0;
-  width: 20px;
-  height: 20px;
+  padding: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -82,11 +116,72 @@
   color: #666;
 }
 
+.dropdownArrow {
+  font-size: 0.75rem;
+  color: #0A8465;
+  margin-left: 0.25rem;
+}
+
+.nutritionSection {
+  padding: 0 1rem 1rem 1rem;
+  background: #f8f9fa;
+  border-top: 0.0625rem solid #e9ecef;
+}
+
+.amountRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.375rem 0.625rem;
+  background: #eef5e6;
+  border-radius: 0.25rem;
+  margin-bottom: 0.625rem;
+}
+
+.amountLabel {
+  font-weight: 600;
+  color: #666;
+  font-size: 0.875rem;
+}
+
+.amountValue {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.875rem;
+}
+
+.nutritionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.625rem;
+  margin-top: 0.5rem;
+}
+
+.nutritionItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.375rem;
+}
+
+.nutritionValue {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.125rem;
+}
+
+.nutritionLabel {
+  font-size: 0.75rem;
+  color: #666;
+}
+
 .dropdownToggle {
   text-align: center;
   cursor: pointer;
-  font-size: 12px;
-  padding: 8px;
+  font-size: 0.75rem;
+  padding: 0.5rem;
   background: #0DB58A;
   color: white;
 }
