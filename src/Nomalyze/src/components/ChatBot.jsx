@@ -23,79 +23,86 @@ const ChatBot = () => {
     const [inputMessage, setInputMessage] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [hasNewMessage, setHasNewMessage] = useState(false);
+    const [savedScrollPosition, setSavedScrollPosition] = useState(0);
     const messagesEndRef = useRef(null);
+    const messagesContainerRef = useRef(null);
 
-    // Initialize Gemini AI with error checking
+    // Initialize Gemini AI
     const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
-    
-    if (!apiKey) {
-        console.error('VITE_GEMINI_API_KEY is not set in environment variables');
-    }
-    
     const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
     
-    // Try to use gemini-1.5-flash, but fallback to gemini-pro if needed
-    const getPrimaryModel = () => {
+    // Get the primary model, fallback to gemini-pro if needed
+    const getModel = () => {
+        if (!genAI) return null;
         try {
-        return genAI ? genAI.getGenerativeModel({ model: "gemini-1.5-flash" }) : null;
+            return genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
         } catch (error) {
-        console.warn('Failed to initialize gemini-1.5-flash, trying fallback model');
-        return genAI ? genAI.getGenerativeModel({ model: "gemini-pro" }) : null;
+            console.warn('Falling back to gemini-pro model');
+            return genAI.getGenerativeModel({ model: "gemini-pro" });
         }
     };
     
-    const getFallbackModel = () => {
-        try {
-        return genAI ? genAI.getGenerativeModel({ model: "gemini-pro" }) : null;
-        } catch (error) {
-        console.error('Failed to initialize fallback model');
-        return null;
-        }
-    };
-    
-    const model = getPrimaryModel();
-    const fallbackModel = getFallbackModel();
+    const model = getModel();
 
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     };
 
+    // Save scroll position when closing the chat
+    const saveScrollPosition = () => {
+        if (messagesContainerRef.current) {
+            setSavedScrollPosition(messagesContainerRef.current.scrollTop);
+        }
+    };
+
+    // Restore scroll position when opening the chat
+    const restoreScrollPosition = () => {
+        if (messagesContainerRef.current) {
+            messagesContainerRef.current.scrollTop = savedScrollPosition;
+        }
+    };
+
     useEffect(() => {
-        scrollToBottom();
-    }, [messages]);
+        // Only auto-scroll to bottom for new messages if chat is open
+        if (isOpen) {
+            scrollToBottom();
+        }
+    }, [messages, isOpen]);
 
     useEffect(() => {
         if (!isOpen && hasNewMessage) {
-        setHasNewMessage(false);
+            setHasNewMessage(false);
         }
     }, [isOpen]);
+
+    // Modified useEffect to restore scroll position when chat opens
+    useEffect(() => {
+        if (isOpen) {
+            // Use setTimeout to ensure the DOM has rendered
+            setTimeout(() => {
+                if (savedScrollPosition > 0) {
+                    restoreScrollPosition();
+                } else {
+                    scrollToBottom();
+                }
+            }, 100);
+        }
+    }, [isOpen, savedScrollPosition]);
 
     const handleSendMessage = async () => {
         if (!inputMessage.trim() || isLoading) return;
 
         // Check if API is properly configured
-        if (!apiKey) {
-        const errorMessage = {
-            id: Date.now() + 1,
-            text: "API key is not configured. Please check your .env file and make sure VITE_GEMINI_API_KEY is set.",
-            sender: 'bot',
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            isError: true
-        };
-        setMessages(prev => [...prev, errorMessage]);
-        return;
-        }
-
-        if (!model) {
-        const errorMessage = {
-            id: Date.now() + 1,
-            text: "AI model is not initialized. Please check your API configuration.",
-            sender: 'bot',
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            isError: true
-        };
-        setMessages(prev => [...prev, errorMessage]);
-        return;
+        if (!apiKey || !model) {
+            const errorMessage = {
+                id: Date.now() + 1,
+                text: "API is not configured. Please check your settings.",
+                sender: 'bot',
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                isError: true
+            };
+            setMessages(prev => [...prev, errorMessage]);
+            return;
         }
 
         const userMessage = {
@@ -110,82 +117,53 @@ const ChatBot = () => {
         setInputMessage('');
         setIsLoading(true);
 
-        // Retry logic for API calls
-        const maxRetries = 3;
-        let attempt = 0;
-        let currentModel = model;
-
-        while (attempt < maxRetries) {
         try {
-            // Create a nutrition-focused prompt
-            const nutritionPrompt = `You are a helpful nutrition and meal planning assistant for the Nomalyze app. 
-            The user asked: "${currentInput}"
-            
-            Please provide helpful, accurate, and concise advice about nutrition, meal planning, healthy eating, or food-related topics. 
-            If the question is not related to nutrition or food, politely redirect the conversation back to nutrition topics.
-            Keep your response under 150 words and be friendly and encouraging.`;
+            // Create a context-aware prompt
+            const prompt = `You are a friendly nutrition assistant for the Nomalyze app. 
 
-            const modelName = currentModel === fallbackModel ? "gemini-pro (fallback)" : "gemini-1.5-flash";
-            console.log(`Sending request to Gemini API using ${modelName} (attempt ${attempt + 1}/${maxRetries})...`);
+            Rules:
+            - If user asks about nutrition/food/health: provide practical advice (max 100 words)
+            - If user just says hello: respond warmly and briefly (max 20 words)
+            - Be friendly and conversational
+            - Be concise and specific - no disclaimers, warnings, or limitations
+
+            User message: "${currentInput}"`;
+
+            const result = await model.generateContent(prompt);
             
-            const result = await currentModel.generateContent(nutritionPrompt);
-            
-            if (!result || !result.response) {
-            throw new Error('No response received from API');
+            if (!result?.response) {
+                throw new Error('No response received');
             }
             
             const response = await result.response;
             const botResponse = response.text();
 
-            if (!botResponse || botResponse.trim() === '') {
-            throw new Error('Empty response received from API');
+            if (!botResponse?.trim()) {
+                throw new Error('Empty response received');
             }
 
             const botMessage = {
-            id: Date.now() + 1,
-            text: botResponse,
-            sender: 'bot',
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                id: Date.now() + 1,
+                text: botResponse,
+                sender: 'bot',
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
             };
 
             setMessages(prev => [...prev, botMessage]);
             
             if (!isOpen) {
-            setHasNewMessage(true);
+                setHasNewMessage(true);
             }
-            
-            // Success - break out of retry loop
-            break;
 
         } catch (error) {
-            console.error(`Error calling Gemini API (attempt ${attempt + 1}):`, error);
-            attempt++;
+            console.error('ChatBot API error:', error);
             
-            // Try fallback model on first failure if using primary model
-            if (attempt === 1 && currentModel === model && fallbackModel && error.message?.includes('503')) {
-            console.log('Switching to fallback model due to overload...');
-            currentModel = fallbackModel;
-            attempt--; // Don't count this as a retry attempt since we're switching models
-            continue;
-            }
+            let errorText = "Sorry, I'm having trouble connecting. Please try again.";
             
-            // If this is the last attempt, show error message
-            if (attempt >= maxRetries) {
-            let errorText = "I'm sorry, I'm having trouble connecting right now. Please try again in a moment.";
-            
-            // Provide more specific error messages based on the error type
-            if (error.message?.includes('503') || error.message?.includes('overloaded')) {
-                errorText = "The AI service is currently overloaded. Please try again in a few moments.";
-            } else if (error.message?.includes('API_KEY_INVALID')) {
-                errorText = "Invalid API key. Please check your Gemini API key configuration.";
-            } else if (error.message?.includes('PERMISSION_DENIED')) {
-                errorText = "Permission denied. Please check your API key permissions.";
+            if (error.message?.includes('API_KEY_INVALID')) {
+                errorText = "API key is invalid. Please check your configuration.";
             } else if (error.message?.includes('QUOTA_EXCEEDED')) {
                 errorText = "API quota exceeded. Please try again later.";
-            } else if (error.message?.includes('NETWORK')) {
-                errorText = "Network error. Please check your internet connection.";
-            } else if (error.message) {
-                errorText = `Error: ${error.message}`;
             }
             
             const errorMessage = {
@@ -196,13 +174,6 @@ const ChatBot = () => {
                 isError: true
             };
             setMessages(prev => [...prev, errorMessage]);
-            } else {
-            // Wait before retrying (exponential backoff)
-            const delay = Math.pow(2, attempt) * 1000; // 2s, 4s, 8s
-            console.log(`Retrying in ${delay/1000} seconds...`);
-            await new Promise(resolve => setTimeout(resolve, delay));
-            }
-        }
         }
         
         setIsLoading(false);
@@ -227,9 +198,13 @@ const ChatBot = () => {
     };
 
     const toggleChat = () => {
+        if (isOpen) {
+            // Save scroll position before closing
+            saveScrollPosition();
+        }
         setIsOpen(!isOpen);
         if (!isOpen) {
-        setHasNewMessage(false);
+            setHasNewMessage(false);
         }
     };
 
@@ -296,7 +271,7 @@ const ChatBot = () => {
             </div>
 
             {/* Messages Container */}
-            <div className={styles.messagesContainer}>
+            <div className={styles.messagesContainer} ref={messagesContainerRef}>
                 {messages.map((message) => (
                 <div 
                     key={message.id} 
