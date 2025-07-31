@@ -4,6 +4,7 @@ import Footer from '../components/Footer.jsx'
 import React, { useState } from "react";
 import MealSection from "../components/MealSection";
 import NutritionPieChart from "../components/PieChart";
+import { useLocation } from "react-router-dom";
 
 const MealPlanOverview = () => {
   const [selectedDay, setSelectedDay] = useState("Sunday");
@@ -17,6 +18,11 @@ const MealPlanOverview = () => {
     "Friday",
     "Saturday",
   ];
+
+  const { name } = useParams();
+  const location = useLocation();
+  const mealPlanName = location.state?.mealPlanName || name;
+
 
   return (
     <div className={styles.container}>
@@ -39,13 +45,14 @@ const MealPlanOverview = () => {
       <div className={styles.mainContent}>
         {/* LEFT: Meal Sections */}
         <div className={styles.leftPanel}>
-          <MealSection type="Breakfast" selectedDay={selectedDay} />
-          <MealSection type="Lunch" selectedDay={selectedDay} />
-          <MealSection type="Dinner" selectedDay={selectedDay} />
+          <MealSection type="Breakfast" selectedDay={selectedDay} mealPlanName={mealPlanName} />
+          <MealSection type="Lunch" selectedDay={selectedDay} mealPlanName={mealPlanName} />
+          <MealSection type="Dinner" selectedDay={selectedDay} mealPlanName={mealPlanName} />
+          <MealSection type="Snack" selectedDay={selectedDay} mealPlanName={mealPlanName} />
         </div>
 
         {/* RIGHT: Pie Chart Component */}
-        <NutritionPieChart selectedDay={selectedDay} />
+        <NutritionPieChart selectedDay={selectedDay} mealPlanName={mealPlanName} />
       </div>
 
         <div className={styles.footer}>

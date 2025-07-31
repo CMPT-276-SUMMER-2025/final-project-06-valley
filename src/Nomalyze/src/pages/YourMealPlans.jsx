@@ -9,6 +9,7 @@ import Button from "../components/Button";
 import Rename from "../components/RenameMealPlan";
 import Footer from '../components/Footer.jsx';
 import MealGenerator from "../components/MealGenerator";
+import MealPlanOverview from "./MealPlanOverview.jsx";
 
 
 export default function YourMealPlans() {
@@ -84,7 +85,7 @@ export default function YourMealPlans() {
                 .map((plan, index) => (
                     <div key={plan.name} className={styles.wrapper}>
                         <div className={styles.mealplancontainer}>
-                            <Link className={styles.mealplan} key={index} to={`/meal-plan/${encodeURIComponent(plan.name)}`}>
+                            <Link state={{mealPlanName: plan.name}} className={styles.mealplan} key={index} to={`/meal-plan/${encodeURIComponent(plan.name)}`}>
                                 <span className={styles.text}>{plan.name}</span>
                             </Link>
 

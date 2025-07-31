@@ -4,7 +4,7 @@ import styles from "../styles/BarcodeScan.module.css";
 import exitButton from "../assets/AddFoodMenu/exit.png";
 import AddFoodForm from './AddFoodForm';
 
-const BarcodeScan = forwardRef(({ onClose, mealPlanName }, ref) => {
+const BarcodeScan = forwardRef(({ onClose, mealPlanName, day, mealType }, ref) => {
     const barcodeReader = new BrowserMultiFormatReader();
     const [imageURL, setImageURL] = useState(null);
     const [barcode, setBarcode] = useState("");
@@ -115,7 +115,7 @@ const BarcodeScan = forwardRef(({ onClose, mealPlanName }, ref) => {
                             <button className={styles.addButton} onClick={() => setShowForm(product)}>Add to Meal Plan</button>
                         </div>
                         {showForm && (
-                        <AddFoodForm foodItem={showForm} mealPlanName={mealPlanName} onAdded={() => setShowForm(null)} onClose={() => setShowForm(null)}/>
+                        <AddFoodForm foodItem={showForm} mealPlanName={mealPlanName} day={day} mealType={mealType} onAdded={() => setShowForm(null)} onClose={() => setShowForm(null)}/>
                         )}
                     </div>
 

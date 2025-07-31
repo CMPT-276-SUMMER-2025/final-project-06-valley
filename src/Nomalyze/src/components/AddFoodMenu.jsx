@@ -54,7 +54,7 @@ import BarcodeScan from "./BarcodeScan.jsx"
 //     );
 // }
 
-export default function AddFoodMenu({ mealPlanName, isOpen, onClose, onAddFood }) {
+export default function AddFoodMenu({ mealPlanName, isOpen, onClose, onAddFood, day, mealType }) {
     const [showScanned, setShowScanned] = useState(false);
     const scannerRef = useRef();
 
@@ -94,7 +94,7 @@ export default function AddFoodMenu({ mealPlanName, isOpen, onClose, onAddFood }
                                 <img className={styles.exitImage} src={exitButton} alt="Close" />
                             </button>
                         </div>
-                        <SearchBar mealPlanName={mealPlanName} />
+                        <SearchBar mealPlanName={mealPlanName} day={day} mealType={mealType}/>
 
                         <div className={styles.buttonimageContainer}>
                             <button className={styles.button} onClick={handleManualAdd}>
@@ -117,7 +117,9 @@ export default function AddFoodMenu({ mealPlanName, isOpen, onClose, onAddFood }
                     <BarcodeScan 
                         ref={scannerRef} 
                         onClose={() => setShowScanned(false)} 
-                        mealPlanName={mealPlanName} 
+                        mealPlanName={mealPlanName}
+                        day={day}
+                        mealType={mealType}
                     />
                 </div>
             )}

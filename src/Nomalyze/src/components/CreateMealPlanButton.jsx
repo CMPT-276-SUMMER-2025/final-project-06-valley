@@ -20,10 +20,48 @@ export default function CreateMealPlan({trigger, onClose, onDone}) {
 
         allmealPlans[name] = {
             name: name,
-            Breakfast: {items: []},
-            Lunch: {items:[]},
-            Dinner: {items:[]},
-            Snack: {items:[]},
+            Sunday: {
+                Breakfast: {items: []},
+                Lunch: {items:[]},
+                Dinner: {items:[]},
+                Snack: {items:[]},
+            },
+            Monday: {
+                Breakfast: {items: []},
+                Lunch: {items:[]},
+                Dinner: {items:[]},
+                Snack: {items:[]},
+            },
+            Tuesday: {
+                Breakfast: {items: []},
+                Lunch: {items:[]},
+                Dinner: {items:[]},
+                Snack: {items:[]},
+            },
+            Wednesday: {
+                Breakfast: {items: []},
+                Lunch: {items:[]},
+                Dinner: {items:[]},
+                Snack: {items:[]},
+            },
+            Thursday: {
+                Breakfast: {items: []},
+                Lunch: {items:[]},
+                Dinner: {items:[]},
+                Snack: {items:[]},
+            }, 
+            Friday: {
+                Breakfast: {items: []},
+                Lunch: {items:[]},
+                Dinner: {items:[]},
+                Snack: {items:[]},
+            },
+            Saturday: {
+                Breakfast: {items: []},
+                Lunch: {items:[]},
+                Dinner: {items:[]},
+                Snack: {items:[]},
+            },
         }
 
         localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));

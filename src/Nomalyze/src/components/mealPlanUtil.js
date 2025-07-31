@@ -28,3 +28,62 @@ export function calculateProtein(nutriments, amount) {
     return (amount/100) * base;
 }
 
+export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amount }) {
+    const roundToTwo = (num) => Math.round(num * 100) / 100;
+    const parsedAmount = parseFloat(amount);
+    if (!parsedAmount || parsedAmount <= 0) {
+        throw new Error("Invalid amount");
+    }
+
+    if (!mealPlanName) {
+        throw new Error("Meal plan name is not set");
+    }
+
+    if (!day) {
+        throw new Error("Day is not selected");
+    }
+
+    if (!mealType) {
+        throw new Error("Meal type is not selected");
+    }
+
+    const newFood = {
+        product_name: foodItem.product_name || "Unknown",
+        amount: `${amount}g`,
+        calories: roundToTwo(calculateCalories(foodItem.nutriments, parsedAmount)),
+        protein: roundToTwo(calculateProtein(foodItem.nutriments, parsedAmount)),
+        sodium: roundToTwo(calculateSodium(foodItem.nutriments, parsedAmount)),
+        sugar: roundToTwo(calculateSugar(foodItem.nutriments, parsedAmount)),
+        carbs: roundToTwo(calculateCarohydrates(foodItem.nutriments, parsedAmount)),
+        fat: roundToTwo(calculateFat(foodItem.nutriments, parsedAmount)),
+    };
+
+    const allmealPlansJSON = localStorage.getItem("MealPlans");
+    const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
+
+    if (!allmealPlans[mealPlanName]) {
+        allmealPlans[mealPlanName] = {
+            name: mealPlanName,
+        };
+    }
+
+    const mealPlan = allmealPlans[mealPlanName];
+
+    if (!mealPlan[day]) {
+        mealPlan[day] = {};
+    }
+
+    if (!mealPlan[day][mealType]) {
+        mealPlan[day][mealType] = { items: [] };
+    }
+
+    mealPlan[day][mealType].items.push(newFood);
+
+    localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
+
+    window.dispatchEvent(new CustomEvent('mealPlanUpdated'));
+
+    return newFood;
+}
+
+
