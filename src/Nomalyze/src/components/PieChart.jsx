@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { PieChart, Pie, Cell, Tooltip } from "recharts";
 import styles from "../styles/PieChart.module.css";
 
-const NutritionPieChart = ({ selectedDay }) => {
+const NutritionPieChart = ({ selectedDay, mealPlanName }) => {
   const [macroData, setMacroData] = useState({ protein: 0, carbs: 0, fats: 0 });
 
   // Calculate macros from localStorage data
@@ -11,8 +11,8 @@ const NutritionPieChart = ({ selectedDay }) => {
       const allmealPlansJSON = localStorage.getItem("MealPlans");
       const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
       
-      const storageKey = `${selectedDay}_MealPlan`;
-      const dayData = allmealPlans[storageKey];
+      // const storageKey = `${selectedDay}_MealPlan`;
+      const dayData = allmealPlans[mealPlanName]?.[selectedDay];
       
       let totalProtein = 0;
       let totalCarbs = 0;

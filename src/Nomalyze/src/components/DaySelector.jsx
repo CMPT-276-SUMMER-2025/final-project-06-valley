@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import styles from "../styles/DaySelector.module.css";
 import AddFoodMenu from "./AddFoodMenu";
+import AddFoodForm from "./AddFoodForm";
 
-const DaySelector = ({ day, isSelected, onDaySelect }) => {
+const DaySelector = ({ mealPlanName, day, isSelected, onDaySelect }) => {
   const [meals, setMeals] = useState({
     Breakfast: [],
     Lunch: [],
@@ -12,7 +13,7 @@ const DaySelector = ({ day, isSelected, onDaySelect }) => {
   const [showAddFoodMenu, setShowAddFoodMenu] = useState(false);
   const [selectedMealType, setSelectedMealType] = useState("");
 
-  const storageKey = `${day}_MealPlan`;
+  // const storageKey = `${day}_MealPlan`;
 
   // Load meals from localStorage
   useEffect(() => {
@@ -20,7 +21,7 @@ const DaySelector = ({ day, isSelected, onDaySelect }) => {
       const allmealPlansJSON = localStorage.getItem("MealPlans");
       const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
       
-      const dayData = allmealPlans[storageKey];
+      const dayData = allmealPlans[mealPlanName][day];
       const newMeals = {
         Breakfast: [],
         Lunch: [],
@@ -51,7 +52,7 @@ const DaySelector = ({ day, isSelected, onDaySelect }) => {
     return () => {
       window.removeEventListener('mealPlanUpdated', handleMealPlanUpdate);
     };
-  }, [day, storageKey]);
+  }, [day, mealPlanName]);
 
   const handleAddClick = (mealType) => {
     setSelectedMealType(mealType);
@@ -62,15 +63,15 @@ const DaySelector = ({ day, isSelected, onDaySelect }) => {
     const allmealPlansJSON = localStorage.getItem("MealPlans");
     const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
 
-    if (allmealPlans[storageKey] && allmealPlans[storageKey][mealType] && allmealPlans[storageKey][mealType].items) {
-      allmealPlans[storageKey][mealType].items = allmealPlans[storageKey][mealType].items.filter((_, index) => index !== indexToRemove);
+    if (allmealPlans[mealPlanName] && allmealPlans[mealPlanName][day][mealType] && allmealPlans[mealPlanName][day][mealType].items) {
+      allmealPlans[mealPlanName][day][mealType].items = allmealPlans[mealPlanName][day][mealType].items.filter((_, index) => index !== indexToRemove);
       
       localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
       window.dispatchEvent(new CustomEvent('mealPlanUpdated'));
     }
   };
 
-  const handleAddFoodItem = (foodItem) => {
+  /*const handleAddFoodItem = (foodItem) => {
     if (foodItem && foodItem.trim()) {
       const allmealPlansJSON = localStorage.getItem("MealPlans");
       const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
@@ -100,7 +101,7 @@ const DaySelector = ({ day, isSelected, onDaySelect }) => {
       window.dispatchEvent(new CustomEvent('mealPlanUpdated'));
     }
     setShowAddFoodMenu(false);
-  };
+  };*/
 
   return (
     <>
@@ -112,7 +113,7 @@ const DaySelector = ({ day, isSelected, onDaySelect }) => {
           {day.toUpperCase()}
         </div>
 
-        {['Breakfast', 'Lunch', 'Dinner'].map(mealType => (
+        {['Breakfast', 'Lunch', 'Dinner', 'Snack'].map(mealType => (
           <div key={mealType} className={styles.mealSection}>
             <div className={styles.mealHeader}>
               <span className={styles.mealTitle}>{mealType}</span>
@@ -148,10 +149,11 @@ const DaySelector = ({ day, isSelected, onDaySelect }) => {
       </div>
 
       <AddFoodMenu 
-        mealPlanName={storageKey}
+        mealPlanName={mealPlanName}
+        day={day}
         isOpen={showAddFoodMenu}
         onClose={() => setShowAddFoodMenu(false)}
-        onAddFood={handleAddFoodItem}
+        onAdded={() => setShowAddFoodMenu(false)}
       />
     </>
   );

@@ -4,7 +4,7 @@ import styles from "../styles/SearchBar.module.css"
 import AddButton from "../assets/AddFoodMenu/AddButton.png"
 import AddFoodForm from "./AddFoodForm"
 
-export default function SearchBar ({mealPlanName}) {
+export default function SearchBar ({mealPlanName, day, mealType}) {
     
     const [input, setInput] = useState("");
     const [results, setResults] = useState([])
@@ -61,7 +61,13 @@ export default function SearchBar ({mealPlanName}) {
             )}
            
             {showForm && (
-                <AddFoodForm className={styles.addfood} foodItem={showForm} mealPlanName= {mealPlanName} onAdded={() => setShowForm(null)} onClose={() => setShowForm(null)}/>
+                <AddFoodForm 
+                className={styles.addfood} 
+                foodItem={showForm} day={day} 
+                mealType={mealType}
+                mealPlanName={mealPlanName} 
+                onAdded={() => setShowForm(null)} 
+                onClose={() => setShowForm(null)}/>
                 
             )}
         </>
