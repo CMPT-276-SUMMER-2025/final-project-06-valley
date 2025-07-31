@@ -7,53 +7,6 @@ import SearchBar from "./SearchBar.jsx"
 import BarcodeScan from "./BarcodeScan.jsx"
 
 
-// export default function AddFoodMenu({ mealPlanName }) {
-//     const [showScanned, setShowScanned] = useState(false);
-//     const scannerRef = useRef();
-
-//     useEffect(() => {
-//     if (showScanned && scannerRef.current) {
-//         scannerRef.current.openFileDialog();
-//     }
-//     }, [showScanned]);
-
-
-//     return (
-//         <>
-//             <div>
-//                 <div className={styles.top}>
-//                     <div className={styles.topRow}>
-//                     <h1 className={styles.header}>Add Food</h1>
-//                     <button className={styles.exit}>
-//                         <img className={styles.exitImage} src={exitButton} />
-//                     </button>
-//                     </div>
-//                     <SearchBar mealPlanName={mealPlanName} />
-
-//                     <div className={styles.buttonimageContainer}>
-//                     <button className={styles.button}>
-//                         <img className={styles.buttonimage} src={MyMealButton} alt="My Meals Button" />
-//                     </button>
-//                     <button className={styles.button} onClick={() => setShowScanned(true)}>
-//                         <img className={styles.buttonimage} src={BarcodeButton} alt="Scan a Barcode Button" />
-//                     </button>
-//                     </div>
-//                 </div>
-
-//                 <div className={styles.bottom}>
-//                     <h1 className={styles.subheader}>History</h1>
-//                 </div>
-//             </div>
-
-//             {showScanned && (
-//             <div className={styles.overlay}>
-//                 <BarcodeScan ref={scannerRef} onClose={() => setShowScanned(false)} mealPlanName={mealPlanName} />
-//             </div>
-//             )}
-//         </>
-//     );
-// }
-
 export default function AddFoodMenu({ mealPlanName, isOpen, onClose, onAddFood, day, mealType }) {
     const [showScanned, setShowScanned] = useState(false);
     const scannerRef = useRef();
