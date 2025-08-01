@@ -18,7 +18,7 @@ const MealSection = ({ type, selectedDay = "Sunday", mealPlanName }) => {
     const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
     
     // Check if this day's meal plan exists and has items for this meal type
-    if (allmealPlans[mealPlanName] && allmealPlans[mealPlanName][selectedDay][type] && allmealPlans[mealPlanName][selectedDay][type].items) {
+    if (allmealPlans[mealPlanName] && allmealPlans[mealPlanName][selectedDay] && allmealPlans[mealPlanName][selectedDay][type] && allmealPlans[mealPlanName][selectedDay][type].items) {
       setItems(allmealPlans[mealPlanName][selectedDay][type].items);
     } else {
       setItems([]);
