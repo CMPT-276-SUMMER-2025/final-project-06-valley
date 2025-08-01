@@ -15,6 +15,22 @@ export default function CreateMealPlan({trigger, onClose, onDone}) {
         setName(event.target.value)
     }
 
+    function DuplicateWarning({ onClose }) {
+        React.useEffect(() => {
+            const timer = setTimeout(() => {
+            onClose();
+            }, 3000); // hides after 3 seconds
+
+            return () => clearTimeout(timer);
+        }, [onClose]);
+
+        return (
+            <div className={styles.duplicateContainer}>
+            <h1 className={styles.warn}>This name is already in use! Please try another name</h1>
+            </div>
+        );
+    }
+
     //submits the name and saves to localstorage and opens the new meal plan
     const handleSubmit = (event) => {
         event.preventDefault();
@@ -95,9 +111,7 @@ export default function CreateMealPlan({trigger, onClose, onDone}) {
                 </form>
             </div>
             {duplicate && (
-                <div className={styles.duplicateContainer}>
-                    <h1 className={styles.warn}>This name is already in use! Please try another name</h1>
-                </div>
+                <DuplicateWarning onClose={() => setDuplicate(false)}/>
             )}
         </div>
     )
