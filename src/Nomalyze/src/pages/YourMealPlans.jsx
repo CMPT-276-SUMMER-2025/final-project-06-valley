@@ -123,7 +123,7 @@ export default function YourMealPlans() {
                     <div className={styles.warnWrapper}>
                         <h1 className={styles.warn}>Are you sure you want delete {warn} ?</h1>
                         <div className={styles.warnButtonContainer}>
-                            <Button text="Yes" bvariant="darkGreen" className={styles.warnButton} onClick={(name) => onDelete(plan.name)}/>
+                            <Button text="Yes" bvariant="darkGreen" className={styles.warnButton} onClick={() => onDelete(warn)}/>
                             <Button text="No" bvariant="darkGreen" className={styles.warnButton} onClick={() => {setWarn(null); setShowOptions(null)}}/>
                         </div>
                     </div>
