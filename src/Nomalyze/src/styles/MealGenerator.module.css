@@ -43,6 +43,17 @@
     color:#0A8465;
 }
 
+.nameInput {
+    all: unset;
+    background-color: #F8FFE5;
+    margin-bottom: 20px;
+    font-family: 'Gabarito';
+    color: #0DB58A;
+    border-radius: 10px;
+    border: 2px solid #0A8465;
+    width: 300px;
+    padding: 10px
+}
 
 .overlay {
     position: fixed;
@@ -51,7 +62,8 @@
     width: 100vw;
     height: 100vh;
     background-color: rgba(0,0,0,0.2);
-    z-index: 99;
+    z-index: 1000;
+    animation: fadeIn 0.5s ease-out
 }
 
 
@@ -73,7 +85,7 @@
 
 .popupContainer {
     position: fixed;
-    z-index: 100;
+    z-index: 1000;
     top: 50vh;
     left:50vw;
     transform: translate(-50%, -50%);
@@ -83,6 +95,7 @@
     background-color: #0DB58A;
     padding: 25px;
     border-radius: 10px;
+    animation: slideIn 0.3s ease-out;
 }
 
 .button2Container {
@@ -101,4 +114,50 @@
     font-family: "Gabarito";
     font-size: 20px;
     font-weight: 600;
+}
+
+.duplicateContainer {
+    display: flex;
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #0A8465;
+    width: 400px;
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid #F8FFE5;
+    border-radius: 6px;
+    z-index: 1000;
+}
+
+.warn {
+    color:#F8FFE5;
+    font-size: 14px;
+    margin: 0;
+    font-family: "Gabarito";
+    text-align: center;
+}
+
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 1000px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        background-color: rgba(0,0,0,0);
+    }
+    to {
+        background-color: rgba(0,0,0,0.2);
+    }
 }
