@@ -195,10 +195,9 @@ export default function MealGenerator() {
                     /* Additional days like Wednesday, Thursday... can follow the same structure */
                 }
 
-                Please generate at least one meal for each meal type (eg lunch) for each day and personalize it according to the User message below:
-                Only return raw JSON without any markdown formatting, backticks, or code block. Just the JSON object.
-                
-                Name of the meal plan:  ${planName}
+                You must have a minimum of breakfast, lunch, and dinner every day from sunday to saturday. snacks are optional. personalize it according to the User message below:
+                Only return raw JSON without any markdown formatting, backticks, or code block. Just the JSON object. Use ${planName} for the name of the meal plan. Do not alter the name of the
+                meal plan. If the name has spaces, include the spaces. Calories and other nutrition information should be rounded to two decimals.
                 User message: ${userInput}`;
             
             
@@ -209,13 +208,23 @@ export default function MealGenerator() {
             const parsedMealPlan = JSON.parse(cleanedResponse);
             console.log("AI response", parsedMealPlan)
 
-            // parse the plan as JSON
 
-
-            // setMealPlan(parsedMealPlan);
 
             // deconstructure
-            const { name, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday } = parsedMealPlan;
+            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            const mealTypes = ["Breakfast", "Lunch", "Dinner", "Snack"];
+
+            days.forEach(day => {
+                if (!parsedMealPlan[day]) parsedMealPlan[day] = {}
+
+                mealTypes.forEach(type => {
+                    if (!parsedMealPlan[day][type]) {
+                        parsedMealPlan[day][type] = {items:[]}
+                    }
+                })
+            })
+
+            const {name, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday} = parsedMealPlan;
 
             if (!allMealPlans[name]) {
                 allMealPlans[name] = {
