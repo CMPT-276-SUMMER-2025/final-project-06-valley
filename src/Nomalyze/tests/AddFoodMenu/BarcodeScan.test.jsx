@@ -1,7 +1,7 @@
 import React from "react";
 import { render, fireEvent, screen } from "@testing-library/react";
 import "@testing-library/jest-dom"
-import BarcodeScan from "../src/components/BarcodeScan";
+import BarcodeScan from "../../src/components/BarcodeScan";
 
 jest.mock('@zxing/library', () => ({
   BrowserMultiFormatReader: jest.fn().mockImplementation(() => ({

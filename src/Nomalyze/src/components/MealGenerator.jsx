@@ -4,6 +4,7 @@ import styles from "../styles/MealGenerator.module.css"
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import {ClipLoader} from "react-spinners";
 import plusSign from "../assets/YourMealPlans/plusSign.png"
+import { getApiKey } from "../utils/api";
 
 
 export default function MealGenerator() {
@@ -13,8 +14,9 @@ export default function MealGenerator() {
     const [planName, setPlanName] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [duplicate, setDuplicate] = useState(null);
+    
 
-    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+    const apiKey = getApiKey();
     const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
     
     const getModel = () => {
@@ -29,19 +31,19 @@ export default function MealGenerator() {
     const model = getModel();
     
     function DuplicateWarning({ onClose }) {
-    React.useEffect(() => {
-        const timer = setTimeout(() => {
-        onClose();
-        }, 3000); // hides after 3 seconds
+        React.useEffect(() => {
+            const timer = setTimeout(() => {
+            onClose();
+            }, 3000); // hides after 3 seconds
 
-        return () => clearTimeout(timer);
-    }, [onClose]);
+            return () => clearTimeout(timer);
+        }, [onClose]);
 
-    return (
-        <div className={styles.duplicateContainer}>
-        <h1 className={styles.warn}>This name is already in use! Please try another name</h1>
-        </div>
-    );
+        return (
+            <div data-testid = "duplicate-warning" className={styles.duplicateContainer}>
+            <h1 className={styles.warn}>This name is already in use! Please try another name</h1>
+            </div>
+        );
     }
 
 
@@ -249,6 +251,7 @@ export default function MealGenerator() {
         
         } finally {
             setIsLoading(false);
+            setShow(false);
             setDuplicate(false);
             window.location.reload();
         }
@@ -279,7 +282,7 @@ export default function MealGenerator() {
                             {duplicate && (
                                 <DuplicateWarning onClose={() => setDuplicate(false)}/>
                             )}
-                            <textarea className={styles.input} placeholder="Begin your journey right here, right now," value={userInput} onChange={handleInputChange}/>
+                            <textarea className={styles.input} placeholder="Begin your journey right here, right now" value={userInput} onChange={handleInputChange}/>
                             <div className={styles.button2Container}>
                                 <button className={styles.button2} onClick={onSubmit}>Generate</button>
                                 <button className={styles.button2} onClick = {() => setShow(null)}>Cancel</button>

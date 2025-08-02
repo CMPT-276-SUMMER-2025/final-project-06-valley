@@ -7,3 +7,10 @@ if (typeof global.TextEncoder === 'undefined') {
 if (typeof global.TextDecoder === 'undefined') {
   global.TextDecoder = TextDecoder;
 }
+
+
+globalThis.importMeta = {
+  env: {
+    VITE_GEMINI_API_KEY: "fake-api-key", 
+  }
+};
