@@ -46,6 +46,7 @@
     background: rgba(10, 132, 101, 0.5);
     border-radius: 2px;
 }
+
 .menuOpen {
     transform: translateX(0);
 }
@@ -117,6 +118,7 @@
     width: 100%;
     height: 50vh;
     background-color: #0A8465;
+
 }
 
 .subheader {
@@ -141,4 +143,78 @@
     align-items: center;
     justify-content: center;
     z-index: 1100;
+}
+
+.historyWrapper {
+    max-height: 35vh;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.historyWrapper::-webkit-scrollbar {
+    width: 4px;
+}
+
+.historyWrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.historyWrapper::-webkit-scrollbar-thumb {
+    background: #0DB58A;
+    border-radius: 2px;
+}
+
+.history {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.historyContainer {
+    max-height: 50vh;
+    overflow-y: auto;
+    margin: 0;
+    margin-left: 40px;
+    margin-right: 4%;
+    padding: 5px 10px;
+    margin-top: 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: #F8FFE5;
+    border-radius: 10px;
+    border: 2px solid #0A8465;
+}
+
+.historyProduct {
+    font-family: "Gabarito";
+    color: #0A8465;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 0px;
+}
+
+.historyBrand {
+    font-family: "Gabarito";
+    color: #0A8465;
+    font-weight: 600;
+    font-size: 10px;   
+    margin-top: 0px; 
+}
+
+
+.historyButton {
+    all: unset;
+    padding-right: 4%;
+    cursor: pointer;
+}
+
+.historyAdd {
+    width: 15px;
+}
+
+.addfood {
+    position: relative;
+    display: flex;
+    margin: 0 auto;
 }
