@@ -1,10 +1,10 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom"
-import SearchBar from "../src/components/SearchBar";
+import SearchBar from "../../src/components/SearchBar";
 
 // Mock AddFoodForm so we don't need its implementation here
-jest.mock("../src/components/AddFoodForm", () => (props) => (
+jest.mock("../../src/components/AddFoodForm", () => (props) => (
   <div data-testid="add-food-form">AddFoodForm Mock - {props.foodItem.product_name}</div>
 ));
 
