@@ -66,6 +66,9 @@ export default function YourMealPlans() {
         localStorage.setItem("MealPlans", JSON.stringify(plans))
 
         setMealPlans(Object.values(plans))
+
+        setWarn(null);
+        setShowOptions(null);
     }
 
 
@@ -90,13 +93,13 @@ export default function YourMealPlans() {
                             </Link>
 
                             <div className={styles.dropdown}>
-                                <button className={styles.dotsButton} onClick={() => setShowOptions(showOptions === index ? null : index)}>
+                                <button className={styles.dotsButton} onClick={() => setShowOptions(showOptions === plan.name ? null : plan.name)}>
                                     <img className={styles.dots} src={dots} alt="3 dots"/>
                                 </button>
                             </div>
                         </div>
                         
-                        {showOptions === index && (
+                        {showOptions === plan.name && (
                             <div key={plan.name} className={styles.options}>
                                 <Rename className={styles.optionButton} name={plan.name} onRenameComplete={onRenameComplete} onCancel={() => setShowOptions(null)}/>
                                 <button className={styles.optionButton}>
@@ -108,23 +111,24 @@ export default function YourMealPlans() {
                             </div>
                         )}
 
-                        {warn && (
-                            <>
-                                <div className={styles.overlay}></div>
-                                <div className={styles.warnWrapper}>
-                                    <h1 className={styles.warn}>Are you sure you want delete {plan.name} ?</h1>
-                                    <div className={styles.warnButtonContainer}>
-                                        <Button text="Yes" bvariant="darkGreen" className={styles.warnButton} onClick={(name) => onDelete(plan.name)}/>
-                                        <Button text="No" bvariant="darkGreen" className={styles.warnButton} onClick={() => {setWarn(null); setShowOptions(null)}}/>
-                                    </div>
-                                </div>
-                            </>
-                        
-                        )}
                     </div>
                 
             ))
                             
+            )}
+
+            {warn && (
+                <>
+                    <div className={styles.overlay}></div>
+                    <div className={styles.warnWrapper}>
+                        <h1 className={styles.warn}>Are you sure you want delete {warn} ?</h1>
+                        <div className={styles.warnButtonContainer}>
+                            <Button text="Yes" bvariant="darkGreen" className={styles.warnButton} onClick={() => onDelete(warn)}/>
+                            <Button text="No" bvariant="darkGreen" className={styles.warnButton} onClick={() => {setWarn(null); setShowOptions(null)}}/>
+                        </div>
+                    </div>
+                </>
+            
             )}
                 
             <div className={styles.createplancontainer}>
