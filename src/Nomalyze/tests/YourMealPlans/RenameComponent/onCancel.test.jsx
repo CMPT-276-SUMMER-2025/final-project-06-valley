@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom"
 import React from "react"
 import {render, screen, fireEvent} from "@testing-library/react"
-import Rename from "../../src/components/RenameMealPlan"
+import Rename from "../../../src/components/RenameMealPlan"
 
 test ("calls onCancel when the Cancel button is clicked", () => {
     const onCancelMock = jest.fn()

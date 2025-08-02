@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom"
 import React from "react"
 import {render, screen, fireEvent} from "@testing-library/react"
-import Rename from "../../src/components/RenameMealPlan"
+import Rename from "../../../src/components/RenameMealPlan"
 
 test ("calls onRenameComplete with trimmed name when Rename button is clicked", () => {
     const onRenameCompleteMock = jest.fn();

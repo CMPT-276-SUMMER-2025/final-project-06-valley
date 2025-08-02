@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom"
 import React from "react"
 import {render, screen, fireEvent} from "@testing-library/react"
-import Rename from "../../src/components/RenameMealPlan"
+import Rename from "../../../src/components/RenameMealPlan"
 
 test ("Rename modal appears", () => {
     render(<Rename name="Plan A" onRenameComplete={() => {}} onCancel={() => {}} />);
