@@ -58,6 +58,20 @@ export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amoun
         fat: roundToTwo(calculateFat(foodItem.nutriments, parsedAmount)),
     };
 
+    const historyFood = {
+        product_name: foodItem.product_name || "Unknown",
+        nutriments: {
+            "energy-kcal": foodItem.nutriments?.["energy-kcal"] || 0,
+            "proteins_100g": foodItem.nutriments?.["proteins_100g"] || 0,
+            "sodium_100g": foodItem.nutriments?.["sodium_100g"] || 0,
+            "sugars_100g": foodItem.nutriments?.["sugars_100g"] || 0,
+            "carbohydrates_100g": foodItem.nutriments?.["carbohydrates_100g"] || 0,
+            "fat_100g": foodItem.nutriments?.["fat_100g"] || 0,
+        },
+        image_url: foodItem.image_url || null,
+        brands: foodItem.brands || null
+    };
+
     const allmealPlansJSON = localStorage.getItem("MealPlans");
     const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
 
@@ -77,7 +91,30 @@ export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amoun
         mealPlan[day][mealType] = { items: [] };
     }
 
-    mealPlan[day][mealType].items.push(newFood);
+    const existingItemIndex = mealPlan[day][mealType].items.findIndex(
+        item => item.product_name === newFood.product_name
+    );
+
+    if (existingItemIndex !== -1) {
+        //update the amount if the item aleady exists in the data
+        const sameItem = mealPlan[day][mealType].items[existingItemIndex]
+        const currentAmount = parseFloat(sameItem.amount)
+        const updatedAmount = currentAmount + parsedAmount
+        
+        mealPlan[day][mealType].items[existingItemIndex] = {
+            product_name: foodItem.product_name || "Unknown",
+            amount: `${updatedAmount}g`,
+            calories: roundToTwo(calculateCalories(foodItem.nutriments, updatedAmount)),
+            protein: roundToTwo(calculateProtein(foodItem.nutriments, updatedAmount)),
+            sodium: roundToTwo(calculateSodium(foodItem.nutriments, updatedAmount)),
+            sugar: roundToTwo(calculateSugar(foodItem.nutriments, updatedAmount)),
+            carbs: roundToTwo(calculateCarohydrates(foodItem.nutriments, updatedAmount)),
+            fat: roundToTwo(calculateFat(foodItem.nutriments, updatedAmount)),
+        };
+    } else {
+        mealPlan[day][mealType].items.push(newFood);
+    }
+
 
     localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
 
@@ -86,13 +123,13 @@ export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amoun
     let history = JSON.parse(localStorage.getItem("History")) || [];
 
     const alreadyExists = history.some(item =>
-        item.product_name === newFood.product_name &&
-        item.brands === newFood.brands
+        item.product_name === historyFood.product_name &&
+        item.brands === historyFood.brands
     );
 
     // insert recently added item at the start
     if (!alreadyExists) {
-        history.unshift(newFood)
+        history.unshift(historyFood)
 
         if (history.length > 5) {
             history = history.slice(0,5)

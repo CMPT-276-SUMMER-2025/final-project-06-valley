@@ -52,15 +52,14 @@ export default function AddFoodMenu({ mealPlanName, isOpen, onClose, onAddFood, 
                                 <img className={styles.exitImage} src={exitButton} alt="Close" />
                             </button>
                         </div>
-                        <SearchBar mealPlanName={mealPlanName} day={day} mealType={mealType}/>
 
-                        <div className={styles.buttonimageContainer}>
-                            <button className={styles.button} onClick={handleManualAdd}>
-                                <img className={styles.buttonimage} src={MyMealButton} alt="My Meals Button" />
-                            </button>
-                            <button className={styles.button} onClick={() => setShowScanned(true)}>
-                                <img className={styles.buttonimage} src={BarcodeButton} alt="Scan a Barcode Button" />
-                            </button>
+                        <div className={styles.topComponents}>
+                            <SearchBar mealPlanName={mealPlanName} day={day} mealType={mealType}/>
+                            <div className={styles.buttonimageContainer}>
+                                <button className={styles.button} onClick={() => setShowScanned(true)}>
+                                    <img className={styles.buttonimage} src={BarcodeButton} alt="Scan a Barcode Button" />
+                                </button>
+                            </div>
                         </div>
                     </div>
 
