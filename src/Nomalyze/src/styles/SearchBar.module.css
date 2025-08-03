@@ -33,7 +33,7 @@
 .resultsContainer {
     display: flex;
     flex-direction: column;
-    position: relative;
+    position: absolute;
     margin-left: 40px;
     margin-right: 4%;
     padding-top: 10px;
