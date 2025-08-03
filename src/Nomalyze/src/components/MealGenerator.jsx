@@ -4,16 +4,19 @@ import styles from "../styles/MealGenerator.module.css"
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import {ClipLoader} from "react-spinners";
 import plusSign from "../assets/YourMealPlans/plusSign.png"
+import { getApiKey } from "../utils/api";
 
 
 export default function MealGenerator() {
 
     const [show, setShow] = useState(null);
     const [userInput, setUserInput] = useState("");
-    const [mealPlan, setMealPlan] = useState(null);
+    const [planName, setPlanName] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
+    const [duplicate, setDuplicate] = useState(null);
+    
 
-    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+    const apiKey = getApiKey();
     const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
     
     const getModel = () => {
@@ -26,17 +29,43 @@ export default function MealGenerator() {
     };
 
     const model = getModel();
+    
+    function DuplicateWarning({ onClose }) {
+        React.useEffect(() => {
+            const timer = setTimeout(() => {
+            onClose();
+            }, 3000); // hides after 3 seconds
+
+            return () => clearTimeout(timer);
+        }, [onClose]);
+
+        return (
+            <div data-testid = "duplicate-warning" className={styles.duplicateContainer}>
+            <h1 className={styles.warn}>This name is already in use! Please try another name</h1>
+            </div>
+        );
+    }
+
 
     
     const handleInputChange = (e) => setUserInput(e.target.value);
 
+    const handleNameChange = (e) => setPlanName(e.target.value);
+
     const onSubmit = async() => {
+        const allMealPlansJSON = localStorage.getItem("MealPlans")
+        const allMealPlans = allMealPlansJSON ? JSON.parse(allMealPlansJSON) : {};
+
+        if (allMealPlans[planName]) {
+            setDuplicate(true);
+            return;
+        }
 
         setIsLoading(true)
         try {
             const prompt = `You are a nutrition assistant generating meal plans.
                 Format your response as a JSON object containing a meal plan with:
-                - name (string) — the name of the meal plan
+                - name (string) — the name of the meal plan.
                 - day (string) — the day of the week
                 - mealType (string) — one of: "Breakfast", "Lunch", "Dinner", or "Snack"
                 - items (array of food items)
@@ -168,10 +197,11 @@ export default function MealGenerator() {
                     /* Additional days like Wednesday, Thursday... can follow the same structure */
                 }
 
-                Please generate at least one meal for each meal type (eg lunch) for each day and personalize it according to the User message below:
-                Only return raw JSON without any markdown formatting, backticks, or code block. Just the JSON object.
-                
-                User message: "${userInput}`;
+                You must have a minimum of breakfast, lunch, and dinner every day from sunday to saturday. snacks are optional. personalize it according to the User message below:
+                Only return raw JSON without any markdown formatting, backticks, or code block. Just the JSON object. Use ${planName} for the name of the meal plan. Do not alter the name of the
+                meal plan. If the name has spaces, include the spaces. Calories and other nutrition information should be rounded to two decimals.
+                User message: ${userInput}`;
+            
             
             const result = await model.generateContent(prompt);
             const responseText = await result.response.text();
@@ -180,16 +210,23 @@ export default function MealGenerator() {
             const parsedMealPlan = JSON.parse(cleanedResponse);
             console.log("AI response", parsedMealPlan)
 
-            // parse the plan as JSON
 
-
-            setMealPlan(parsedMealPlan);
-
-            const allMealPlansJSON = localStorage.getItem("MealPlans")
-            const allMealPlans = allMealPlansJSON ? JSON.parse(allMealPlansJSON) : {};
 
             // deconstructure
-            const { name, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday } = parsedMealPlan;
+            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            const mealTypes = ["Breakfast", "Lunch", "Dinner", "Snack"];
+
+            days.forEach(day => {
+                if (!parsedMealPlan[day]) parsedMealPlan[day] = {}
+
+                mealTypes.forEach(type => {
+                    if (!parsedMealPlan[day][type]) {
+                        parsedMealPlan[day][type] = {items:[]}
+                    }
+                })
+            })
+
+            const {name, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday} = parsedMealPlan;
 
             if (!allMealPlans[name]) {
                 allMealPlans[name] = {
@@ -206,7 +243,7 @@ export default function MealGenerator() {
 
             localStorage.setItem("MealPlans", JSON.stringify(allMealPlans))
 
-            setMealPlan(parsedMealPlan)
+            // setMealPlan(parsedMealPlan)
 
         } catch (error) {
             console.error(error)
@@ -214,6 +251,8 @@ export default function MealGenerator() {
         
         } finally {
             setIsLoading(false);
+            setShow(false);
+            setDuplicate(false);
             window.location.reload();
         }
 
@@ -230,19 +269,24 @@ export default function MealGenerator() {
 
             {show && (
                 <>
-                    <div className={styles.overlay}></div>
-                    <div className={styles.popupContainer}>
-                        <h1 className={styles.title}>Help Us Create Your Custom Meal Plan</h1>
-                        <p className={styles.description}>
-                            Tell us about your current eating habits, health goals, 
-                            and any dietary restrictions you may have. The more details you provide, 
-                            the more personalized your meal plan will be! 
-                        </p>
-                        {isLoading && <ClipLoader color="#9dbd9eff" />}
-                        <textarea className={styles.input} placeholder="Begin your journey right here, right now," value={userInput} onChange={handleInputChange}/>
-                        <div className={styles.button2Container}>
-                            <button className={styles.button2} onClick={onSubmit}>Generate</button>
-                            <button className={styles.button2} onClick = {() => setShow(null)}>Cancel</button>
+                    <div className={styles.overlay} onClick={()=> setDuplicate(false)}>
+                        <div className={styles.popupContainer} onClick={(e) => e.stopPropagation()}>
+                            <h1 className={styles.title}>Help Us Create Your Custom Meal Plan</h1>
+                            <p className={styles.description}>
+                                Tell us about your current eating habits, health goals, 
+                                and any dietary restrictions you may have. The more details you provide, 
+                                the more personalized your meal plan will be! 
+                            </p>
+                            {isLoading && <ClipLoader color="#9dbd9eff" />}
+                            <input className={styles.nameInput} placeholder="Enter meal plan name" value={planName} onChange={handleNameChange}/>
+                            {duplicate && (
+                                <DuplicateWarning onClose={() => setDuplicate(false)}/>
+                            )}
+                            <textarea className={styles.input} placeholder="Begin your journey right here, right now" value={userInput} onChange={handleInputChange}/>
+                            <div className={styles.button2Container}>
+                                <button className={styles.button2} onClick={onSubmit}>Generate</button>
+                                <button className={styles.button2} onClick = {() => setShow(null)}>Cancel</button>
+                            </div>
                         </div>
                     </div>
                 </>

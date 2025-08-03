@@ -101,26 +101,19 @@ export default function YourMealPlans () {
                                         </div>
                                     )}
 
-                                    {warn && (
-                                        <>
-                                            <div className={styles.overlay}></div>
-                                            <div className={styles.warnWrapper}>
-                                                <h1 className={styles.warn}>Are you sure you want delete {plan.name} ?</h1>
-                                                <div className={styles.warnButtonContainer}>
-                                                    <Button text="Yes" bvariant="darkGreen" className={styles.warnButton} onClick={(name) => onDelete(plan.name)}/>
-                                                    <Button text="No" bvariant="darkGreen" className={styles.warnButton} onClick={() => {setWarn(null); setShowOptions(null)}}/>
-                                                </div>
-                                            </div>
-                                        </>
-                                    
-                                    )}
-                                </div>
-                                
-                            ))
-                            
-                        )
-                    
-                    }
+            {warn && (
+                <>
+                    <div className={styles.overlay}></div>
+                    <div className={styles.warnWrapper}>
+                        <h1 className={styles.warn}>Are you sure you want delete {warn} ?</h1>
+                        <div className={styles.warnButtonContainer}>
+                            <Button text="Yes" bvariant="darkGreen" className={styles.warnButton} onClick={() => onDelete(warn)}/>
+                            <Button text="No" bvariant="darkGreen" className={styles.warnButton} onClick={() => {setWarn(null); setShowOptions(null)}}/>
+                        </div>
+                    </div>
+                </>
+            
+            )}
                 
                 <div className={styles.createplancontainer}>
                     <button className={styles.createplan} type="button" onClick={() => setShow(true)}> 

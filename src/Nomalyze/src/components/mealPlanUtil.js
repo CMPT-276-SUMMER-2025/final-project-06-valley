@@ -83,7 +83,28 @@ export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amoun
 
     window.dispatchEvent(new CustomEvent('mealPlanUpdated'));
 
+    let history = JSON.parse(localStorage.getItem("History")) || [];
+
+    const alreadyExists = history.some(item =>
+        item.product_name === newFood.product_name &&
+        item.brands === newFood.brands
+    );
+
+    // insert recently added item at the start
+    if (!alreadyExists) {
+        history.unshift(newFood)
+
+        if (history.length > 5) {
+            history = history.slice(0,5)
+        }
+
+        localStorage.setItem("History", JSON.stringify(history));
+        
+    }
+
     return newFood;
 }
+
+
 
 

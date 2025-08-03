@@ -15,8 +15,7 @@ export default function SearchBar ({mealPlanName, day, mealType}) {
             .then((response) => response.json())
             .then((json) => {
                 if (json.products) {
-                    const topfour = json.products.slice(0,4)
-                    setResults(topfour)
+                    setResults(json.products)
                 };
             })
         
