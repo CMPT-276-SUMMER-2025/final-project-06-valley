@@ -62,7 +62,8 @@ export default function SearchBar ({mealPlanName, day, mealType}) {
             {showForm && (
                 <AddFoodForm 
                 className={styles.addfood} 
-                foodItem={showForm} day={day} 
+                foodItem={showForm} 
+                day={day} 
                 mealType={mealType}
                 mealPlanName={mealPlanName} 
                 onAdded={() => setShowForm(null)} 
