@@ -91,11 +91,30 @@ export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amoun
         mealPlan[day][mealType] = { items: [] };
     }
 
-    if (mealPlan[day][mealType].items.includes(newFood)) {
-        const currentAmount = mealPlan[day][mealType].items
+    const existingItemIndex = mealPlan[day][mealType].items.findIndex(
+        item => item.product_name === newFood.product_name
+    );
+
+    if (existingItemIndex !== -1) {
+        //update the amount if the item aleady exists in the data
+        const sameItem = mealPlan[day][mealType].items[existingItemIndex]
+        const currentAmount = parseFloat(sameItem.amount)
+        const updatedAmount = currentAmount + parsedAmount
+        
+        mealPlan[day][mealType].items[existingItemIndex] = {
+            product_name: foodItem.product_name || "Unknown",
+            amount: `${updatedAmount}g`,
+            calories: roundToTwo(calculateCalories(foodItem.nutriments, updatedAmount)),
+            protein: roundToTwo(calculateProtein(foodItem.nutriments, updatedAmount)),
+            sodium: roundToTwo(calculateSodium(foodItem.nutriments, updatedAmount)),
+            sugar: roundToTwo(calculateSugar(foodItem.nutriments, updatedAmount)),
+            carbs: roundToTwo(calculateCarohydrates(foodItem.nutriments, updatedAmount)),
+            fat: roundToTwo(calculateFat(foodItem.nutriments, updatedAmount)),
+        };
+    } else {
+        mealPlan[day][mealType].items.push(newFood);
     }
 
-    mealPlan[day][mealType].items.push(newFood);
 
     localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
 
