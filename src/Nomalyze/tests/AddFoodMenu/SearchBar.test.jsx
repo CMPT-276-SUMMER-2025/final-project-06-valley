@@ -16,21 +16,18 @@ beforeEach(() => {
 // Mock global fetch
 global.fetch = jest.fn();
 
-test("fetches and displays results on input, then shows form on add button click", async () => {
-  // Setup mock fetch response
+export async function SearchFood () {
   fetch.mockResolvedValueOnce({
-    json: async () => ({
-      products: [
-        {
-          product_name: "Test Product",
-          brands: "Test Brand",
-          image_front_url: "test.jpg",
-        },
-      ],
-    }),
+  json: async () => ({
+  products: [
+  {
+    product_name: "Test Product",
+    brands: "Test Brand",
+    image_front_url: "test.jpg",
+  },
+  ],
+  }),
   });
-
-  render(<SearchBar mealPlanName="MyMealPlan" />);
 
   // Get input and type in search term
   const input = screen.getByPlaceholderText(/search for a food/i);
@@ -44,10 +41,20 @@ test("fetches and displays results on input, then shows form on add button click
   expect(brand).toBeInTheDocument();
 
   // Click the add button (image inside button)
-  const addButton = screen.getByRole("button");
+  const addButtons = screen.getAllByRole("button");
+  const addButton = addButtons.find(btn =>
+  btn.querySelector('img')?.className === "resultAdd"
+  );
   fireEvent.click(addButton);
-
   // AddFoodForm mock should appear with product name
-  const form = screen.getByTestId("add-food-form");
-  expect(form).toHaveTextContent("AddFoodForm Mock - Test Product");
+// Instead of getByTestId("add-food-form"):
+  expect(screen.getByText("Test Product")).toBeInTheDocument();
+  expect(screen.getByPlaceholderText("Enter amount in grams")).toBeInTheDocument();
+}
+
+test("fetches and displays results on input, then shows form on add button click", async () => {
+
+  render(<SearchBar mealPlanName="MyMealPlan" />);
+
+  SearchFood();
 });

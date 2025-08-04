@@ -20,19 +20,24 @@ jest.mock('../../src/utils/api', () => ({
   getApiKey: () => 'fake-api-key-for-tests',
 }));
 
+export function MealGeneratorTest () {
+  expect(screen.queryByText("Help Us Create Your Custom Meal Plan")).not.toBeInTheDocument();
+  expect(screen.queryByText("Tell us about your current eating habits, health goals, and any dietary restrictions you may have. The more details you provide, the more personalized your meal plan will be!")).not.toBeInTheDocument();    
+  expect(screen.queryByPlaceholderText("Enter a meal plan name")).not.toBeInTheDocument();
+  expect(screen.queryByPlaceholderText("Begin your journey right here, right now")).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByText("Generate a Meal Plan"));
+
+  expect(screen.queryByText("Generate")).toBeInTheDocument();
+  expect(screen.queryByText("Cancel")).toBeInTheDocument();
+
+  expect(screen.queryByPlaceholderText("Enter meal plan name")).toBeInTheDocument();
+  expect(screen.queryByPlaceholderText("Begin your journey right here, right now")).toBeInTheDocument();
+}
+
 
 test ("Meal generator appears", () => {
     render(<MealGenerator />);
-    expect(screen.queryByText("Help Us Create Your Custom Meal Plan")).not.toBeInTheDocument();
-    expect(screen.queryByText("Tell us about your current eating habits, health goals, and any dietary restrictions you may have. The more details you provide, the more personalized your meal plan will be!")).not.toBeInTheDocument();    
-    expect(screen.queryByPlaceholderText("Enter a meal plan name")).not.toBeInTheDocument();
-    expect(screen.queryByPlaceholderText("Begin your journey right here, right now")).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByText("Generate a Meal Plan"));
-
-    expect(screen.queryByText("Generate")).toBeInTheDocument();
-    expect(screen.queryByText("Cancel")).toBeInTheDocument();
-
-    expect(screen.queryByPlaceholderText("Enter meal plan name")).toBeInTheDocument();
-    expect(screen.queryByPlaceholderText("Begin your journey right here, right now")).toBeInTheDocument();
+    MealGeneratorTest()
 })

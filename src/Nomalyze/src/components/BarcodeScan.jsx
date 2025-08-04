@@ -67,7 +67,7 @@ const BarcodeScan = forwardRef(({ onClose, mealPlanName, day, mealType }, ref) =
     return (
         <div>
             <input
-            data-testid="file-input"
+                data-testid="file-input"
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
