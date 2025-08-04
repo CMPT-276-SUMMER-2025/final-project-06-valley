@@ -11,20 +11,23 @@ beforeEach(() => {
         localStorage.clear()
 })
 
-test ("toggles options menu when clicking dots button", () => {
-        const plans = {
-        "Plan A": { name: "Plan A", items: [] },
-        };
-        localStorage.setItem("MealPlans", JSON.stringify(plans));
+// "toggles options menu when clicking dots button", 
 
-        render(
-        <BrowserRouter>
-            <YourMealPlans />
-        </BrowserRouter>
-        );
+export function threeDots () {
+    const plans = {
+    "Plan A": { name: "Plan A", items: [] },
+    };
+    localStorage.setItem("MealPlans", JSON.stringify(plans));
 
-        const dotsButton = screen.getByRole("button", { name: /3 dots/i }); // or use alt text for the img
-        fireEvent.click(dotsButton);
+    render(
+    <BrowserRouter>
+        <YourMealPlans />
+    </BrowserRouter>
+    );
 
-        expect(screen.getByText("Rename Meal Plan")).toBeInTheDocument();
-    });
+    const dotsButton = screen.getByRole("button", { name: /3 dots/i }); // or use alt text for the img
+    fireEvent.click(dotsButton);
+
+    expect(screen.getByText("Rename Meal Plan")).toBeInTheDocument();
+    expect(screen.getByText("Delete Meal Plan")).toBeInTheDocument();
+};

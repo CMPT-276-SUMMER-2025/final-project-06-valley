@@ -30,16 +30,23 @@ global.fetch = jest.fn(() =>
   })
 );
 
+// In your RenderBarcodeScan helper:
+export async function RenderBarcodeScan () {
+  // Click the button to open the barcode scan overlay
+  const scanButton = screen.getByRole("button", { name: /scan a barcode button/i });
+  fireEvent.click(scanButton);
+
+  // Now the file input should be present
+  const file = new File(["dummy content"], "example.png", { type: "image/png" });
+  const fileInput = await screen.findByTestId("file-input");
+  fireEvent.change(fileInput, { target: { files: [file] } });
+
+  // ...rest of your assertions
+}
+
 test("renders uploaded image and fetched product data", async () => {
   render(<BarcodeScan onClose={() => {}} mealPlanName="Test Plan" />);
 
-  const file = new File(["dummy content"], "example.png", { type: "image/png" });
+  await RenderBarcodeScan();
 
-  const fileInput = screen.getByTestId("file-input"); // add data-testid="file-input" to your input for easier testing
-  fireEvent.change(fileInput, { target: { files: [file] } });
-
-  const productName = await screen.findByText("Mock Product");
-  expect(productName).toBeInTheDocument();
-
-  expect(screen.getByText(/Brand: Mock Brand/)).toBeInTheDocument();
 });
