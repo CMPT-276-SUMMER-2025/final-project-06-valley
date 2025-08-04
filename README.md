@@ -14,14 +14,15 @@ cd final-project-06-valley/Nomalyze
 ```
 #### 2. Install dependencies
 
-Install Node.js if you do not have it installed, then run `npm install` to install the dependencies.
+Install Node.js if you do not have it installed, then under `src/Nomalyze`, run `npm install` to install the dependencies.
 
 #### 3. Set up environment variables
 
-Move the `.env` file into the current directory. 
+Move the `.env` file into `src/Nomalyze`
 
 #### 4. Run the app locally
 
-To run the app locally, in your terminal, run `npm run dev`. This should open a new tab in yout browser with the website. Make sure that you are in the Nomalyze directory when doing so. 
+To run the app locally, in your terminal, run `npm run dev`. This should open a new tab in yout browser with the website. Make sure that you are under `src/Nomalyze` when doing so. 
 
 If you run into errors, double check that vite has been installed or `run npm install vite --save-dev`
+
