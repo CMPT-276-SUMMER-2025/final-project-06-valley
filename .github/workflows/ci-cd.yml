@@ -26,19 +26,27 @@ jobs:
 
       # 3. Install dependencies
        - name: Install dependencies
-         run: npm install
+         run: | 
+            cd src/Nomalyze
+            npm install
 
       # 4. Lint and fix code for style consistency
        - name: Lint-fix code
-         run: npm run lint:fix
+         run: | 
+            cd src/Nomalyze 
+            npm run lint:fix
 
       # 5. Run test
        - name: Run tests
-         run: npm test -- --watchAll=false
+         run: | 
+            cd src/Nomalyze
+            npm test -- --watchAll=false
 
       # 6. Build project
        - name: Build project
-         run: npm run build
+         run: | 
+            cd src/Nomalyze
+            npm run build
          env:
           VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
 
@@ -65,4 +73,4 @@ jobs:
          uses: peaceiris/actions-gh-pages@v3
          with:
            github_token: ${{ secrets.GITHUB_TOKEN }}
-           publish_dir: ./build
+           publish_dir: ./dist
