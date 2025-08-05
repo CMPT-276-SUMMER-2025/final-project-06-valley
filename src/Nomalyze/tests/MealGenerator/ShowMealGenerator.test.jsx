@@ -1,27 +1,30 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import MealGenerator from "../../src/components/MealGenerator";
-import React from "react"
-import '@testing-library/jest-dom';
+import React from "react";
+import "@testing-library/jest-dom";
 
 
-jest.mock('@google/generative-ai', () => {
+jest.mock("@google/generative-ai", () => 
+{
     return {
         GoogleGenerativeAI: jest.fn().mockImplementation(() => ({
-        getGenerativeModel: () => ({
-        generateContent: () => {
-          throw new Error('AI error');
-        }
-      })
-    }))
-  };
+            getGenerativeModel: () => ({
+                generateContent: () => 
+                {
+                    throw new Error("AI error");
+                }
+            })
+        }))
+    };
 });
 
-jest.mock('../../src/utils/api', () => ({
-  getApiKey: () => 'fake-api-key-for-tests',
+jest.mock("../../src/utils/api", () => ({
+    getApiKey: () => "fake-api-key-for-tests",
 }));
 
 
-test ("Meal generator appears", () => {
+test ("Meal generator appears", () => 
+{
     render(<MealGenerator />);
     expect(screen.queryByText("Help Us Create Your Custom Meal Plan")).not.toBeInTheDocument();
     expect(screen.queryByText("Tell us about your current eating habits, health goals, and any dietary restrictions you may have. The more details you provide, the more personalized your meal plan will be!")).not.toBeInTheDocument();    
@@ -35,4 +38,4 @@ test ("Meal generator appears", () => {
 
     expect(screen.queryByPlaceholderText("Enter meal plan name")).toBeInTheDocument();
     expect(screen.queryByPlaceholderText("Begin your journey right here, right now")).toBeInTheDocument();
-})
+});

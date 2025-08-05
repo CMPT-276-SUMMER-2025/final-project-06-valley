@@ -28,11 +28,11 @@ jobs:
        - name: Install dependencies
          run: npm install
 
-      # 4. Lint code (optional)
-       - name: Lint code
-         run: npm run lint
+      # 4. Lint and fix code for style consistency
+       - name: Lint-fix code
+         run: npm run lint:fix
 
-      # 5. Run tests
+      # 5. Run test
        - name: Run tests
          run: npm test -- --watchAll=false
 

@@ -1,49 +1,60 @@
-export function calculateCalories(nutriments, amount) {
+export function calculateCalories(nutriments, amount) 
+{
     const base = nutriments?.["energy-kcal"] || 0;
     return (amount/100) * base; 
 }
 
-export function calculateCarohydrates(nutriments, amount) {
+export function calculateCarohydrates(nutriments, amount) 
+{
     const base = nutriments?.["carbohydrates_100g"] || 0;
     return (amount/100) * base;
 }
 
-export function calculateSugar(nutriments, amount) {
+export function calculateSugar(nutriments, amount) 
+{
     const base = nutriments?.["sugars_100g"] || 0;
     return (amount/100) * base;
 }
 
-export function calculateFat(nutriments, amount) {
+export function calculateFat(nutriments, amount) 
+{
     const base = nutriments?.["fat_100g"] || 0;
     return (amount/100) * base;
 }
 
-export function calculateSodium(nutriments, amount) {
+export function calculateSodium(nutriments, amount) 
+{
     const base = nutriments?.["sodium_100g"] || 0;
     return (amount/100) * base;
 }
 
-export function calculateProtein(nutriments, amount) {
+export function calculateProtein(nutriments, amount) 
+{
     const base = nutriments?.["proteins_100g"] || 0;
     return (amount/100) * base;
 }
 
-export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amount }) {
+export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amount }) 
+{
     const roundToTwo = (num) => Math.round(num * 100) / 100;
     const parsedAmount = parseFloat(amount);
-    if (!parsedAmount || parsedAmount <= 0) {
+    if (!parsedAmount || parsedAmount <= 0) 
+    {
         throw new Error("Invalid amount");
     }
 
-    if (!mealPlanName) {
+    if (!mealPlanName) 
+    {
         throw new Error("Meal plan name is not set");
     }
 
-    if (!day) {
+    if (!day) 
+    {
         throw new Error("Day is not selected");
     }
 
-    if (!mealType) {
+    if (!mealType) 
+    {
         throw new Error("Meal type is not selected");
     }
 
@@ -61,7 +72,8 @@ export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amoun
     const allmealPlansJSON = localStorage.getItem("MealPlans");
     const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
 
-    if (!allmealPlans[mealPlanName]) {
+    if (!allmealPlans[mealPlanName]) 
+    {
         allmealPlans[mealPlanName] = {
             name: mealPlanName,
         };
@@ -69,11 +81,13 @@ export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amoun
 
     const mealPlan = allmealPlans[mealPlanName];
 
-    if (!mealPlan[day]) {
+    if (!mealPlan[day]) 
+    {
         mealPlan[day] = {};
     }
 
-    if (!mealPlan[day][mealType]) {
+    if (!mealPlan[day][mealType]) 
+    {
         mealPlan[day][mealType] = { items: [] };
     }
 
@@ -81,7 +95,7 @@ export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amoun
 
     localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
 
-    window.dispatchEvent(new CustomEvent('mealPlanUpdated'));
+    window.dispatchEvent(new CustomEvent("mealPlanUpdated"));
 
     let history = JSON.parse(localStorage.getItem("History")) || [];
 
@@ -91,11 +105,13 @@ export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amoun
     );
 
     // insert recently added item at the start
-    if (!alreadyExists) {
-        history.unshift(newFood)
+    if (!alreadyExists) 
+    {
+        history.unshift(newFood);
 
-        if (history.length > 5) {
-            history = history.slice(0,5)
+        if (history.length > 5) 
+        {
+            history = history.slice(0,5);
         }
 
         localStorage.setItem("History", JSON.stringify(history));
@@ -104,7 +120,5 @@ export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amoun
 
     return newFood;
 }
-
-
 
 

@@ -1,23 +1,24 @@
 import React from "react";
-import "@testing-library/jest-dom"
+import "@testing-library/jest-dom";
 import { render, screen, fireEvent } from "@testing-library/react";
 import AddFoodForm from "../../src/components/AddFoodForm";
 
 const mockFoodItem = {
-  product_name: "Test Food",
-  nutriments: {
-    energy_kcal: 100,
-    fat: 10,
-    protein: 5,
-    sodium: 2,
-    sugar: 3,
-    carbohydrates: 20,
-  },
+    product_name: "Test Food",
+    nutriments: {
+        energy_kcal: 100,
+        fat: 10,
+        protein: 5,
+        sodium: 2,
+        sugar: 3,
+        carbohydrates: 20,
+    },
 };
 
-test("shows alert if amount is invalid", () => {
-    onClose = jest.fn()
-    onAdded = jest.fn()
+test("shows alert if amount is invalid", () => 
+{
+    onClose = jest.fn();
+    onAdded = jest.fn();
     window.alert = jest.fn();
     render(<AddFoodForm foodItem={mockFoodItem} mealPlanName="Plan1" day="Sunday" mealType="Dinner" onAdded={onAdded} onClose={onClose} />);
     fireEvent.click(screen.getByText("Add to Meal"));

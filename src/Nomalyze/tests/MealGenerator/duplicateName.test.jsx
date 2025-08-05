@@ -1,29 +1,32 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import MealGenerator from "../../src/components/MealGenerator";
-import "@testing-library/jest-dom"
+import "@testing-library/jest-dom";
 
-beforeEach(() => {
+beforeEach(() => 
+{
 // Setup localStorage with a meal plan keyed by name (object)
-const mockMealPlans = {
-    "My Duplicate Plan": {
-    name: "My Duplicate Plan",
-    Sunday: { Breakfast: { items: [] }, Lunch: { items: [] }, Dinner: { items: [] }, Snack: { items: [] } },
-    },
-};
-localStorage.setItem("MealPlans", JSON.stringify(mockMealPlans));
+    const mockMealPlans = {
+        "My Duplicate Plan": {
+            name: "My Duplicate Plan",
+            Sunday: { Breakfast: { items: [] }, Lunch: { items: [] }, Dinner: { items: [] }, Snack: { items: [] } },
+        },
+    };
+    localStorage.setItem("MealPlans", JSON.stringify(mockMealPlans));
 });
 
-afterEach(() => {
-localStorage.clear();
+afterEach(() => 
+{
+    localStorage.clear();
 });
 
-jest.mock('../../src/utils/api', () => ({
-  getApiKey: () => 'fake-api-key-for-tests',
+jest.mock("../../src/utils/api", () => ({
+    getApiKey: () => "fake-api-key-for-tests",
 }));
 
 
-test("shows duplicate warning when plan name already exists", async () => {
+test("shows duplicate warning when plan name already exists", async () => 
+{
     render(<MealGenerator />);
 
     fireEvent.click(screen.getByText(/Generate a Meal Plan/i));
@@ -36,10 +39,11 @@ test("shows duplicate warning when plan name already exists", async () => {
         target: { value: "I want high protein meals" },
     });
 
-    const generateButton = screen.getByRole('button', { name: /^Generate$/i });
+    const generateButton = screen.getByRole("button", { name: /^Generate$/i });
     fireEvent.click(generateButton);
 
-    await waitFor(() => {
+    await waitFor(() => 
+    {
         expect(screen.getByTestId("duplicate-warning")).toBeInTheDocument();
     });
 });

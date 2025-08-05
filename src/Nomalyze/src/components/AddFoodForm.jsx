@@ -1,12 +1,13 @@
-import React, {useState} from "react";
-import { calculateCalories, calculateFat, calculateCarohydrates, calculateProtein, calculateSodium, calculateSugar} from "./mealPlanUtil";
-import styles from "../styles/AddFoodForm.module.css"
-import Button from "../components/Button"
-import exitButton from "../assets/AddFoodMenu/exit.png"
+import React, { useState } from "react";
+import { calculateCalories, calculateFat, calculateCarohydrates, calculateProtein, calculateSodium, calculateSugar } from "./mealPlanUtil";
+import styles from "../styles/AddFoodForm.module.css";
+import Button from "../components/Button";
+import exitButton from "../assets/AddFoodMenu/exit.png";
 import { addFoodToMealPlan } from "./mealPlanUtil";
 
 
-export default function AddFoodForm({foodItem, mealPlanName, day, mealType, onAdded, onClose}) {
+export default function AddFoodForm({ foodItem, mealPlanName, day, mealType, onAdded, onClose }) 
+{
     const [amount, setAmount] = useState("");
     const calories = calculateCalories(foodItem.nutriments, parseFloat(amount) || 0);
     const fat = calculateFat(foodItem.nutriments, parseFloat(amount) || 0);
@@ -15,26 +16,31 @@ export default function AddFoodForm({foodItem, mealPlanName, day, mealType, onAd
     const sugar = calculateSugar(foodItem.nutriments, parseFloat(amount) || 0);
     const carbs = calculateCarohydrates(foodItem.nutriments, parseFloat(amount) || 0);    
 
-    function handleAdd() {
-    try {
-        const addedFood = addFoodToMealPlan({
-            foodItem,
-            mealPlanName,
-            day,
-            mealType,
-            amount
-        });
+    function handleAdd() 
+    {
+        try 
+        {
+            const addedFood = addFoodToMealPlan({
+                foodItem,
+                mealPlanName,
+                day,
+                mealType,
+                amount
+            });
 
-        if (onAdded) {
-            onAdded(addedFood);
-            onClose();
+            if (onAdded) 
+            {
+                onAdded(addedFood);
+                onClose();
+            }
+            if (onClose) onClose();
+
         }
-        if (onClose) onClose();
-
-    } catch (err) {
-        alert(err.message);
+        catch (err) 
+        {
+            alert(err.message);
+        }
     }
-}
 
 
     return (
@@ -49,5 +55,5 @@ export default function AddFoodForm({foodItem, mealPlanName, day, mealType, onAd
             <input className={styles.input} type="number" placeholder="Enter amount in grams" value={amount} onChange={(e) => setAmount(e.target.value)}/>
             <Button text="Add to Meal" bvarient="darkerGreen" tvariant="textStyle1" onClick={handleAdd}/>
         </div>
-    )
+    );
 }

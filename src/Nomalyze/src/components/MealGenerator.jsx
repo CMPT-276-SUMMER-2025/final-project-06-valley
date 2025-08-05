@@ -1,13 +1,14 @@
-import React from "react" 
-import {useState} from "react"
-import styles from "../styles/MealGenerator.module.css"
-import { GoogleGenerativeAI } from '@google/generative-ai';
-import {ClipLoader} from "react-spinners";
-import plusSign from "../assets/YourMealPlans/plusSign.png"
+import React from "react"; 
+import { useState } from "react";
+import styles from "../styles/MealGenerator.module.css";
+import { GoogleGenerativeAI } from "@google/generative-ai";
+import { ClipLoader } from "react-spinners";
+import plusSign from "../assets/YourMealPlans/plusSign.png";
 import { getApiKey } from "../utils/api";
 
 
-export default function MealGenerator() {
+export default function MealGenerator() 
+{
 
     const [show, setShow] = useState(null);
     const [userInput, setUserInput] = useState("");
@@ -19,21 +20,28 @@ export default function MealGenerator() {
     const apiKey = getApiKey();
     const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
     
-    const getModel = () => {
-    if (!genAI) return null;
-    try {
-        return genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
-    } catch (error) {
-        return genAI.getGenerativeModel({ model: "gemini-pro" });
-    }
+    const getModel = () => 
+    {
+        if (!genAI) return null;
+        try 
+        {
+            return genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+        }
+        catch (error) 
+        {
+            return genAI.getGenerativeModel({ model: "gemini-pro" });
+        }
     };
 
     const model = getModel();
     
-    function DuplicateWarning({ onClose }) {
-        React.useEffect(() => {
-            const timer = setTimeout(() => {
-            onClose();
+    function DuplicateWarning({ onClose }) 
+    {
+        React.useEffect(() => 
+        {
+            const timer = setTimeout(() => 
+            {
+                onClose();
             }, 3000); // hides after 3 seconds
 
             return () => clearTimeout(timer);
@@ -41,28 +49,30 @@ export default function MealGenerator() {
 
         return (
             <div data-testid = "duplicate-warning" className={styles.duplicateContainer}>
-            <h1 className={styles.warn}>This name is already in use! Please try another name</h1>
+                <h1 className={styles.warn}>This name is already in use! Please try another name</h1>
             </div>
         );
     }
-
 
     
     const handleInputChange = (e) => setUserInput(e.target.value);
 
     const handleNameChange = (e) => setPlanName(e.target.value);
 
-    const onSubmit = async() => {
-        const allMealPlansJSON = localStorage.getItem("MealPlans")
+    const onSubmit = async() => 
+    {
+        const allMealPlansJSON = localStorage.getItem("MealPlans");
         const allMealPlans = allMealPlansJSON ? JSON.parse(allMealPlansJSON) : {};
 
-        if (allMealPlans[planName]) {
+        if (allMealPlans[planName]) 
+        {
             setDuplicate(true);
             return;
         }
 
-        setIsLoading(true)
-        try {
+        setIsLoading(true);
+        try 
+        {
             const prompt = `You are a nutrition assistant generating meal plans.
                 Format your response as a JSON object containing a meal plan with:
                 - name (string) — the name of the meal plan.
@@ -208,27 +218,30 @@ export default function MealGenerator() {
             
             let cleanedResponse = responseText.replace(/```json|```/g, "").trim();
             const parsedMealPlan = JSON.parse(cleanedResponse);
-            console.log("AI response", parsedMealPlan)
-
+            console.log("AI response", parsedMealPlan);
 
 
             // deconstructure
             const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
             const mealTypes = ["Breakfast", "Lunch", "Dinner", "Snack"];
 
-            days.forEach(day => {
-                if (!parsedMealPlan[day]) parsedMealPlan[day] = {}
+            days.forEach(day => 
+            {
+                if (!parsedMealPlan[day]) parsedMealPlan[day] = {};
 
-                mealTypes.forEach(type => {
-                    if (!parsedMealPlan[day][type]) {
-                        parsedMealPlan[day][type] = {items:[]}
+                mealTypes.forEach(type => 
+                {
+                    if (!parsedMealPlan[day][type]) 
+                    {
+                        parsedMealPlan[day][type] = { items:[] };
                     }
-                })
-            })
+                });
+            });
 
-            const {name, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday} = parsedMealPlan;
+            const { name, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday } = parsedMealPlan;
 
-            if (!allMealPlans[name]) {
+            if (!allMealPlans[name]) 
+            {
                 allMealPlans[name] = {
                     name,
                     Sunday,
@@ -241,29 +254,33 @@ export default function MealGenerator() {
                 };
             }
 
-            localStorage.setItem("MealPlans", JSON.stringify(allMealPlans))
+            localStorage.setItem("MealPlans", JSON.stringify(allMealPlans));
 
             // setMealPlan(parsedMealPlan)
 
-        } catch (error) {
-            console.error(error)
-            alert("Unable to generate a meal plan, please try again")
+        }
+        catch (error) 
+        {
+            console.error(error);
+            alert("Unable to generate a meal plan, please try again");
         
-        } finally {
+        }
+        finally 
+        {
             setIsLoading(false);
             setShow(false);
             setDuplicate(false);
             window.location.reload();
         }
 
-    }
+    };
 
     return (
         <>
             <div className={styles.mealgenContainer}>
                 <button className={styles.mealgenButton} onClick={()=> setShow(true)}>
                     <span>Generate a Meal Plan</span> 
-                    <img className={styles.plus} src={plusSign} alt="plus sign"></img>
+                    <img className={styles.plus} src={plusSign} alt="plus sign" />
                 </button>
             </div>
 
@@ -292,8 +309,7 @@ export default function MealGenerator() {
                 </>
             )}
 
-
             
         </>
-    )
+    );
 }
