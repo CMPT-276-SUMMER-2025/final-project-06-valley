@@ -1,11 +1,10 @@
-import React, { useEffect, useState, useRef, useImperativeHandle, forwardRef } from "react";
-import { BrowserMultiFormatReader } from "@zxing/library";
+import React, { useEffect, useState, useRef, useImperativeHandle, forwardRef } from 'react';
+import { BrowserMultiFormatReader } from '@zxing/library';
 import styles from "../styles/BarcodeScan.module.css";
 import exitButton from "../assets/AddFoodMenu/exit.png";
-import AddFoodForm from "./AddFoodForm";
+import AddFoodForm from './AddFoodForm';
 
-const BarcodeScan = forwardRef(({ onClose, mealPlanName, day, mealType }, ref) => 
-{
+const BarcodeScan = forwardRef(({ onClose, mealPlanName, day, mealType }, ref) => {
     const barcodeReader = new BrowserMultiFormatReader();
     const [imageURL, setImageURL] = useState(null);
     const [barcode, setBarcode] = useState("");
@@ -16,15 +15,13 @@ const BarcodeScan = forwardRef(({ onClose, mealPlanName, day, mealType }, ref) =
 
 
     useImperativeHandle(ref, () => ({
-        openFileDialog: () => 
-        {
+        openFileDialog: () => {
             fileInputRef.current?.click();
         }
     }));
 
 
-    const handleImageUpload = async (e) => 
-    {
+    const handleImageUpload = async (e) => {
         const file = e.target.files[0];
         if (!file) return;
 
@@ -32,52 +29,39 @@ const BarcodeScan = forwardRef(({ onClose, mealPlanName, day, mealType }, ref) =
         setImageURL(url);
 
         barcodeReader.decodeFromImageUrl(url)
-            .then((result) => 
-            {
+            .then((result) => {
                 const scannedCode = result.getText();
                 setBarcode(scannedCode);
                 fetchProduct(scannedCode);
             })
-            .catch((error) => 
-            {
-                console.error("Failed to decode barcode:", error);
-                setError("Cannot read barcode. Please try another image");
+            .catch((error) => {
+                setError("Cannot read barcode! Please try another image");
             });
     };
 
-    const fetchProduct = async (code) => 
-    {
-        try 
-        {
+    const fetchProduct = async (code) => {
+        try {
             const result = await fetch(`https://world.openfoodfacts.org/api/v0/product/${code}.json?lc=en`);
             const data = await result.json();
 
-            if (data.status === 1) 
-            {
+            if (data.status === 1) {
                 setProduct(data.product);
                 setError("");
-            }
-            else 
-            {
+            } else {
                 setProduct(null);
                 setError("Product not found");
             }
-        }
-        catch (error) 
-        {
-            console.error("API error:", error);
+        } catch (error) {
             setError("Failed to fetch product data");
         }
     };
 
-    const closeAndReset = () => 
-    {
-        if (fileInputRef.current) 
-        {
+    const closeAndReset = () => {
+        if (fileInputRef.current) {
             fileInputRef.current.value = null;
         }
         onClose();
-    };
+    }
     
 
     return (
@@ -87,17 +71,15 @@ const BarcodeScan = forwardRef(({ onClose, mealPlanName, day, mealType }, ref) =
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
-                onChange={(e) => 
-                {
-                    if (e.target.files.length === 0) 
-                    {
+                onChange={(e) => {
+                        if (e.target.files.length === 0) {
                         closeAndReset(); 
                         return;
                         
-                    } 
-                    handleImageUpload(e);
-                }}
-                style={{ display: "none" }}
+                        } 
+                        handleImageUpload(e);
+                    }}
+                style={{ display: 'none' }}
             />
 
             {imageURL && (
@@ -112,6 +94,7 @@ const BarcodeScan = forwardRef(({ onClose, mealPlanName, day, mealType }, ref) =
                         {error && <p className={styles.errorText}>{error}</p>}
 
                         {product && (
+                            <>
                             <div className={styles.productInfo}>
                                 <div>
                                     <h1 className={styles.productName}>{product.product_name}</h1>
@@ -122,16 +105,18 @@ const BarcodeScan = forwardRef(({ onClose, mealPlanName, day, mealType }, ref) =
                                 </div>
                                 <div>
                                     {(product.image_front__url || product.image_thumb_url) && (
-                                        <img src={product.image_front_url || product.image_thumb_url} alt={product.product_name} width="100"/> )}
+                                    <img src={product.image_front_url || product.image_thumb_url} alt={product.product_name} width="100"/> )}
                                 </div>
                             </div>
-                            
+
+                             <div className={styles.buttonContainer}>
+                                <button className={styles.addButton} onClick={() => setShowForm(product)}>Add to Meal Plan</button>
+                            </div>
+                            </>
                         )}
-                        <div className={styles.buttonContainer}>
-                            <button className={styles.addButton} onClick={() => setShowForm(product)}>Add to Meal Plan</button>
-                        </div>
+
                         {showForm && (
-                            <AddFoodForm foodItem={showForm} mealPlanName={mealPlanName} day={day} mealType={mealType} onAdded={() => setShowForm(null)} onClose={() => setShowForm(null)}/>
+                        <AddFoodForm foodItem={showForm} mealPlanName={mealPlanName} day={day} mealType={mealType} onAdded={() => setShowForm(null)} onClose={() => setShowForm(null)}/>
                         )}
                     </div>
 

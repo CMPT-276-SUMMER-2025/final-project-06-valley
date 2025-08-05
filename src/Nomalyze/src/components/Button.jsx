@@ -1,8 +1,7 @@
-import React from "react";
-import whitearrow from "../assets/Button/WhiteArrow.png";
+import React from "react"
+import whitearrow from "../assets/Button/WhiteArrow.png"
 
-export function Button({ text, bvariant = "green", tvariant="textStyle1", arrow=false, onClick }) 
-{
+export function Button({text, bvariant = "green", tvariant="textStyle1", arrow=false, onClick}) {
     const base= {
         all: "unset",
         display: "flex",
@@ -13,7 +12,7 @@ export function Button({ text, bvariant = "green", tvariant="textStyle1", arrow=
         borderRadius: "40px",
         cursor: "pointer",
         gap: "15px"
-    };
+    }
 
     const buttonVariants={
         green: {
@@ -31,7 +30,7 @@ export function Button({ text, bvariant = "green", tvariant="textStyle1", arrow=
         greenStroke: {
             border: "3px solid #0DB58A"
         }
-    };
+    }
 
     const textVariants={
         
@@ -46,24 +45,24 @@ export function Button({ text, bvariant = "green", tvariant="textStyle1", arrow=
             fontWeight: "600",
             color: "#0DB58A"
         }
-    };
+    }
 
     const imgStyle={
         width: "10px"
-    };
+    }
     
-    const buttonStyle = { ...base, ...buttonVariants[bvariant] };
+    const buttonStyle = {...base, ...buttonVariants[bvariant]}
     const textStyle = textVariants[tvariant];
 
     return (
         <button onClick={onClick} style={buttonStyle}>
             <p style={textStyle}>{text}</p>
             {arrow && (
-                <img style={imgStyle} src={whitearrow} alt="arrow" />
+                <img style={imgStyle} src={whitearrow} alt="arrow"></img>
             )}
         </button>
     );
 }
 
-export default Button;
+export default Button
 

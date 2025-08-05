@@ -1,21 +1,18 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import CreateMealPlan from "../../src/components/CreateMealPlanButton";
-import React from "react";
+import React from "react"
 
-beforeEach(() => 
-{
-    localStorage.clear();
+beforeEach(() => {
+  localStorage.clear();
 });
 
-test("calls onClose when cancel button clicked", () => 
-{
-    const onCloseMock = jest.fn();
+test("calls onClose when cancel button clicked", () => {
+  const onCloseMock = jest.fn();
 
-    render(<CreateMealPlan trigger={true} onClose={onCloseMock} onDone={() => 
-    {}} />);
+  render(<CreateMealPlan trigger={true} onClose={onCloseMock} onDone={() => {}} />);
 
-    const cancelButton = screen.getByText(/cancel/i);
-    fireEvent.click(cancelButton);
+  const cancelButton = screen.getByText(/cancel/i);
+  fireEvent.click(cancelButton);
 
-    expect(onCloseMock).toHaveBeenCalled();
+  expect(onCloseMock).toHaveBeenCalled();
 });

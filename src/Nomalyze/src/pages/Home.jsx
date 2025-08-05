@@ -1,22 +1,20 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import styles from "../styles/Home.module.css";
-import Button from "../components/Button.jsx";
-import heroGuy from "/src/assets/Home/heroGuy.png";
-import whiteLogo from "/src/assets/Home/whiteLogo.png";
-import createMealPlanCard from "/src/assets/Home/createMealPlanCard.png";
-import scanBarcodeCard from "/src/assets/Home/scanBarcodeCard.png";
-import viewMacroCard from "/src/assets/Home/viewMacroCard.png";
-import InfoCard from "../components/InfoCard";
-import Footer from "../components/Footer.jsx";
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import styles from '../styles/Home.module.css'
+import Button from "../components/Button.jsx"
+import heroGuy from '/src/assets/Home/heroGuy.png';
+import whiteLogo from '/src/assets/Home/whiteLogo.png';
+import createMealPlanCard from '/src/assets/Home/createMealPlanCard.png';
+import scanBarcodeCard from '/src/assets/Home/scanBarcodeCard.png';
+import viewMacroCard from '/src/assets/Home/viewMacroCard.png';
+import InfoCard from '../components/InfoCard';
+import Footer from '../components/Footer.jsx';
 
-function Home()
-{
+function Home(){
     const navigate = useNavigate();
 
-    const handleCreateMealPlan = () => 
-    {
-        navigate("/meal-plan-landing");
+    const handleCreateMealPlan = () => {
+        navigate('/meal-plan-landing');
     };
 
     return (
@@ -69,4 +67,4 @@ function Home()
     );
 }
 
-export default Home;
+export default Home
