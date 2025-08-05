@@ -52,6 +52,9 @@
 }
 
 .top {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     margin: 0;
     padding: 0;
     width: 100%;
@@ -92,14 +95,10 @@
 
 .buttonimageContainer {
     display: flex;
-    flex-direction: row;
-    margin-left: 40px;
-    margin-right: 4%;
     align-items: center;
-    justify-content: space-between;
-    padding-top: 30px;
-    padding-bottom: 30px;
-    gap: 10px;
+    justify-content: center;
+    width: 100%;
+    padding: 10px;
 }
 
 .button {
@@ -109,14 +108,14 @@
 
 
 .buttonimage {
-    width: 100%;
+    width: 150px;
 }
 
 .bottom {
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 50vh;
+    height: 59.5vh;
     background-color: #0A8465;
 
 }
@@ -146,7 +145,7 @@
 }
 
 .historyWrapper {
-    max-height: 35vh;
+    max-height: 50vh;
     overflow-y: auto;
     margin-top: 10px;
 }
@@ -171,7 +170,7 @@
 }
 
 .historyContainer {
-    max-height: 50vh;
+    max-height: 70vh;
     overflow-y: auto;
     margin: 0;
     margin-left: 40px;

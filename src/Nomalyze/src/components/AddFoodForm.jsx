@@ -8,12 +8,7 @@ import { addFoodToMealPlan } from "./mealPlanUtil";
 
 export default function AddFoodForm({foodItem, mealPlanName, day, mealType, onAdded, onClose}) {
     const [amount, setAmount] = useState("");
-    const calories = calculateCalories(foodItem.nutriments, parseFloat(amount) || 0);
-    const fat = calculateFat(foodItem.nutriments, parseFloat(amount) || 0);
-    const protein = calculateProtein(foodItem.nutriments, parseFloat(amount) || 0);
-    const sodium = calculateSodium(foodItem.nutriments, parseFloat(amount) || 0);
-    const sugar = calculateSugar(foodItem.nutriments, parseFloat(amount) || 0);
-    const carbs = calculateCarohydrates(foodItem.nutriments, parseFloat(amount) || 0);    
+    const [error, setError] = useState("")
 
     function handleAdd() {
     try {
@@ -31,8 +26,8 @@ export default function AddFoodForm({foodItem, mealPlanName, day, mealType, onAd
         }
         if (onClose) onClose();
 
-    } catch (err) {
-        alert(err.message);
+    } catch (error) {
+         setError("**Please enter a value over 0!**");
     }
 }
 
@@ -44,8 +39,10 @@ export default function AddFoodForm({foodItem, mealPlanName, day, mealType, onAd
                     <img className={styles.exitImage} src={exitButton} alt="exit button"/>
                 </button>
             </div>
+
             <h1 className={styles.title}>Add Item</h1>
             <p className={styles.productName}>{foodItem.product_name}</p>
+            {error && (<p className={styles.errorText}>{error}</p>)}
             <input className={styles.input} type="number" placeholder="Enter amount in grams" value={amount} onChange={(e) => setAmount(e.target.value)}/>
             <Button text="Add to Meal" bvarient="darkerGreen" tvariant="textStyle1" onClick={handleAdd}/>
         </div>

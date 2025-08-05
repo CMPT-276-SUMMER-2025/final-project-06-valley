@@ -36,9 +36,18 @@
 }
 
 .productName {
+    margin: 0;
+    margin-bottom: 15px;
     font-family: "Gabarito";
     color: #F8FFE5;
     font-weight: 600;
+}
+
+.errorText {
+    margin: 0;
+    margin-bottom: 15px;
+    color:#F8FFE5;
+    position: relative;
 }
 
 .input {
@@ -51,13 +60,3 @@
     font-family: "Gabarito";
 }
 
-.mealType {
-    all: unset;
-    background-color:#F8FFE5;
-    padding: 3px;
-    border-radius: 3px;
-    color: #0DB58A;
-    font-family: "Gabarito";
-    cursor: pointer;
-    margin: 13px 0;
-}

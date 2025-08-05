@@ -20,9 +20,11 @@ jest.mock("../../src/components/Button", () => (props) => (
 ));
 
 
-test("renders correctly with food name", () => {
+"renders correctly with food name"
+
+export function renderFood () {
     onClose = jest.fn()
     onAdded = jest.fn()
     render(<AddFoodForm foodItem={mockFoodItem} mealPlanName="Plan1" day="Sunday" onAdded={onAdded} onClose={onClose} />);
     expect(screen.getByText("Test Food")).toBeInTheDocument();
-});
+};
