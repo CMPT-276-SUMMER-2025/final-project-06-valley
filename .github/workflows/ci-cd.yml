@@ -1,66 +1,76 @@
-# name: CI/CD Pipeline
+name: CI/CD Pipeline
 
-# on:
-#   push:
-#     branches:
-#       - main   # Run CI/CD on pushes to main
-#   pull_request:
-#     branches:
-#       - main   # Run CI on PRs to main
+on:
+   push:
+     branches:
+       - main    # Run CI/CD on pushes to main
+   pull_request:
+     branches:
+       - main    # Run CI on PRs to main
 
-# jobs:
-#   # CI JOB
-#   ci:
-#     runs-on: ubuntu-latest
+jobs:
+    # CI JOB
+  ci:
+    runs-on: ubuntu-latest
 
-#     steps:
-#       # 1. Checkout code
-#       - name: Checkout code
-#         uses: actions/checkout@v4
+    steps:
+      # 1. Checkout code
+       - name: Checkout code
+         uses: actions/checkout@v4
 
-#       # 2. Set up Node.js
-#       - name: Setup Node.js
-#         uses: actions/setup-node@v4
-#         with:
-#           node-version: 20
+      # 2. Set up Node.js
+       - name: Setup Node.js
+         uses: actions/setup-node@v4
+         with:
+           node-version: 20
 
-#       # 3. Install dependencies
-#       - name: Install dependencies
-#         run: npm install
+      # 3. Install dependencies
+       - name: Install dependencies
+         run: | 
+            cd src/Nomalyze
+            npm install
 
-#       # 4. Lint code (optional)
-#       - name: Run lint
-#         run: npm run lint || echo "Linting skipped"
+      # 4. Lint and fix code for style consistency
+       - name: Lint-fix code
+         run: | 
+            cd src/Nomalyze 
+            npm run lint:fix
 
-#       # 5. Run tests
-#       - name: Run tests
-#         run: npm test -- --watchAll=false
+      # 5. Run test
+       - name: Run tests
+         run: | 
+            cd src/Nomalyze
+            npm test -- --watchAll=false
 
-#       # 6. Build project
-#       - name: Build project
-#         run: npm run build
+      # 6. Build project
+       - name: Build project
+         run: | 
+            cd src/Nomalyze
+            npm run build
+         env:
+          VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
 
-#   # CD JOB - only runs if CI passes
-#   cd:
-#     needs: ci
-#     runs-on: ubuntu-latest
-#     if: github.ref == 'refs/heads/main'
+    # CD JOB - only runs if CI passes
+  cd:
+     needs: ci
+     runs-on: ubuntu-latest
+     if: github.ref == 'refs/heads/main'
 
-#     steps:
-#       - name: Checkout code
-#         uses: actions/checkout@v4
+     steps:
+       - name: Checkout code
+         uses: actions/checkout@v4
 
-#       - name: Setup Node.js
-#         uses: actions/setup-node@v4
-#         with:
-#           node-version: 20
+       - name: Setup Node.js
+         uses: actions/setup-node@v4
+         with:
+           node-version: 20
 
-#       - name: Install dependencies
-#         run: npm install
+       - name: Install dependencies
+         run: npm install
 
-#       # Deploy to GitHub Pages (or Netlify/Vercel) (Need API keys as secrets)
-#       - name: Deploy to GitHub Pages
-#         uses: peaceiris/actions-gh-pages@v3
-#         with:
-#           github_token: ${{ secrets.GITHUB_TOKEN }}
-#           publish_dir: ./build
+      #  Deploy to GitHub Pages (or Netlify/Vercel) (Need API keys as secrets)
+       - name: Deploy to GitHub Pages
+         uses: peaceiris/actions-gh-pages@v3
+         with:
+           github_token: ${{ secrets.GITHUB_TOKEN }}
+           publish_dir: ./dist
