@@ -12,7 +12,7 @@ test("saves meal plan to localStorage and calls onDone on submit", () => {
 
   render(<CreateMealPlan trigger={true} onClose={() => {}} onDone={onDoneMock} />);
 
-  const input = screen.getByPlaceholderText(/input meal plan name/i);
+  const input = screen.getByPlaceholderText(/Enter meal plan name/i);
   const doneButton = screen.getByText(/done/i);
 
   fireEvent.change(input, { target: { value: "TestPlan" } });

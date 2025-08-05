@@ -102,7 +102,7 @@ export default function CreateMealPlan({trigger, onClose, onDone}) {
                 
                 <form onSubmit={handleSubmit}>
                     <div className={styles.inputcontainer}>
-                        <input className={styles.input} placeholder="Input Meal Plan Name" type="text" value= {name} onChange={handleInputChange} />
+                        <input className={styles.input} placeholder="Enter Meal Plan Name" type="text" value= {name} onChange={handleInputChange} />
                     </div>
                     <div className={styles.buttoncontainer}>
                         <button type="submit" className={styles.button}>Done</button>

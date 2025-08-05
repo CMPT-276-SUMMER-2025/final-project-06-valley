@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom"
 import React from "react"
-import { render, screen } from "@testing-library/react"
+import { render } from "@testing-library/react"
 import YourMealPlans from "../../src/pages/YourMealPlans"
 import { BrowserRouter } from "react-router-dom"
 import { showPlansUI } from "./ShowsPlans.test"
@@ -15,7 +15,7 @@ jest.mock("../../src/utils/api", () => ({
   getApiKey: () => "mock-api-key",
 }));
 
-    
+
     
 test ("renders created meal plans and shows the create and generate meal plan buttons", () => {
     const mockPlans = {
