@@ -1,7 +1,44 @@
-﻿# final-project-06-valley
-
-Nomalyze
-
+﻿# Nomalyze
+ 
 Nicholas Cho, Rio Maruyama, Mohid Rashid, David Xia
 
 A health and nutrition tracking website that allows users to track their meals and the nutritional content in their meals.
+
+### ------ Step By Step Instructions To Run Our App ------
+
+#### 1. Clone the repository
+
+```
+git clone https://github.com/CMPT-276-SUMMER-2025/final-project-06-valley.git
+cd final-project-06-valley/Nomalyze
+```
+#### 2. Install dependencies
+
+Install Node.js if you do not have it installed, then under `src/Nomalyze`, run `npm install` to install the dependencies.
+
+#### 3. Set up environment variables
+
+Move the `.env` file into `src/Nomalyze`
+
+#### 4. Run the app locally
+
+To run the app locally, while in `src/Nomalyze`, in your terminal, run `npm run build`. 
+
+Install serve globally if you do not have it by running `npm install -g serve`
+
+Run `serve -s dist`
+
+#### 5. Troubleshooting
+If you run into errors, double check that vite has been installed or `run npm install vite --save-dev`
+
+
+### ------ Step By Step Instructions To Run Tests In Our App ------
+
+To run tests, run `npm test -- --watchAll=false` to run all the tests at once.
+
+
+### Disclaimers
+
+Because our app uses localStoage to store data, you may run out of space if you continue to create meals without deleting them.
+
+
