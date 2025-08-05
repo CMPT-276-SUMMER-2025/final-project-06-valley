@@ -24,9 +24,9 @@ Move the `.env` file into `src/Nomalyze`
 
 To run the app locally, while in `src/Nomalyze`, in your terminal, run `npm run build`. 
 
-Install serve globally if you do not have it by running `npm intall -g serve`
+Install serve globally if you do not have it by running `npm install -g serve`
 
-Run `serve -s build`
+Run `serve -s dist`
 
 #### 5. Troubleshooting
 If you run into errors, double check that vite has been installed or `run npm install vite --save-dev`
@@ -40,4 +40,5 @@ To run tests, run `npm test -- --watchAll=false` to run all the tests at once.
 ### Disclaimers
 
 Because our app uses localStoage to store data, you may run out of space if you continue to create meals without deleting them.
+
 
