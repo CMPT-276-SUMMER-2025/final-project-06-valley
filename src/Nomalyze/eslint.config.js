@@ -42,6 +42,7 @@ export default defineConfig([
             "no-undef": "off",
             "no-unused-vars": "off",
             "no-redeclare": ["error"],
+            "no-console": "warn",
 
             // React-specific
             "react/react-in-jsx-scope": "off",
