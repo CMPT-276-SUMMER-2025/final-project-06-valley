@@ -11,10 +11,9 @@ jest.mock('@zxing/library', () => ({
   }))
 }));
 
-// Mock global URL.createObjectURL (not implemented in jsdom)
+
 global.URL.createObjectURL = jest.fn(() => "mock-url");
 
-// Mock fetch response
 global.fetch = jest.fn(() =>
   Promise.resolve({
     json: () => Promise.resolve({
@@ -30,23 +29,27 @@ global.fetch = jest.fn(() =>
   })
 );
 
-// In your RenderBarcodeScan helper:
-export async function RenderBarcodeScan () {
-  // Click the button to open the barcode scan overlay
-  const scanButton = screen.getByRole("button", { name: /scan a barcode button/i });
-  fireEvent.click(scanButton);
 
-  // Now the file input should be present
+export async function RenderBarcodeScan () {
   const file = new File(["dummy content"], "example.png", { type: "image/png" });
   const fileInput = await screen.findByTestId("file-input");
+
   fireEvent.change(fileInput, { target: { files: [file] } });
 
-  // ...rest of your assertions
+  return {
+    productName: await screen.findByText("Mock Product"),
+    brand: await screen.findByText("Brand: Mock Brand"),
+    barcode: await screen.findByText(/Scanned Barcode: 1234567890/),
+    calories: await screen.findByText(/Calories per 100 gram: 100/)
+  };
 }
 
 test("renders uploaded image and fetched product data", async () => {
   render(<BarcodeScan onClose={() => {}} mealPlanName="Test Plan" />);
 
-  await RenderBarcodeScan();
+  const {productName} = await RenderBarcodeScan()
+
+  expect(productName).toBeInTheDocument();
 
 });
+

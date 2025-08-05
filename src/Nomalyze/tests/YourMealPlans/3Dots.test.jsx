@@ -11,9 +11,7 @@ beforeEach(() => {
         localStorage.clear()
 })
 
-// "toggles options menu when clicking dots button", 
-
-export function threeDots () {
+test ("toggles options menu when clicking dots button", () => {
     const plans = {
     "Plan A": { name: "Plan A", items: [] },
     };
@@ -30,4 +28,4 @@ export function threeDots () {
 
     expect(screen.getByText("Rename Meal Plan")).toBeInTheDocument();
     expect(screen.getByText("Delete Meal Plan")).toBeInTheDocument();
-};
+});

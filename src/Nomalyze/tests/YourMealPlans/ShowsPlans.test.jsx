@@ -1,4 +1,6 @@
-jest.mock("../../src/components/MealGenerator", () => () => <div data-testid="mock-meal-generator" />);
+jest.mock("../../src/components/MealGenerator", () => () => (
+    <button>Generate a Meal Plan</button>
+));
 
 import "@testing-library/jest-dom"
 import React from "react"
@@ -13,6 +15,8 @@ beforeEach(() => {
 export function showPlansUI() {
     expect(screen.getByText("Plan 1")).toBeInTheDocument();
     expect(screen.getByText("Plan 2")).toBeInTheDocument();
+    expect(screen.getByText("Create a Meal Plan")).toBeInTheDocument();
+    expect(screen.getByText("Generate a Meal Plan")).toBeInTheDocument();
 }
 
 test("Test UI for when there are meal plans", () => {
