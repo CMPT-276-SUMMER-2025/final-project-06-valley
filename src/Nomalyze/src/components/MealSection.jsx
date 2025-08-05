@@ -9,9 +9,6 @@ const MealSection = ({ type, selectedDay = "Sunday", mealPlanName }) => {
   const [showAddFoodMenu, setShowAddFoodMenu] = useState(false);
   const [expandedItems, setExpandedItems] = useState({}); // Track which items are expanded
 
-  // Create a unique storage key for each day and meal type
-  // const storageKey = `${selectedDay}_MealPlan`;
-
   // Load items from localStorage using day-specific structure
   useEffect(() => {
     const allmealPlansJSON = localStorage.getItem("MealPlans");
@@ -31,7 +28,8 @@ const MealSection = ({ type, selectedDay = "Sunday", mealPlanName }) => {
       const allmealPlansJSON = localStorage.getItem("MealPlans");
       const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
       
-      if (allmealPlans[mealPlanName] && allmealPlans[mealPlanName][selectedDay][type] && allmealPlans[mealPlanName][selectedDay][type].items) {
+      // Fixed: Added proper null checking for selectedDay
+      if (allmealPlans[mealPlanName] && allmealPlans[mealPlanName][selectedDay] && allmealPlans[mealPlanName][selectedDay][type] && allmealPlans[mealPlanName][selectedDay][type].items) {
         setItems(allmealPlans[mealPlanName][selectedDay][type].items);
       } else {
         setItems([]);
@@ -48,7 +46,7 @@ const MealSection = ({ type, selectedDay = "Sunday", mealPlanName }) => {
       window.removeEventListener('storage', handleStorageChange);
       window.removeEventListener('mealPlanUpdated', handleStorageChange);
     };
-  }, [mealPlanName, type]);
+  }, [mealPlanName, selectedDay, type]); // Fixed: Added selectedDay to dependencies
 
   const handleAddClick = () => {
     setShowAddFoodMenu(true);
@@ -76,47 +74,6 @@ const MealSection = ({ type, selectedDay = "Sunday", mealPlanName }) => {
   const handleCloseAddFoodMenu = () => {
     setShowAddFoodMenu(false);
   };
-
-  /*const handleAddFoodItem = (foodItem) => {
-    // This is for the simple "My Meals" button functionality
-    // The actual food adding with nutrition info is handled by AddFoodForm
-    if (foodItem && foodItem.trim()) {
-      const allmealPlansJSON = localStorage.getItem("MealPlans");
-      const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
-
-      // Initialize structure if it doesn't exist
-      if (!allmealPlans[mealPlanName]) {
-        allmealPlans[mealPlanName] = { name: storageKey };
-      }
-
-      if (!allmealPlans[mealPlanName][type]) {
-        allmealPlans[mealPlanName][type] = { items: [] };
-      }
-
-      // Create a simple food object (for manually added items)
-      const newFood = {
-        product_name: foodItem.trim(),
-        amount: "0g",
-        calories: 0,
-        protein: 0,
-        sodium: 0,
-        sugar: 0,
-        carbs: 0,
-        fat: 0,
-        fiber: 0,
-      };
-
-      allmealPlans[mealPlanName][type].items.push(newFood);
-      localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
-      
-      // Update local state
-      setItems(allmealPlans[storageKey][type].items);
-      
-      // Dispatch custom event to notify other components
-      window.dispatchEvent(new CustomEvent('mealPlanUpdated'));
-    }
-    setShowAddFoodMenu(false);
-  };*/
 
   const toggleItemExpansion = (index) => {
     setExpandedItems(prev => ({
@@ -220,7 +177,7 @@ const MealSection = ({ type, selectedDay = "Sunday", mealPlanName }) => {
       <AddFoodMenu 
         mealPlanName={mealPlanName}
         isOpen={showAddFoodMenu}
-        day = {selectedDay}
+        day={selectedDay}
         onClose={handleCloseAddFoodMenu}
         onAdded={handleCloseAddFoodMenu}
         mealType={type}
