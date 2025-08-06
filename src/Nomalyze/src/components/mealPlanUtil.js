@@ -96,7 +96,6 @@ export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amoun
     );
 
     if (existingItemIndex !== -1) {
-        //update the amount if the item aleady exists in the data
         const sameItem = mealPlan[day][mealType].items[existingItemIndex]
         const currentAmount = parseFloat(sameItem.amount)
         const updatedAmount = currentAmount + parsedAmount
@@ -115,33 +114,35 @@ export function addFoodToMealPlan({ foodItem, mealPlanName, day, mealType, amoun
         mealPlan[day][mealType].items.push(newFood);
     }
 
-
     localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
 
     window.dispatchEvent(new CustomEvent('mealPlanUpdated'));
 
     let history = JSON.parse(localStorage.getItem("History")) || [];
 
-    const alreadyExists = history.some(item =>
-        item.product_name === historyFood.product_name &&
-        item.brands === historyFood.brands
-    );
+    const normalizedProductName = (historyFood.product_name || "").trim().toLowerCase();
+    
+    const existingHistoryIndex = history.findIndex(item => {
+        const existingNormalizedName = (item.product_name || "").trim().toLowerCase();
+        return existingNormalizedName === normalizedProductName;
+    });
 
-    // insert recently added item at the start
-    if (!alreadyExists) {
-        history.unshift(historyFood)
-
-        if (history.length > 5) {
-            history = history.slice(0,5)
-        }
-
-        localStorage.setItem("History", JSON.stringify(history));
-        
+    if (existingHistoryIndex !== -1) {
+        // If item already exists, move it to the front (most recent)
+        const existingItem = history[existingHistoryIndex];
+        history.splice(existingHistoryIndex, 1);
+        history.unshift(existingItem);
+    } else {
+        // If item doesn't exist, add it to the front
+        history.unshift(historyFood);
     }
+
+    // Keep only the 5 most recent items
+    if (history.length > 5) {
+        history = history.slice(0, 5);
+    }
+
+    localStorage.setItem("History", JSON.stringify(history));
 
     return newFood;
 }
-
-
-
-
