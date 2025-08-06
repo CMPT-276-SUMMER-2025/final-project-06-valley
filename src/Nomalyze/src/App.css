@@ -1,5 +1,6 @@
-body{
+body, html {
   margin: 0; /* To reset browser default margins*/
+  overflow-x: hidden;
 }
 
 .app-container {
