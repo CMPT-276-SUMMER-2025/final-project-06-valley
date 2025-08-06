@@ -13,8 +13,6 @@ const DaySelector = ({ mealPlanName, day, isSelected, onDaySelect }) => {
   const [showAddFoodMenu, setShowAddFoodMenu] = useState(false);
   const [selectedMealType, setSelectedMealType] = useState("");
 
-  // const storageKey = `${day}_MealPlan`;
-
   // Load meals from localStorage
   useEffect(() => {
     const loadMeals = () => {
@@ -71,37 +69,7 @@ const DaySelector = ({ mealPlanName, day, isSelected, onDaySelect }) => {
     }
   };
 
-  /*const handleAddFoodItem = (foodItem) => {
-    if (foodItem && foodItem.trim()) {
-      const allmealPlansJSON = localStorage.getItem("MealPlans");
-      const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {};
 
-      if (!allmealPlans[storageKey]) {
-        allmealPlans[storageKey] = { name: storageKey };
-      }
-
-      if (!allmealPlans[storageKey][selectedMealType]) {
-        allmealPlans[storageKey][selectedMealType] = { items: [] };
-      }
-
-      const newFood = {
-        product_name: foodItem.trim(),
-        amount: "0g",
-        calories: 0,
-        protein: 0,
-        sodium: 0,
-        sugar: 0,
-        carbs: 0,
-        fat: 0,
-        fiber: 0,
-      };
-
-      allmealPlans[storageKey][selectedMealType].items.push(newFood);
-      localStorage.setItem("MealPlans", JSON.stringify(allmealPlans));
-      window.dispatchEvent(new CustomEvent('mealPlanUpdated'));
-    }
-    setShowAddFoodMenu(false);
-  };*/
 
   return (
     <>
