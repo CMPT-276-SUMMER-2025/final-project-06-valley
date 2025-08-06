@@ -85,7 +85,6 @@ export default function SearchBar({ mealPlanName, day, mealType }) {
             }
         } catch (err) {
             if (err.name !== 'AbortError') {
-                console.error('Search error:', err);
                 setError('Search failed. Please try again.');
                 setResults([]);
             }
@@ -139,7 +138,7 @@ export default function SearchBar({ mealPlanName, day, mealType }) {
                 <img className={styles.image} src={Search} alt="search bar magnifying glass"/>
                 <input 
                     className={styles.searchbar} 
-                    placeholder="Search for a food (min 2 characters)" 
+                    placeholder="Search for a food" 
                     value={input} 
                     onChange={(e) => handleChange(e.target.value)} 
                 />
