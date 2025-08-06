@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import styles from '../styles/ChatBot.module.css';
 import aiAvatar from '../assets/ChatBot/ai-avatar.png';
+import { getApiKey } from "../utils/api";
 
 const ChatBot = () => {
 
@@ -23,7 +24,7 @@ const ChatBot = () => {
     const messagesContainerRef = useRef(null);
 
     // Initialize Gemini AI
-    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+    const apiKey = getApiKey();
     const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
     
     // Get the primary model, fallback to gemini-pro if needed
