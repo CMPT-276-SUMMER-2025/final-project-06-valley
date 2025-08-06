@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom";
 import React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen} from "@testing-library/react";
 import AddFoodMenu from "../../src/components/AddFoodMenu";
 
 

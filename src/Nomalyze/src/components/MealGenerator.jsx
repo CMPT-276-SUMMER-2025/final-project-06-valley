@@ -242,8 +242,6 @@ export default function MealGenerator() {
 
             localStorage.setItem("MealPlans", JSON.stringify(allMealPlans))
 
-            // setMealPlan(parsedMealPlan)
-
         } catch (error) {
             alert("Unable to generate a meal plan, please try again")
         

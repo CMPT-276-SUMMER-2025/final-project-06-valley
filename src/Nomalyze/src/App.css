@@ -8,7 +8,9 @@ body{
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  margin: 0;
 }
+
 
 /* Make the main content area grow to fill available space */
 .app-container > * {

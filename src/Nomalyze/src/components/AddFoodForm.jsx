@@ -1,9 +1,9 @@
 import React, {useState} from "react";
-import { calculateCalories, calculateFat, calculateCarohydrates, calculateProtein, calculateSodium, calculateSugar} from "./mealPlanUtil";
+import { calculateCalories, calculateFat, calculateCarohydrates, calculateProtein, calculateSodium, calculateSugar} from "../utils/mealPlanUtil";
 import styles from "../styles/AddFoodForm.module.css"
 import Button from "../components/Button"
 import exitButton from "../assets/AddFoodMenu/exit.png"
-import { addFoodToMealPlan } from "./mealPlanUtil";
+import { addFoodToMealPlan } from "../utils/mealPlanUtil";
 
 
 export default function AddFoodForm({foodItem, mealPlanName, day, mealType, onAdded, onClose}) {
