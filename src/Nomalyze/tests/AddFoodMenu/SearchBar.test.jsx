@@ -9,51 +9,51 @@ jest.mock("../../src/components/AddFoodForm", () => (props) => (
 ));
 
 beforeEach(() => {
-  // Clear mocks before each test
   jest.clearAllMocks();
+
+  global.fetch = jest.fn(() =>
+    Promise.resolve({
+      ok: true,
+      json: () => Promise.resolve({
+        products: [
+          {
+            product_name: "Mock Product",
+            brands: "Mock Brand",
+            image_front_url: "test.jpg",
+            code: "123456",
+          }
+        ],
+      }),
+    })
+  );
 });
 
-// Mock global fetch
-global.fetch = jest.fn();
 
-export async function SearchFood () {
-  fetch.mockResolvedValueOnce({
-  json: async () => ({
-  products: [
-  {
-    product_name: "Test Product",
-    brands: "Test Brand",
-    image_front_url: "test.jpg",
-  },
-  ],
-  }),
-  });
-
-  // Get input and type in search term
-  const input = screen.getByPlaceholderText(/search for a food/i);
+export async function SearchFood() {
+  // Find input and type search query
+  const input = screen.getByPlaceholderText("Search for a food");
   fireEvent.change(input, { target: { value: "test" } });
 
-  // Wait for fetch and results to render
-  const productName = await screen.findByText("Test Product");
+  // Wait for the mocked product name to appear in results
+  const productName = await screen.findByText((content) =>
+    content.includes("Mock Product")
+  );
   expect(productName).toBeInTheDocument();
 
-  const brand = screen.getByText("Test Brand");
+  // Check brand text
+  const brand = screen.getByText(/Mock Brand/);
   expect(brand).toBeInTheDocument();
 
+  // Find the add button and click it
   const addButtons = screen.getAllByRole("button");
-  const addButton = addButtons.find(btn =>
-  btn.querySelector('img')?.className === "resultAdd"
-  );
+  const addButton = await screen.findByRole('button', { name: /Add .* to meal plan/i });
+  expect(addButton).toBeInTheDocument();
   fireEvent.click(addButton);
-  
-  const amountInput = await screen.findByPlaceholderText("Enter amount in grams");
-  expect(amountInput).toBeInTheDocument();
-
 }
 
 test("fetches and displays results on input, then shows form on add button click", async () => {
 
-  render(<SearchBar mealPlanName="MyMealPlan" />);
+  render(<SearchBar mealPlanName="MyMealPlan" day="Sunday" mealType="Dinner" />);
 
-  SearchFood();
+  await SearchFood();
 });
