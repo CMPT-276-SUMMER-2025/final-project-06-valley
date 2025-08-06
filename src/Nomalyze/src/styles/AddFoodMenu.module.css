@@ -20,19 +20,18 @@
 /* Menu container that slides in from the left */
 .menuContainer {
     position: fixed;
+    display: flex;
+    flex-direction: column;
     top: 0;
     left: 0;
+    width: 400px;
     height: 100vh;
-    width: 40vw;
-    min-width: 400px;
-    background-color: white;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
-    z-index: 1001;
-    max-height: 100vh;
     overflow-y: auto;
+    box-sizing: border-box;
+    overflow-x: hidden;
 }
+
 
 .menuContainer::-webkit-scrollbar {
     width: 4px;
@@ -52,6 +51,7 @@
 }
 
 .top {
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -115,9 +115,9 @@
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 59.5vh;
     background-color: #0A8465;
-
+    flex: 1;
+    overflow-y: auto;
 }
 
 .subheader {
@@ -146,19 +146,18 @@
 
 .historyWrapper {
     max-height: 50vh;
-    overflow-y: auto;
     margin-top: 10px;
 }
 
-.historyWrapper::-webkit-scrollbar {
+.bottom::-webkit-scrollbar {
     width: 4px;
 }
 
-.historyWrapper::-webkit-scrollbar-track {
+.bottom::-webkit-scrollbar-track {
     background: transparent;
 }
 
-.historyWrapper::-webkit-scrollbar-thumb {
+.bottom::-webkit-scrollbar-thumb {
     background: #0DB58A;
     border-radius: 2px;
 }
