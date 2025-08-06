@@ -76,10 +76,9 @@ test("integration: AddFoodMenu UI, barcode scan, and search all work together", 
     />
   );
 
-  // Render UI elements (not async)
   RendersUI();
 
-  // Click to open barcode scanner and scan
+  // Click to open barcode scanner and scan the image
   fireEvent.click(screen.getByAltText("Scan a Barcode Button"));
 
   // Wait for barcode scan UI to render product info
