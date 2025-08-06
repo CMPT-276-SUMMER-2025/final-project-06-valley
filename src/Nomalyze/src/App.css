@@ -1,3 +1,7 @@
+body{
+  margin: 0; /* To reset browser default margins*/
+}
+
 .app-container {
   padding-top: 80px; /* Adjust this value based on your navbar height */
   min-height: 100vh;
