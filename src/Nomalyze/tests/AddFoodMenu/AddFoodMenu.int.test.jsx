@@ -8,7 +8,6 @@ import { SearchFood } from "./SearchBar.test";
 
 beforeEach(() => {
   jest.clearAllMocks();
-  // If you use localStorage or fetch, clear/mocks here as well
 });
 
 jest.mock('@zxing/library', () => ({
@@ -50,7 +49,7 @@ test("integration: AddFoodMenu UI, barcode scan, and search all work together", 
       />
     ); 
 
-  RendersUI(); // checks visible UI parts
+  RendersUI();
 
   fireEvent.click(screen.getByAltText("Scan a Barcode Button")); 
 

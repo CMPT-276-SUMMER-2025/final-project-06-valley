@@ -46,7 +46,6 @@ function Home(){
                 <div className={styles.mealPlansHeader}>
                     <h2>Meal Plans</h2>
                     <Button text="Create a Meal Plan" bvariant="green" tvariant="textStyle1" arrow={true} onClick={handleCreateMealPlan}/>
-                    {/* <button className={styles.primaryBtn}>Create a Meal Plan</button> */}
                 </div>
                 <p className={styles.mealPlansDesc}>
                 Take control of your nutrition with Nomalyze's three powerful features. Create personalized meal plans tailored to your goals. Instantly scan barcodes for detailed nutritional information. Track your daily macros with easy-to-read charts.

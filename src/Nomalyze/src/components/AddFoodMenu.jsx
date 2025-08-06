@@ -2,7 +2,6 @@ import styles from "../styles/AddFoodMenu.module.css"
 import React, {useState, useRef, useEffect} from "react"
 import AddFoodForm from "./AddFoodForm.jsx"
 import exitButton from "../assets/AddFoodMenu/exit.png"
-import MyMealButton  from "../assets/AddFoodMenu/MyMeals.png"
 import BarcodeButton from "..//assets/AddFoodMenu/Barcode.png"
 import SearchBar from "./SearchBar.jsx"
 import BarcodeScan from "./BarcodeScan.jsx"
@@ -19,14 +18,6 @@ export default function AddFoodMenu({ mealPlanName, isOpen, onClose, onAddFood, 
             scannerRef.current.openFileDialog();
         }
     }, [showScanned]);
-
-    // Handle adding food manually (for testing)
-    const handleManualAdd = () => {
-        const newItem = prompt(`Add a food item to ${mealPlanName}:`);
-        if (newItem && newItem.trim()) {
-            onAddFood(newItem.trim());
-        }
-    };
 
     const history = JSON.parse(localStorage.getItem("History")) || [];
 
