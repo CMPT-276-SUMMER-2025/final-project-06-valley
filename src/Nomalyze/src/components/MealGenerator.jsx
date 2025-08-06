@@ -208,7 +208,6 @@ export default function MealGenerator() {
             
             let cleanedResponse = responseText.replace(/```json|```/g, "").trim();
             const parsedMealPlan = JSON.parse(cleanedResponse);
-            console.log("AI response", parsedMealPlan)
 
 
 
@@ -246,7 +245,6 @@ export default function MealGenerator() {
             // setMealPlan(parsedMealPlan)
 
         } catch (error) {
-            console.error(error)
             alert("Unable to generate a meal plan, please try again")
         
         } finally {

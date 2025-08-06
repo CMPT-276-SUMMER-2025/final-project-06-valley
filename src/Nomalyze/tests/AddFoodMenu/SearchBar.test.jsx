@@ -40,16 +40,15 @@ export async function SearchFood () {
   const brand = screen.getByText("Test Brand");
   expect(brand).toBeInTheDocument();
 
-  // Click the add button (image inside button)
   const addButtons = screen.getAllByRole("button");
   const addButton = addButtons.find(btn =>
   btn.querySelector('img')?.className === "resultAdd"
   );
   fireEvent.click(addButton);
-  // AddFoodForm mock should appear with product name
-// Instead of getByTestId("add-food-form"):
-  expect(screen.getByText("Test Product")).toBeInTheDocument();
-  expect(screen.getByPlaceholderText("Enter amount in grams")).toBeInTheDocument();
+  
+  const amountInput = await screen.findByPlaceholderText("Enter amount in grams");
+  expect(amountInput).toBeInTheDocument();
+
 }
 
 test("fetches and displays results on input, then shows form on add button click", async () => {

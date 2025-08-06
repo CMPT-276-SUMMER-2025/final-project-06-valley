@@ -4,12 +4,6 @@ import styles from '../styles/ChatBot.module.css';
 import aiAvatar from '../assets/ChatBot/ai-avatar.png';
 
 const ChatBot = () => {
-    // Debug: Log environment variables (remove in production)
-    console.log('Environment check:', {
-        hasApiKey: !!import.meta.env.VITE_GEMINI_API_KEY,
-        apiKeyLength: import.meta.env.VITE_GEMINI_API_KEY?.length || 0,
-        allEnvVars: Object.keys(import.meta.env)
-    });
 
     const [isOpen, setIsOpen] = useState(false);
     const [isClosing, setIsClosing] = useState(false);
@@ -38,7 +32,6 @@ const ChatBot = () => {
         try {
             return genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
         } catch (error) {
-            console.warn('Falling back to gemini-pro model');
             return genAI.getGenerativeModel({ model: "gemini-pro" });
         }
     };
@@ -158,7 +151,6 @@ const ChatBot = () => {
             }
 
         } catch (error) {
-            console.error('ChatBot API error:', error);
             
             let errorText = "Sorry, I'm having trouble connecting. Please try again.";
             

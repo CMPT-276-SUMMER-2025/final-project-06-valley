@@ -33,7 +33,6 @@ export default function YourMealPlans() {
 
   const onRenameComplete = (oldName, newName) => {
 
-        console.log("calling rename", oldName, "changed to", newName)
         const stored = localStorage.getItem("MealPlans");
         const plans = stored ? JSON.parse(stored) : {};
 
