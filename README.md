@@ -2,7 +2,7 @@
  
 Nicholas Cho, Rio Maruyama, Mohid Rashid, David Xia
 
-A health and nutrition tracking website that allows users to track their meals and the nutritional content in their meals.
+A health and nutrition tracking website that allows users to track their meals and the nutritional content in their meals
 
 ### ------ Step By Step Instructions To Run Our App ------
 
@@ -14,7 +14,8 @@ cd final-project-06-valley/Nomalyze
 ```
 #### 2. Install dependencies
 
-Install Node.js if you do not have it installed, then under `src/Nomalyze`, run `npm install` to install the dependencies.
+Install Node.js if you do not have it installed, then under `src/Nomalyze`, run `npm install` to install the dependencies
+**Install Node here:** https://nodejs.org/en
 
 #### 3. Set up environment variables
 
@@ -22,7 +23,7 @@ Move the `.env` file into `src/Nomalyze`
 
 #### 4. Run the app locally
 
-To run the app locally, while in `src/Nomalyze`, in your terminal, run `npm run build`. 
+To run the app locally, while in `src/Nomalyze`, in your terminal, run `npm run build`
 
 Install serve globally if you do not have it by running `npm install -g serve`
 
@@ -39,6 +40,10 @@ To run tests, run `npm test -- --watchAll=false` to run all the tests at once.
 
 ### Disclaimers
 
-Because our app uses localStoage to store data, you may run out of space if you continue to create meals without deleting them.
+Because our app uses localStoage to store data, you may run out of space if you continue to create meals without deleting them
+
+As we are using the free tier version of Render to deploy our site, it may take a couple minutes for the site to build. 
+
+
 
 
