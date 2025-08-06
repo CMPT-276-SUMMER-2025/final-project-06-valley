@@ -48,7 +48,7 @@ jobs:
             cd src/Nomalyze
             npm run build
          env:
-          VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
+            VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
 
     # CD JOB - only runs if CI passes
   cd:
@@ -69,3 +69,17 @@ jobs:
          run: | 
             cd src/Nomalyze 
             npm install
+
+       - name: Build project
+         run: | 
+            cd src/Nomalyze
+            npm run build
+         env:
+            NODE_ENV: production
+            VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
+
+       - name: Deploy app
+         env:
+            deploy_url: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+         run: |
+            curl "$deploy_url"
