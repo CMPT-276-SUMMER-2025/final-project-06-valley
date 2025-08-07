@@ -26,6 +26,8 @@ Move the `.env` file into `src/Nomalyze`
 To run the app locally, while in `src/Nomalyze`, in your terminal, run `npm run build`
 
 Install serve globally if you do not have it by running `npm install -g serve`
+- If the terminal returns "The operation was rejected by your operating system" and you are on MacOS, run `sudo npm install -g serve`
+- If you are on Windows, make sure to run the terminal as administrator
 
 Run `serve -s dist`
 
@@ -44,6 +46,7 @@ Because our app uses localStoage to store data, you may run out of space if you 
 - If you run out of localStorage space, you can right click anywhere on the webiste, click inspect, navigate to the console tab, and type localStorage.clear() to clear the localStorage.
 
 As we are using the free tier version of Render to deploy our site, it may take a couple minutes for the site to build. 
+
 
 
 
