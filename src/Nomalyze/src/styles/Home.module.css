@@ -17,7 +17,7 @@
   display: flex;                    /* Side-by-side layout */
   justify-content: space-between;   /* Space between text and image */
   align-items: center;              /* Vertical centering */
-  margin-top: 20px;                 /*margin for the top*/  
+  margin-top: 30px;                 /*margin for the top*/  
   padding-left: 20px;               /*padding for left side*/
   padding-right: 20px;              /*padding for right side*/
   background-color: #F8FFE5;        /* Light background */
