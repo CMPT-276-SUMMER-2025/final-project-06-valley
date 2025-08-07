@@ -43,6 +43,22 @@ export default function Rename({name, onRenameComplete, onCancel}) {
         }
     }
 
+    function DuplicateWarning({ onClose }) {
+        React.useEffect(() => {
+            const timer = setTimeout(() => {
+            onClose();
+            }, 2000); // hides after 3 seconds
+
+            return () => clearTimeout(timer);
+        }, [onClose]);
+
+        return (
+            <div className={styles.duplicateContainer}>
+            <h1 className={styles.warn}>This name is already in use! Please try another name</h1>
+            </div>
+        );
+    }
+
     return (
         <div className={styles.wrapper}>
             {/* Trigger button to show the rename modal */}

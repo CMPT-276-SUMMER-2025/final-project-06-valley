@@ -12,6 +12,30 @@ body, html {
   margin: 0;
 }
 
+/* Unified content container for consistent margins across all pages */
+.page-container {
+  max-width: 75rem; /* 1200px at 16px base font */
+  margin: 0 auto;
+  padding: 0 2rem; /* 32px side padding */
+  width: 100%;
+}
+
+/* For smaller content areas */
+.content-container {
+  max-width: 60rem; /* 960px */
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .page-container,
+  .content-container {
+    padding: 0 1rem; /* Reduce to 16px on mobile */
+  }
+}
+
 
 /* Make the main content area grow to fill available space */
 .app-container > * {

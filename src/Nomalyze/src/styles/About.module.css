@@ -142,7 +142,7 @@ body
     {
         color : #0DB58A;
         font-weight: bolder;
-        margin-left : 15%;
+        /* margin-left : 15%; */
         font-size: 3.125rem;
         margin-bottom : 30px;
     }
@@ -152,7 +152,7 @@ body
     {
         color: #31313D;
         font-weight: bolder;
-        margin-left: 15%;
+        /* margin-left: 15%; */
         font-size : 1.875rem;
     }
 
@@ -170,7 +170,7 @@ body
     #About2Content
     {
         display : flex;
-        margin-left : 15%;
+        /* margin-left : 15%; */
     }
 
     /* Text content takes more width on tablets */
@@ -225,7 +225,7 @@ body
     {
         color : #0DB58A;
         font-weight: bolder;
-        margin-left : 15%;
+        /* margin-left : 15%; */
         font-size: 3.125rem;
         margin-bottom : 30px;
     }
@@ -235,7 +235,7 @@ body
     {
         color: #31313D;
         font-weight: bolder;
-        margin-left: 15%;
+        /* margin-left: 15%; */
         font-size : 1.875rem;
     }
 
@@ -253,7 +253,7 @@ body
     #About2Content
     {
         display : flex;
-        margin-left : 15%;
+        /* margin-left : 15%; */
     }
 
     /* Text content sizing */
@@ -306,7 +306,7 @@ body
     {
         color : #0DB58A;
         font-weight: bolder;
-        margin-left : 15%;
+        /* margin-left : 15%; */
         font-size: 3.125rem;
         margin-bottom : 30px;
     }
@@ -315,7 +315,7 @@ body
     {
         color: #31313D;
         font-weight: bolder;
-        margin-left: 15%;
+        /* margin-left: 15%; */
         font-size : 1.875rem;
     }
 
@@ -332,7 +332,7 @@ body
     #About2Content
     {
         display : flex;
-        margin-left : 15%;
+        /* margin-left : 15%; */
     }
 
     #About2Content > div
