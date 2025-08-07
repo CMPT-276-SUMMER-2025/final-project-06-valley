@@ -1,6 +1,6 @@
 .container{
     position: relative;
-    max-width: 100%;
+    max-width: 300px;
     overflow: hidden;
     border-radius: 12px;
     font-family: 'Gabarito', sans-serif;
