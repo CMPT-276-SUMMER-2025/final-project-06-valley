@@ -12,11 +12,11 @@
     left: 0;
     width: 100vw;                      /* Full viewport width */
     height: 100vh;                     /* Full viewport height */
-    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent dark overlay */
+    background-color: rgba(0, 0, 0, 0.2); /* Semi-transparent dark overlay */
     z-index: 1000;                     /* High z-index for modal behavior */
     opacity: 0;                        /* Hidden by default */
     visibility: hidden;                /* Not interactive when hidden */
-    transition: opacity 0.3s ease, visibility 0.3s ease; /* Smooth fade transition */
+    animation: fadeIn 1s ease-out;   /* Fade-in animation */
 }
 
 /* Overlay visible state */
@@ -38,6 +38,7 @@
     overflow-y: auto;                 /* Vertical scrolling when needed */
     box-sizing: border-box;           /* Include padding in width calculation */
     overflow-x: hidden;               /* Prevent horizontal scrolling */
+
 }
 
 /* Custom scrollbar styling for main menu container */
@@ -56,7 +57,11 @@
 
 /* Menu slide-in animation state */
 .menuOpen {
-    transform: translateX(0);          /* Slide in from left */
+    animation: slideIn 1s ease-out forwards;
+}
+
+.menuClose {
+    animation: slideOut 1s ease-out forwards;
 }
 
 /* Top section: Header and main controls */
@@ -92,6 +97,7 @@
 .exit:hover {
     background-color: rgba(255, 255, 255, 0.1); /* Subtle hover effect */
 }
+
 
 /* Close button icon sizing */
 .exitImage {
@@ -241,4 +247,36 @@
     position: relative;               /* Relative positioning context */
     display: flex;                    /* Flexbox layout */
     margin: 0 auto;                   /* Center horizontally */
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 1;                  /* Start fully visible */
+        transform: translateX(-100%); /* Start far below viewport */
+    }
+    to {
+        opacity: 1;                  /* End fully visible */
+        transform: translateX(0);    /* End at normal position */
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;                  /* Start fully visible */
+        transform: translateX(0);   /* Start at the very left */
+    }
+    to {
+        opacity: 1;                  /* End fully visible */
+        transform: translateX(-100%);    /* End not visible */
+    }
+}
+
+/* Fade-in animation for overlay background */
+@keyframes fadeIn {
+    from {
+        background-color: rgba(0,0,0,0); /* Start transparent */
+    }
+    to {
+        background-color: rgba(0,0,0,0.2); /* End semi-transparent */
+    }
 }
