@@ -1,8 +1,15 @@
+.pageWrapper {
+  min-height: calc(100vh - 80px); /* Full height minus navbar */
+  display: flex;
+  flex-direction: column;
+}
+
 .container {
   padding: 1.25rem;
   background-color: #f8ffe5;
   color: #333;
   font-family: 'Gabarito', sans-serif;
+  flex: 1; /* Take up available space */
 }
 
 /* Meal plan title */
@@ -33,9 +40,8 @@
   overflow: hidden;
 }
 
-.footer
-{
-    margin-top : 25%;
+.footer {
+  margin-top: auto;
 }
 
 /* Individual day buttons */
@@ -240,9 +246,4 @@
     font-size: 1.75rem;
     margin-bottom: 1rem;
   }
-}
-
-.footer
-{
-    margin-top: 50px;
 }
