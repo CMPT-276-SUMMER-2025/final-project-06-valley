@@ -66,6 +66,10 @@
   padding: 2rem 1rem;
 }
 
+.banner p {
+  color : #F8FFE5;
+}
+
 .bannerLogo {
   margin-top: 0.5rem;
   font-size: 1.5rem;
