@@ -85,6 +85,11 @@
   padding: 2rem 1rem;               /* Vertical and horizontal padding */
 }
 
+/* Banner text styling */
+.banner p {
+  color : #F8FFE5;
+}
+
 /* Banner logo styling */
 .bannerLogo {
   margin-top: 0.5rem;               /* Top spacing */
