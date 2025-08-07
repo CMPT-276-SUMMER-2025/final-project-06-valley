@@ -17,8 +17,11 @@
   display: flex;                    /* Side-by-side layout */
   justify-content: space-between;   /* Space between text and image */
   align-items: center;              /* Vertical centering */
-  padding: 4rem 8rem;               /* Generous padding for breathing room */
+  margin-top: 30px;                 /*margin for the top*/  
+  padding-left: 20px;               /*padding for left side*/
+  padding-right: 20px;              /*padding for right side*/
   background-color: #F8FFE5;        /* Light background */
+  flex-direction: row;
 }
 
 /* Hero text content container */
@@ -28,7 +31,7 @@
 
 /* Main hero title with large typography */
 .heroText h1 {
-  font-size: 168px;                 /* Extra large title for impact */
+  font-size: 13vw;                 /* Extra large title for impact */
   font-weight: 800;                 /* Heavy font weight */
   color: #0DB58A;                   /* Brand green color */
   margin-top: -8rem;                /* Negative margin for tight spacing */
@@ -37,7 +40,7 @@
 
 /* Hero description paragraph */
 .heroText p {
-  font-size: 1.5rem;                /* Large, readable text */
+  font-size: 2.5vw;                /* Large, readable text */
   margin-bottom: 2rem;              /* Space below description */
   color: #444;                      /* Slightly darker gray */
 }
@@ -48,10 +51,12 @@
   gap: 1rem;                        /* Space between buttons */
 }
 
-/* Hero image sizing */
-.heroImage img {
-  width: 380px;                     /* Fixed width for consistency */
-  height: auto;                     /* Maintain aspect ratio */
+/* Hero image container sizing */
+.heroImage {
+  width: 50%;                       /* Take up 50% of the container */
+  max-width: 100%;                  /* Prevent image from exceeding container width */
+  object-fit: cover;                /* Scale image to fill while maintaining aspect ratio */
+  
 }
 
 /* Primary button styling */

@@ -44,19 +44,14 @@ function Home(){
                         Create personalized meal plans, scan barcodes to analyze food products, and track your 
                         macronutrients to achieve your fitness goals.
                     </p>
-                    <div className={styles.buttons}>
-                        {/* Placeholder for future call-to-action buttons */}
-                        {/* Place get started and learn more buttons here later */}
-                    </div>
                 </div>
                 
                 {/* Right side: Hero image */}
-                <div className={styles.heroImg}>
-                    <img 
-                        src={heroGuy} 
-                        alt="Man lifting weights with dumbbells in hand and a barbell on the ground"
-                    />
-                </div>
+                <img 
+                    className={styles.heroImage}
+                    src={heroGuy} 
+                    alt="Man lifting weights with dumbbells in hand and a barbell on the ground"
+                />
             </section>
 
             {/* Banner section - Informational strip with statistics and logo */}
