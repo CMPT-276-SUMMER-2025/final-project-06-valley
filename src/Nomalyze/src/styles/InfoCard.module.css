@@ -6,6 +6,7 @@
     border-radius: 12px;
     margin-bottom: 2rem;
     font-family: 'Gabarito', sans-serif;
+    min-width: 20rem;
 }
 
 .content{
