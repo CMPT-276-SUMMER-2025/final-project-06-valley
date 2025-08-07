@@ -1,5 +1,9 @@
 import Member from '../components/Member.jsx'
 import empty from '../assets/About/emptyPFP.png'
+import david from '../assets/About/David.png'
+import rio from '../assets/About/Rio.jpg'
+import nick from '../assets/About/Nick.jpg'
+import mohid from '../assets/About/Mohid.jpg'
 import people from '../assets/About/About-page-people.png'
 import styles from '../styles/About.module.css'
 import Why from '../assets/About/Why.txt?raw'
@@ -13,10 +17,10 @@ export default function AboutPage()
                 <h1 id={styles.aboutTitle}>About Nomalyze</h1>
                 <h2 id={styles.members}>Team Members</h2>
                 <div id={styles.memberList}>
-                    <Member image={empty} name="David Xia" position="Project Manager"></Member>
-                    <Member image={empty} name="Nicholas Cho" position="QA Tester"></Member>
-                    <Member image={empty} name="Rio Maruyama" position="Functionality Programmer"></Member>
-                    <Member image={empty} name="Mohid Rashid" position="Graphic Designer"></Member>
+                    <Member image={david} name="David Xia" position="Project Manager"></Member>
+                    <Member image={nick} name="Nicholas Cho" position="QA Tester"></Member>
+                    <Member image={rio} name="Rio Maruyama" position="Functionality Programmer"></Member>
+                    <Member image={mohid} name="Mohid Rashid" position="Graphic Designer"></Member>
                 </div>
             </div>
 
