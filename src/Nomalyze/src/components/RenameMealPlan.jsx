@@ -23,6 +23,9 @@ export default function Rename({name, onRenameComplete, onCancel}) {
     // State to control modal visibility
     const [show, setShow] = useState(null)
 
+    // State for showing duplicate name warning
+    const [duplicate, setDuplicate] = useState(null)
+
     /**
      * Handles input change for the new meal plan name
      * Updates the newName state as user types in the input field
@@ -31,16 +34,46 @@ export default function Rename({name, onRenameComplete, onCancel}) {
      */
     const handleInputChange = (e) => setnewName(e.target.value);
 
+
+    function DuplicateWarning({ onClose }) {
+        // Auto-hide warning after 3 seconds using useEffect
+        React.useEffect(() => {
+            const timer = setTimeout(() => {
+                onClose();
+            }, 3000); // hides after 3 seconds
+
+            // Cleanup timer on component unmount
+            return () => clearTimeout(timer);
+        }, [onClose]);
+
+        return (
+            <div className={styles.duplicateContainer}>
+                <h1 className={styles.warn}>This name is already in use! Please try another name</h1>
+            </div>
+        );
+    }
     /**
      * Handles form submission for renaming the meal plan
      * Validates that the new name is different and not empty before proceeding
      * Calls the parent's onRenameComplete callback with old and new names
      */
-    const handleSubmit = () => {
-        // Check if new name is valid (not empty and different from current)
-        if (newName.trim() && newName !== name) {
-            onRenameComplete(name, newName.trim())
+    const handleSubmit = (e) => {
+        // Prevent default form submission behavior
+        e.preventDefault();
+
+        const allmealPlansJSON = localStorage.getItem("MealPlans")
+        const allmealPlans = allmealPlansJSON ? JSON.parse(allmealPlansJSON) : {}
+        
+        const trimmedName = newName.trim()
+
+        // Check if meal plan name already exists
+        if (allmealPlans[trimmedName]) {
+            setDuplicate(true);
+            return;
+        } else { //complete rename if the name is unique
+            onRenameComplete(name, trimmedName)
         }
+
     }
 
     return (
@@ -57,10 +90,10 @@ export default function Rename({name, onRenameComplete, onCancel}) {
                     <div className={styles.overlay}></div>
                     
                     {/* Modal content container */}
-                    <div className={styles.renameContainer}>
+                    <div className={styles.renameContainer} onClick={() => setDuplicate(false)}>
                         <h1 className={styles.title}>Rename Your Meal Plan</h1>
                         
-                        <form>
+                        <form onSubmit={handleSubmit}>
                             {/* Input field for new meal plan name */}
                             <input 
                                 className={styles.input} 
@@ -68,6 +101,11 @@ export default function Rename({name, onRenameComplete, onCancel}) {
                                 value={newName} 
                                 onChange={handleInputChange}
                             />
+                                                        
+                            {/* Conditionally render duplicate warning */}
+                            {duplicate && (
+                                <DuplicateWarning onClose={() => setDuplicate(false)}/>
+                            )}
                             
                             {/* Action buttons container */}
                             <div className={styles.button2Container}>
@@ -76,7 +114,7 @@ export default function Rename({name, onRenameComplete, onCancel}) {
                                     text="Rename" 
                                     bvariant="darkGreen" 
                                     className={styles.warnButton} 
-                                    onClick={handleSubmit}
+                                    type="submit"
                                 />
                                 
                                 {/* Cancel button */}

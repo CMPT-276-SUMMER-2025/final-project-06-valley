@@ -82,6 +82,15 @@ export default function MealGenerator() {
         );
     }
 
+    React.useEffect(() => {
+        if (show) {
+            setPlanName("");
+            setUserInput("");
+            setDuplicate(false);
+        }
+    }, [show]);
+
+
     /**
      * Handles user input changes for dietary preferences
      * 
@@ -328,7 +337,7 @@ export default function MealGenerator() {
             {/* Modal for meal plan generation */}
             {show && (
                 <>
-                    <div className={styles.overlay} onClick={()=> setDuplicate(false)}>
+                    <div className={styles.overlay}>
                         <div className={styles.popupContainer} onClick={(e) => e.stopPropagation()}>
                             <h1 className={styles.title}>Help Us Create Your Custom Meal Plan</h1>
                             <p className={styles.description}>

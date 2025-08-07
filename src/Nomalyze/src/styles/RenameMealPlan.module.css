@@ -76,3 +76,26 @@
     display: flex;                   /* Horizontal layout for buttons */
     justify-content: space-between;  /* Space buttons apart */
 }
+
+/* Duplicate name warning container */
+.duplicateContainer {
+    position: fixed;                 /* Fixed positioning for overlay */
+    background-color: #0A8465;       /* Dark green background */
+    width: 400px;                    /* Fixed width for consistency */
+    margin-top: 10px;                /* Top spacing */
+    padding: 10px;                   /* Internal padding */
+    border: 1px solid #F8FFE5;       /* Light border for definition */
+    border-radius: 6px;              /* Rounded corners */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Warning message text */
+.warn {
+    color:#F8FFE5;                   /* Light text for visibility */
+    font-size: 14px;                 /* Medium text size */
+    margin: 0;                       /* Remove default margins */
+    font-family: "Gabarito";         /* Brand typography */
+    text-align: center;              /* Center-aligned text */
+}
