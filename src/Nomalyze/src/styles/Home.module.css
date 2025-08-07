@@ -1,116 +1,121 @@
-/* Global Container */
+/* Home Page Styles
+ * 
+ * Landing page layout with hero section, banner, and feature cards
+ * Features responsive design, brand typography, and interactive elements
+ * Uses flexbox for modern layout patterns
+ */
+
+/* Global app container */
 .app {
-  background-color: #F8FFE5;
-  color: #333;
-  font-family: 'Gabarito', sans-serif;
+  background-color: #F8FFE5;        /* Light cream background */
+  color: #333;                      /* Dark text for readability */
+  font-family: 'Gabarito', sans-serif; /* Brand typography */
 }
 
-/* Hero Section */
+/* Hero section with split layout */
 .hero {
-  background-color: #F8FFE5;
-  padding: 4rem 0; /* Remove horizontal padding, keep vertical */
+  display: flex;                    /* Side-by-side layout */
+  justify-content: space-between;   /* Space between text and image */
+  align-items: center;              /* Vertical centering */
+  padding: 4rem 8rem;               /* Generous padding for breathing room */
+  background-color: #F8FFE5;        /* Light background */
 }
 
-.heroContent {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
+/* Hero text content container */
 .heroText {
-  max-width: 50%;
+  max-width: 50%;                   /* Half the hero section width */
 }
 
+/* Main hero title with large typography */
 .heroText h1 {
-  font-size: 168px;
-  font-weight: 800;
-  color: #0DB58A;
-  margin-top: -8rem;
-  margin-bottom: 1rem;
+  font-size: 168px;                 /* Extra large title for impact */
+  font-weight: 800;                 /* Heavy font weight */
+  color: #0DB58A;                   /* Brand green color */
+  margin-top: -8rem;                /* Negative margin for tight spacing */
+  margin-bottom: 1rem;              /* Space below title */
 }
 
+/* Hero description paragraph */
 .heroText p {
-  font-size: 1.5rem;
-  margin-bottom: 2rem;
-  color: #444;
+  font-size: 1.5rem;                /* Large, readable text */
+  margin-bottom: 2rem;              /* Space below description */
+  color: #444;                      /* Slightly darker gray */
 }
 
+/* Container for hero action buttons */
 .heroButtons {
-  display: flex;
-  gap: 1rem;
+  display: flex;                    /* Horizontal button layout */
+  gap: 1rem;                        /* Space between buttons */
 }
 
+/* Hero image sizing */
 .heroImage img {
-  width: 380px;
-  height: auto;
+  width: 380px;                     /* Fixed width for consistency */
+  height: auto;                     /* Maintain aspect ratio */
 }
 
-/* Buttons */
+/* Primary button styling */
 .primaryBtn {
-  background-color: #0DB58A;
-  color: white;
-  padding: 0.8rem 1.5rem;
-  border: none;
-  border-radius: 8px;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: 0.3s;
+  background-color: #0DB58A;        /* Brand green background */
+  color: white;                     /* White text */
+  padding: 0.8rem 1.5rem;           /* Internal padding */
+  border: none;                     /* No border */
+  border-radius: 8px;               /* Rounded corners */
+  font-size: 1rem;                  /* Standard font size */
+  cursor: pointer;                  /* Interactive cursor */
+  transition: 0.3s;                 /* Smooth transitions */
 }
 
+/* Primary button hover effect */
 .primaryBtn:hover {
-  background-color: #0aa078;
+  background-color: #0aa078;        /* Darker green on hover */
 }
 
-/* Banner Section */
+/* Banner section with brand message */
 .banner {
-  background-color: #0DB58A;
-  text-align: center;
-  color: white;
-  padding: 2rem 1rem;
+  background-color: #0DB58A;        /* Brand green background */
+  text-align: center;               /* Center-aligned content */
+  color: white;                     /* White text on green */
+  padding: 2rem 1rem;               /* Vertical and horizontal padding */
 }
 
+/* Banner logo styling */
 .bannerLogo {
-  margin-top: 0.5rem;
-  font-size: 1.5rem;
-  font-weight: bold;
+  margin-top: 0.5rem;               /* Top spacing */
+  font-size: 1.5rem;                /* Medium-large font size */
+  font-weight: bold;                /* Bold text */
 }
 
-/* Meal Plans Section */
+/* Meal plans feature section */
 .mealPlans {
-  position: relative;
-  padding: 4rem 0; /* Remove horizontal padding, keep vertical */
-  background-color: #F8FFE5;
+  position: relative;               /* Positioning context */
+  padding: 4rem 8rem;               /* Generous padding matching hero */
+  background-color: #F8FFE5;        /* Light background */
 }
 
+/* Meal plans section header */
 .mealPlansHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: flex;                    /* Horizontal layout */
+  justify-content: space-between;   /* Space between title and button */
+  align-items: center;              /* Vertical centering */
 }
 
+/* Meal plans section title */
 .mealPlansHeader h2 {
-  font-size: 2rem;
-  color: #0DB58A;
+  font-size: 2rem;                  /* Large section title */
+  color: #0DB58A;                   /* Brand green color */
 }
 
+/* Meal plans description text */
 .mealPlansDesc {
-  margin: 0 0 1rem 0;
-  max-width: 100%;
-  color: #555;
-  text-align: left;
+  margin: 0 0 1rem 0;               /* Bottom margin only */
+  max-width: 100%;                  /* Full available width */
+  color: #555;                      /* Medium gray text */
+  text-align: left;                 /* Left-aligned text */
 }
 
-/* .cards{ 
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  max-width: 100%;
-  grid-template-columns: 1fr 1fr 1fr;
-  position: relative;
- } */
-
+/* Feature cards container with modern layout */
 .cards {
-    /* padding-left: 20px; */
     display: flex;
     justify-content: space-between;
     gap: 2rem;
@@ -118,4 +123,10 @@
     margin-top: 40px;
     margin-bottom: 40px;
     align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .cards {
+    flex-wrap: nowrap;         /* Keep in one row on large screens */
+  }
 }

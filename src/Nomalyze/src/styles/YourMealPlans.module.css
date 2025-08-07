@@ -1,164 +1,193 @@
-.pageWrapper {
-    min-height: calc(100vh - 80px); /* Full height minus navbar */
-    display: flex;
-    flex-direction: column;
-}
+/* YourMealPlans Component Styles
+ * 
+ * Meal plan collection management interface
+ * Features meal plan cards, dropdown menus, deletion confirmations, and creation buttons
+ * Uses flexbox layout with responsive grid and modal overlays
+ */
 
-.pageWrapper :global(.page-container) {
-    flex: 1; /* Take up available space */
-}
-
+/* Main layout wrapper for meal plan items */
 .wrapper {
-    display: flex;
-    position: relative;
-    flex-direction: column;
+    display: flex;                   /* Flexbox layout for meal plan items */
+    position: relative;              /* Positioning context for dropdowns */
+    flex-direction: column;          /* Stack meal plan elements vertically */
 }
 
+/* Empty state message when no meal plans exist */
 .p {
-    color:#0DB58A;
-    font-family: "Gabarito";
-    font-size: 25px;
-    margin: 0;
+    color:#0DB58A;                   /* Brand green text color */
+    font-family: "Gabarito";         /* Brand typography */
+    font-size: 25px;                 /* Large font size for visibility */
+    margin: 0 0 20px 0;                       /* No external margins */
+    width : 100%;                   /* Give a seperate line to empty meal plan message */
 }
 
+/* Page title styling */
 .title {
-    color: #0DB58A;
-    font-family: 'Gabarito';
-    font-weight: 600;
-    font-size: 70px;
-    /* padding-left: 20px; */
+    color: #0DB58A;                  /* Brand green color */
+    font-family: 'Gabarito';         /* Brand typography */
+    font-weight: 600;                /* Semi-bold weight for emphasis */
+    font-size: 70px;                 /* Large, prominent title size */
+    padding-left: 20px;              /* Left padding for alignment */
 }
 
+/* Main container for meal plan cards and creation button */
 .container {
-    /* padding-left: 20px; */
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-top: 40px;
-    margin-bottom: 40px;
-    align-items: center;
+    padding-left: 20px;              /* Left padding matching title */
+    display: flex;                   /* Flexbox for card layout */
+    gap: 20px;                       /* Space between meal plan cards */
+    flex-wrap: wrap;                 /* Allow wrapping on smaller screens */
+    margin-top: 40px;                /* Top spacing from title */
+    margin-bottom: 40px;             /* Bottom spacing before footer */
+    align-items: center;             /* Vertical centering of cards */
 }
 
+/* Individual meal plan card container */
 .mealplancontainer {
-    width: 300px;
-    background-color: #0DB58A;
-    border-radius: 15px;
-    padding: 15px;
-    display: flex;
+    width: 300px;                    /* Fixed width for consistency */
+    background-color: #0DB58A;       /* Brand green background */
+    border-radius: 15px;             /* Rounded corners */
+    padding: 15px;                   /* Internal padding */
+    display: flex;                   /* Flexbox for card contents */
 }
 
+/* Clickable meal plan link area */
 .mealplan {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    text-decoration: none;
-    color: #F8FFE5;
-    font-family: 'Gabarito';
-    font-size: 25px;
-    cursor: pointer;
+    display: flex;                   /* Horizontal layout */
+    justify-content: space-between;  /* Space between name and options */
+    align-items: center;             /* Vertical centering */
+    width: 100%;                     /* Full card width */
+    text-decoration: none;           /* Remove link underline */
+    color: #F8FFE5;                  /* Light text on dark background */
+    font-family: 'Gabarito';         /* Brand typography */
+    font-size: 25px;                 /* Large, readable font size */
+    cursor: pointer;                 /* Interactive cursor */
 }
 
+/* Options menu dots icon */
 .dots {
-    width: 18px;
+    width: 18px;                     /* Small icon size */
 }
 
+/* Create new meal plan card container */
 .createplancontainer {
-    width: 300px;
-    background-color: #0DB58A;
-    border-radius: 15px;
-    padding: 15px;
+    width: 300px;                    /* Fixed width matching meal plan cards */
+    background-color: #0DB58A;       /* Brand green background */
+    border-radius: 15px;             /* Rounded corners */
+    padding: 15px;                   /* Internal padding */
 }
 
+/* Create meal plan button */
 .createplan {
-    all: unset;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    text-decoration: none;
-    color: #F8FFE5;
-    font-family: 'Gabarito';
-    font-size: 25px;
-    cursor: pointer;
+    all: unset;                      /* Remove all default button styles */
+    display: flex;                   /* Horizontal layout */
+    justify-content: space-between;  /* Space between text and icon */
+    align-items: center;             /* Vertical centering */
+    width: 100%;                     /* Full container width */
+    text-decoration: none;           /* No text decoration */
+    color: #F8FFE5;                  /* Light text color */
+    font-family: 'Gabarito';         /* Brand typography */
+    font-size: 25px;                 /* Large font size matching meal plan cards */
+    cursor: pointer;                 /* Interactive cursor */
 }
 
+/* Dropdown trigger container */
 .dropdown {
-    display: flex;
+    display: flex;                   /* Flexbox for dropdown button */
 }
 
+/* Dropdown options menu */
 .options {
-    display: flex;
-    position: absolute;
-    flex-direction: column;
-    justify-content: flex-end;
-    right: 0;
-    top: 100%;
-    z-index: 100;
-    gap: 3px;
+    display: flex;                   /* Flexbox for option buttons */
+    position: absolute;              /* Absolute positioning for dropdown */
+    flex-direction: column;          /* Stack options vertically */
+    justify-content: flex-end;       /* Align to bottom */
+    right: 0;                        /* Align to right edge */
+    top: 100%;                       /* Position below trigger */
+    z-index: 100;                    /* High z-index for overlay behavior */
+    gap: 3px;                        /* Small gap between option buttons */
 }
 
+/* Individual option button styling */
 .optionButton {
-    all: unset;
-    background-color: #0A8465;
-    color: #F8FFE5;
-    padding: 7px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-family: "Gabarito";
-    width: 140px;
+    all: unset;                      /* Remove all default button styles */
+    background-color: #0A8465;       /* Dark green background */
+    color: #F8FFE5;                  /* Light text color */
+    padding: 7px;                    /* Internal padding */
+    border-radius: 10px;             /* Rounded corners */
+    cursor: pointer;                 /* Interactive cursor */
+    font-family: "Gabarito";         /* Brand typography */
+    width: 140px;                    /* Fixed width for consistency */
 }
 
+/* Delete button content layout */
 .deleteButton {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    display: flex;                   /* Horizontal layout */
+    align-items: center;             /* Vertical centering */
+    gap: 6px;                        /* Space between text and icon */
 }
 
+/* Trash icon sizing */
 .trash {
-    width: 10px
+    width: 10px;                     /* Small trash icon */
 }
 
+/* Dots menu trigger button */
 .dotsButton {
-    all: unset;
-    cursor: pointer;
+    all: unset;                      /* Remove all default button styles */
+    cursor: pointer;                 /* Interactive cursor */
 }
 
+/* Modal overlay background for confirmations */
 .overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0,0,0,0.2);
-    z-index: 99;
+    position: fixed;                 /* Fixed positioning to cover viewport */
+    top: 0;                          /* Start from top */
+    left: 0;                         /* Start from left */
+    width: 100vw;                    /* Full viewport width */
+    height: 100vh;                   /* Full viewport height */
+    background-color: rgba(0,0,0,0.2); /* Semi-transparent dark overlay */
+    z-index: 99;                     /* High z-index for modal behavior */
 }
 
+/* Warning modal container for delete confirmation */
 .warnWrapper {
-    position: fixed;
-    display: flex;
-    top: 50vh;
-    left: 50vw;
-    transform: translate(-50%, -50%);
-    z-index: 100;
-    background-color: #0DB58A;
-    border-radius: 10px;
-    padding: 15px;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    position: fixed;                 /* Fixed positioning for modal */
+    display: flex;                   /* Flexbox for content arrangement */
+    top: 50vh;                       /* Vertical center */
+    left: 50vw;                      /* Horizontal center */
+    transform: translate(-50%, -50%); /* Perfect centering with transform */
+    z-index: 100;                    /* Higher z-index than overlay */
+    background-color: #0DB58A;       /* Brand green background */
+    border-radius: 10px;             /* Rounded corners */
+    padding: 15px;                   /* Internal padding */
+    flex-direction: column;          /* Stack elements vertically */
+    align-items: center;             /* Center items horizontally */
+    text-align: center;              /* Center-aligned text */
 }
 
+/* Warning message text styling */
 .warn {
-    color:#F8FFE5;
-    font-family: "Gabarito";
+    color:#F8FFE5;                   /* Light text color */
+    font-family: "Gabarito";         /* Brand typography */
 }
 
+/* Container for warning modal buttons */
 .warnButtonContainer {
-    display: flex;
-    gap: 50px;
+    display: flex;                   /* Horizontal layout */
+    gap: 50px;                       /* Large gap between yes/no buttons */
 }
 
+/* Plus icon for create button */
 .plus {
-    width: 18px;
+    width: 18px;                     /* Small plus icon size */
+}
+
+/* Footer section with top spacing */
+.footer
+{
+    margin-top : 50px;               /* Fixed top margin for consistent spacing */
+}
+
+.footer
+{
+    margin-top : 50px;
 }
