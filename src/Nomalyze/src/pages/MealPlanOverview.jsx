@@ -24,9 +24,10 @@ const MealPlanOverview = () => {
   const mealPlanName = location.state?.mealPlanName || name;
 
   return (
-    <div className={styles.container}>
-      {/* Title of meal plan */}
-      <h1 className={styles.title}>{mealPlanName}</h1>
+    <div className={styles.pageWrapper}>
+      <div className={styles.container}>
+        {/* Title of meal plan */}
+        <h1 className={styles.title}>{mealPlanName}</h1>
       
       {/* Day Selector Bar */}
       <div className={styles.daySelector}>
@@ -57,6 +58,7 @@ const MealPlanOverview = () => {
         <NutritionPieChart selectedDay={selectedDay} mealPlanName={mealPlanName} />
       </div>
 
+      </div>
         <div className={styles.footer}>
             <Footer beigeBG={true}></Footer>
         </div>

@@ -7,11 +7,14 @@
 
 /* Hero Section */
 .hero {
+  background-color: #F8FFE5;
+  padding: 4rem 0; /* Remove horizontal padding, keep vertical */
+}
+
+.heroContent {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 4rem 8rem;
-  background-color: #F8FFE5;
 }
 
 .heroText {
@@ -75,7 +78,7 @@
 /* Meal Plans Section */
 .mealPlans {
   position: relative;
-  padding: 4rem 8rem;
+  padding: 4rem 0; /* Remove horizontal padding, keep vertical */
   background-color: #F8FFE5;
 }
 

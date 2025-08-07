@@ -13,17 +13,15 @@ export default function MealPLanMain () {
 
     return (
         <>
-            <div className={styles.wrapper}>
+            <div className="page-container">
                 <h1 className={styles.title}>Meal Plan</h1>
-                <div className={styles.biocontainer}>
-                    <p className={styles.bio}> 
-                    Whether you're a beginner or an expert, your journey with 
-                    Nomalyze is sure to help you build better habits and see real 
-                    progress in your lifestyle. Stay motivated, track your meals, 
-                    and watch your routines improve over time. Begin your journey 
-                    by clicking one of the buttons below!
-                </p>
-                </div>
+                <p className={styles.bio}> 
+                Whether you're a beginner or an expert, your journey with 
+                Nomalyze is sure to help you build better habits and see real 
+                progress in your lifestyle. Stay motivated, track your meals, 
+                and watch your routines improve over time. Begin your journey 
+                by clicking one of the buttons below!
+            </p>
 
                 <div className={styles.buttoncontainer}>
                     <Link className={styles.button} to="/your-meal-plans">
