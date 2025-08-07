@@ -1,71 +1,87 @@
+/* BarcodeScan Component Styles
+ * 
+ * Modal dialog styling for barcode scanning functionality
+ * Features responsive sizing, product information display, and action buttons
+ * Uses viewport units for responsive behavior
+ */
+
+/* Main container for scanned food display modal */
 .ScannedFoodContainer {
-    max-width: 90vw;
-    max-height: 90vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    max-width: 90vw;                  /* Responsive width - 90% of viewport */
+    max-height: 90vh;                 /* Responsive height - 90% of viewport */
+    display: flex;                    /* Flexbox for centering */
+    justify-content: center;          /* Center horizontally */
+    align-items: center;              /* Center vertically */
 }
 
+/* Inner modal content with fixed constraints */
 .ScannedFood {
-    background-color: #0A8465;
-    width: 40vw;
-    min-width: 400px;
-    border-radius: 20px;
-    padding: 20px;
+    background-color: #0A8465;        /* Dark green background */
+    width: 40vw;                      /* 40% of viewport width */
+    min-width: 400px;                 /* Minimum width for usability */
+    border-radius: 20px;              /* Rounded corners for modern look */
+    padding: 20px;                    /* Internal spacing */
 }
 
+/* Close button styling with flex alignment */
 .closeButton {
-    all: unset;
-    cursor: pointer;
-    display: flex;
-    align-items: right;
-    justify-content: flex-end;
+    all: unset;                       /* Remove default button styles */
+    cursor: pointer;                  /* Indicate interactive element */
+    display: flex;                    /* Flexbox for icon alignment */
+    align-items: right;               /* Note: This should probably be 'flex-end' */
+    justify-content: flex-end;        /* Align to right side */
 }
 
+/* Container for exit button positioning */
 .exitRow {
-    display: flex;
-    justify-content: flex-end;
+    display: flex;                    /* Flexbox layout */
+    justify-content: flex-end;        /* Push button to right side */
 }
 
+/* Exit button icon with padding and responsive sizing */
 .exitImage {
-    width: 16px;
-    padding: 10px;
-    display: flex;
+    width: 16px;                      /* Icon size */
+    padding: 10px;                    /* Touch-friendly padding */
+    display: flex;                    /* Ensure proper rendering */
 }
 
+/* Product information display area */
 .productInfo {
-    font-family: "Gabarito";
-    color: #F8FFE5;
-    padding-left: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    font-family: "Gabarito";          /* Brand typography */
+    color: #F8FFE5;                   /* Light text on dark background */
+    padding-left: 10px;               /* Left padding for text alignment */
+    display: flex;                    /* Flexbox layout */
+    justify-content: center;          /* Center content horizontally */
+    align-items: center;              /* Center content vertically */
 }
 
+/* Action button container with styling */
 .buttonContainer {
-    display: flex;
-    background-color: #F8FFE5;
-    max-width: 140px;
-    padding: 10px;
-    border-radius: 10px;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto;
+    display: flex;                    /* Flexbox for centering */
+    background-color: #F8FFE5;        /* Light background for contrast */
+    max-width: 140px;                 /* Constrain button width */
+    padding: 10px;                    /* Internal padding */
+    border-radius: 10px;              /* Rounded corners */
+    justify-content: center;          /* Center button horizontally */
+    align-items: center;              /* Center button vertically */
+    margin: 0 auto;                   /* Center container horizontally */
 }
 
+/* Add to meal plan button styling */
 .addButton {
-    all: unset;
-    font-family: "Gabarito";
-    color: #0A8465;
-    cursor: pointer;
+    all: unset;                       /* Remove default button styles */
+    font-family: "Gabarito";          /* Brand typography */
+    color: #0A8465;                   /* Dark green text on light background */
+    cursor: pointer;                  /* Indicate interactive element */
 }
 
+/* Error message display styling */
 .errorText {
-    display: flex;
-    justify-content: center;
-    margin-top: 0;
-    margin-bottom: 10px;
-    font-family: "Gabarito";
-    font-size: 20px;
-    color:#F8FFE5;
+    display: flex;                    /* Flexbox for centering */
+    justify-content: center;          /* Center text horizontally */
+    margin-top: 0;                    /* No top margin */
+    margin-bottom: 10px;              /* Space below error message */
+    font-family: "Gabarito";          /* Brand typography */
+    font-size: 20px;                  /* Large, readable error text */
+    color:#F8FFE5;                    /* Light text for visibility on dark background */
 }

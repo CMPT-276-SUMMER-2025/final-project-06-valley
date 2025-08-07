@@ -1,138 +1,157 @@
+/* ChatBot Component Styles
+ * 
+ * Comprehensive styling for floating chatbot interface
+ * Features toggle button, sliding chat window, message styling, and responsive design
+ * Uses animations, custom scrollbars, and interactive hover effects
+ */
+
+/* Main container positioned in bottom-right corner */
 .chatbotContainer {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 1000;
+    position: fixed;                  /* Fixed positioning for persistent visibility */
+    bottom: 20px;                     /* Distance from bottom edge */
+    right: 20px;                      /* Distance from right edge */
+    z-index: 1000;                    /* High z-index for overlay behavior */
 }
 
-/* Chat Toggle Button */
+/* Floating toggle button with circular design */
 .chatToggle {
-    width: 60px;
+    width: 60px;                      /* Fixed circular dimensions */
     height: 60px;
-    border-radius: 50%;
-    background: #0DB58A;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #F8FFE5;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-    transition: all 0.3s ease;
-    position: relative;
-    }
+    border-radius: 50%;               /* Perfect circle */
+    background: #0DB58A;              /* Brand green background */
+    border: none;                     /* Remove default border */
+    cursor: pointer;                  /* Indicate interactive element */
+    display: flex;                    /* Flexbox for icon centering */
+    align-items: center;              /* Vertical centering */
+    justify-content: center;          /* Horizontal centering */
+    color: #F8FFE5;                   /* Light icon color */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); /* Subtle shadow for depth */
+    transition: all 0.3s ease;        /* Smooth hover transitions */
+    position: relative;               /* Position context for notification dot */
+}
 
+/* Hover effect for toggle button */
 .chatToggle:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);      /* Slight upward movement */
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
 }
 
+/* Notification indicator for new messages */
 .notificationDot {
-    position: absolute;
-    top: 7px;
+    position: absolute;               /* Absolute positioning within button */
+    top: 7px;                        /* Position near top-right */
     right: 7px;
-    width: 12px;
+    width: 12px;                     /* Small circular indicator */
     height: 12px;
-    background: #ff4757;
-    border-radius: 50%;
-    animation: pulse 2s infinite;
+    background: #ff4757;             /* Red color for attention */
+    border-radius: 50%;              /* Perfect circle */
+    animation: pulse 2s infinite;    /* Pulsing animation to draw attention */
 }
 
+/* Pulsing animation for notification dot */
 @keyframes pulse {
     0% {
-        transform: scale(1);
-        opacity: 1;
+        transform: scale(1);          /* Normal size */
+        opacity: 1;                   /* Fully visible */
     }
     50% {
-        transform: scale(1.2);
-        opacity: 0.7;
+        transform: scale(1.2);        /* Slightly larger */
+        opacity: 0.7;                 /* Semi-transparent */
     }
     100% {
-        transform: scale(1);
-        opacity: 1;
+        transform: scale(1);          /* Return to normal */
+        opacity: 1;                   /* Fully visible */
     }
 }
 
-/* Chat Window */
+/* Main chat window with slide-in animation */
 .chatWindow {
-    position: absolute;
-    bottom: 80px;
-    right: 0;
-    width: 350px;
-    height: 500px;
-    border-radius: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(20px) scale(0.95);
-    transition: all 0.2s ease-out;
+    position: absolute;               /* Positioned relative to container */
+    bottom: 80px;                     /* Above the toggle button */
+    right: 0;                        /* Aligned to right edge */
+    width: 350px;                    /* Fixed width for consistent layout */
+    height: 500px;                   /* Fixed height for chat area */
+    border-radius: 20px;             /* Rounded corners */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15); /* Prominent shadow */
+    display: flex;                   /* Flexbox for vertical layout */
+    flex-direction: column;          /* Stack header, messages, input */
+    overflow: hidden;                /* Prevent content overflow */
+    opacity: 0;                      /* Hidden by default */
+    visibility: hidden;              /* Not interactive when hidden */
+    transform: translateY(20px) scale(0.95); /* Slight offset and scale for animation */
+    transition: all 0.2s ease-out;  /* Smooth opening animation */
 }
 
+/* Chat window open state */
 .chatWindow.open {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0) scale(1);
+    opacity: 1;                      /* Fully visible */
+    visibility: visible;             /* Interactive */
+    transform: translateY(0) scale(1); /* Normal position and size */
 }
 
+/* Chat window closing animation */
 .chatWindow.closing {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(20px) scale(0.95);
-    transition: all 0.2s ease-in;
+    opacity: 0;                      /* Fade out */
+    visibility: hidden;              /* Remove interaction */
+    transform: translateY(20px) scale(0.95); /* Slide down and scale down */
+    transition: all 0.2s ease-in;   /* Faster closing animation */
 }
 
-/* Chat Header */
+/* Chat header with branding and controls */
 .chatHeader {
-    background: #0DB58A;
-    color: #F8FFE5;
-    padding: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    background: #0DB58A;             /* Brand green background */
+    color: #F8FFE5;                  /* Light text */
+    padding: 20px;                   /* Generous padding */
+    display: flex;                   /* Horizontal layout */
+    align-items: center;             /* Vertical centering */
+    justify-content: space-between;  /* Space between title and controls */
 }
 
+/* Header title section with avatar and text */
 .chatTitle {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    display: flex;                   /* Horizontal layout */
+    align-items: center;             /* Vertical centering */
+    gap: 12px;                       /* Space between avatar and text */
 }
 
+/* Title text styling */
 .chatTitle h3 {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
-    font-family: 'Gabarito', sans-serif;
+    margin: 0;                       /* Remove default margins */
+    font-size: 16px;                 /* Medium title size */
+    font-weight: 600;                /* Semi-bold */
+    font-family: 'Gabarito', sans-serif; /* Brand typography */
 }
 
+/* Online status indicator */
 .status {
-    font-family: 'Gabarito', sans-serif;
-    font-size: 12px;
-    opacity: 0.8;
+    font-family: 'Gabarito', sans-serif; /* Brand typography */
+    font-size: 12px;                 /* Small status text */
+    opacity: 0.8;                    /* Slightly transparent */
 }
 
+/* Header action buttons (close, clear) */
 .closeButton {
-    background: none;
-    border: none;
-    color: #F8FFE5;
-    cursor: pointer;
-    padding: 4px;
-    border-radius: 4px;
-    transition: background-color 0.2s ease;
+    background: none;                /* Transparent background */
+    border: none;                    /* No border */
+    color: #F8FFE5;                  /* Light icon color */
+    cursor: pointer;                 /* Interactive cursor */
+    padding: 4px;                    /* Touch-friendly padding */
+    border-radius: 4px;              /* Rounded corners */
+    transition: background-color 0.2s ease; /* Smooth hover effect */
 }
 
 .closeButton:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.1); /* Subtle hover background */
 }
 
+/* Container for header action buttons */
 .headerActions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: flex;                   /* Horizontal layout */
+    align-items: center;             /* Vertical centering */
+    gap: 8px;                        /* Space between buttons */
 }
 
+/* Clear chat button styling (same as close button) */
 .clearButton {
     background: none;
     border: none;
@@ -147,209 +166,230 @@
     background: rgba(255, 255, 255, 0.1);
 }
 
-/* Messages Container */
+/* Scrollable messages area */
 .messagesContainer {
-    flex: 1;
-    padding: 20px;
-    overflow-y: auto;
-    background: #F8FFE5;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    flex: 1;                         /* Take remaining space */
+    padding: 20px;                   /* Internal spacing */
+    overflow-y: auto;                /* Vertical scrolling */
+    background: #F8FFE5;             /* Light background */
+    display: flex;                   /* Flexbox for message layout */
+    flex-direction: column;          /* Stack messages vertically */
+    gap: 12px;                       /* Space between messages */
 }
 
+/* Custom scrollbar for messages area */
 .messagesContainer::-webkit-scrollbar {
-    width: 4px;
+    width: 4px;                      /* Thin scrollbar */
 }
 
 .messagesContainer::-webkit-scrollbar-track {
-    background: transparent;
+    background: transparent;          /* Invisible track */
 }
 
 .messagesContainer::-webkit-scrollbar-thumb {
-    background: rgba(10, 132, 101, 0.5);
-    border-radius: 2px;
+    background: rgba(10, 132, 101, 0.5); /* Semi-transparent brand color */
+    border-radius: 2px;              /* Rounded scrollbar thumb */
 }
 
-/* Messages */
+/* Individual message container */
 .message {
-    font-family: 'Gabarito', sans-serif;
-    display: flex;
-    margin-bottom: 8px;
+    font-family: 'Gabarito', sans-serif; /* Brand typography */
+    display: flex;                   /* Flexbox for alignment */
+    margin-bottom: 8px;              /* Space between messages */
 }
 
+/* User message alignment (right side) */
 .userMessage {
-    justify-content: flex-end;
+    justify-content: flex-end;       /* Align to right */
 }
 
+/* Bot message alignment (left side) */
 .botMessage {
-    justify-content: flex-start;
+    justify-content: flex-start;     /* Align to left */
 }
 
+/* Message bubble styling */
 .messageContent {
-    max-width: 80%;
-    padding: 12px 16px;
-    border-radius: 18px;
-    position: relative;
+    max-width: 80%;                  /* Prevent overly wide messages */
+    padding: 12px 16px;              /* Internal padding */
+    border-radius: 18px;             /* Rounded bubble shape */
+    position: relative;              /* Position context for additional styling */
 }
 
+/* User message bubble styling */
 .userMessage .messageContent {
-    background: #0DB58A;
-    color: #F8FFE5;
-    border-bottom-right-radius: 4px;
+    background: #0DB58A;             /* Brand green background */
+    color: #F8FFE5;                  /* Light text */
+    border-bottom-right-radius: 4px; /* Pointed corner for speech bubble effect */
 }
 
+/* Bot message bubble styling */
 .botMessage .messageContent {
-    background: #E8EFD3;
-    color: #333;
-    border: 1px solid #E8EFD3;
-    border-bottom-left-radius: 4px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    background: #E8EFD3;             /* Light green background */
+    color: #333;                     /* Dark text for readability */
+    border: 1px solid #E8EFD3;       /* Subtle border */
+    border-bottom-left-radius: 4px;  /* Pointed corner for speech bubble effect */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Subtle shadow */
 }
 
+/* Message text paragraph styling */
 .messageContent p {
-    margin: 0 0 4px 0;
-    font-size: 14px;
-    line-height: 1.4;
+    margin: 0 0 4px 0;               /* Minimal margins */
+    font-size: 14px;                 /* Readable text size */
+    line-height: 1.4;                /* Good line spacing */
 }
 
+/* Bold text within messages */
 .messageContent p strong {
-    font-weight: 600;
+    font-weight: 600;                /* Semi-bold emphasis */
 }
 
+/* Italic text within messages */
 .messageContent p em {
-    font-style: italic;
+    font-style: italic;              /* Italic styling */
 }
 
+/* Inline code styling within messages */
 .messageContent p code {
-    background: rgba(0, 0, 0, 0.1);
-    padding: 2px 4px;
-    border-radius: 3px;
-    font-size: 14px;
+    background: rgba(0, 0, 0, 0.1);  /* Light background for code */
+    padding: 2px 4px;                /* Small padding around code */
+    border-radius: 3px;              /* Rounded corners */
+    font-size: 14px;                 /* Consistent font size */
 }
 
+/* Line break spacing */
 .messageContent p br {
-    margin: 4px 0;
+    margin: 4px 0;                   /* Vertical spacing for line breaks */
 }
 
+/* Message timestamp styling */
 .timestamp {
-    font-family: 'Gabarito', sans-serif;
-    font-size: 11px;
-    opacity: 0.7;
-    display: block;
-    margin-top: 5px;
+    font-family: 'Gabarito', sans-serif; /* Brand typography */
+    font-size: 11px;                 /* Small timestamp text */
+    opacity: 0.7;                    /* Semi-transparent */
+    display: block;                  /* Block-level element */
+    margin-top: 5px;                 /* Space above timestamp */
 }
 
-/* Typing Indicator */
+/* Animated typing indicator */
 .typingIndicator {
-    display: flex;
-    gap: 4px;
-    padding: 8px 0;
+    display: flex;                   /* Horizontal layout */
+    gap: 4px;                        /* Space between dots */
+    padding: 8px 0;                  /* Vertical padding */
 }
 
+/* Individual typing dots */
 .typingIndicator span {
-    width: 8px;
+    width: 8px;                      /* Small dot size */
     height: 8px;
-    background: #ccc;
-    border-radius: 50%;
-    animation: typing 1.4s infinite ease-in-out;
+    background: #ccc;                /* Gray color */
+    border-radius: 50%;              /* Circular dots */
+    animation: typing 1.4s infinite ease-in-out; /* Bouncing animation */
 }
 
+/* Staggered animation delays for typing effect */
 .typingIndicator span:nth-child(1) {
-    animation-delay: -0.32s;
+    animation-delay: -0.32s;         /* First dot */
 }
 
 .typingIndicator span:nth-child(2) {
-    animation-delay: -0.16s;
+    animation-delay: -0.16s;         /* Second dot */
 }
 
+/* Typing animation keyframes */
 @keyframes typing {
     0%, 80%, 100% {
-        transform: scale(0.8);
-        opacity: 0.5;
+        transform: scale(0.8);        /* Smaller scale */
+        opacity: 0.5;                 /* Semi-transparent */
     }
     40% {
-        transform: scale(1);
-        opacity: 1;
+        transform: scale(1);          /* Normal scale */
+        opacity: 1;                   /* Fully visible */
     }
 }
 
-/* Input Container */
+/* Input area at bottom of chat */
 .inputContainer {
-    padding: 20px;
-    background: #F8FFE5;
-    
-    display: flex;
-    gap: 12px;
-    align-items: center;
+    padding: 20px;                   /* Internal spacing */
+    background: #F8FFE5;             /* Light background */
+    display: flex;                   /* Horizontal layout */
+    gap: 12px;                       /* Space between input and button */
+    align-items: center;             /* Vertical centering */
 }
 
+/* Message input field */
 .messageInput {
-    font-family: 'Gabarito', sans-serif;
-    background: transparent;
-    flex: 1;
-    padding: 12px 16px;
-    border: 2px solid #E8EFD3;
-    border-radius: 25px;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s ease;
+    font-family: 'Gabarito', sans-serif; /* Brand typography */
+    background: transparent;          /* Transparent background */
+    flex: 1;                         /* Take remaining space */
+    padding: 12px 16px;              /* Internal padding */
+    border: 2px solid #E8EFD3;       /* Light border */
+    border-radius: 25px;             /* Rounded pill shape */
+    font-size: 14px;                 /* Readable text size */
+    outline: none;                   /* Remove default outline */
+    transition: border-color 0.2s ease; /* Smooth focus transition */
 }
 
+/* Input focus state */
 .messageInput:focus {
-    border-color: #0DB58A;
+    border-color: #0DB58A;           /* Brand color border on focus */
 }
 
+/* Disabled input state */
 .messageInput:disabled {
-    background: #f8f9fa;
-    cursor: not-allowed;
+    background: #f8f9fa;             /* Gray background when disabled */
+    cursor: not-allowed;             /* Indicate non-interactive state */
 }
 
+/* Send message button */
 .sendButton {
-    width: 40px;
+    width: 40px;                     /* Fixed circular dimensions */
     height: 40px;
-    border-radius: 50%;
-    background: #0DB58A;
-    border: none;
-    color: #F8FFE5;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
+    border-radius: 50%;              /* Perfect circle */
+    background: #0DB58A;             /* Brand green background */
+    border: none;                    /* No border */
+    color: #F8FFE5;                  /* Light icon color */
+    cursor: pointer;                 /* Interactive cursor */
+    display: flex;                   /* Flexbox for icon centering */
+    align-items: center;             /* Vertical centering */
+    justify-content: center;         /* Horizontal centering */
+    transition: all 0.2s ease;      /* Smooth hover effect */
 }
 
+/* Send button hover effect */
 .sendButton:hover:not(:disabled) {
-    transform: scale(1.05);
+    transform: scale(1.05);          /* Slight scale increase */
 }
 
+/* Disabled send button state */
 .sendButton:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+    opacity: 0.5;                    /* Semi-transparent when disabled */
+    cursor: not-allowed;             /* Indicate non-interactive state */
 }
 
+/* Error message styling */
 .errorMessage {
-    background: #fee !important;
-    border-color: #fcc !important;
-    color: #c33 !important;
+    background: #fee !important;     /* Light red background */
+    border-color: #fcc !important;   /* Red border */
+    color: #c33 !important;          /* Dark red text */
 }
 
-/* Responsive Design */
+/* Responsive design for mobile devices */
 @media (max-width: 480px) {
     .chatWindow {
-        width: calc(100vw - 40px);
-        height: 60vh;
-        bottom: 80px;
-        right: 20px;
+        width: calc(100vw - 40px);    /* Almost full width on mobile */
+        height: 60vh;                 /* 60% of viewport height */
+        bottom: 80px;                 /* Maintain distance from toggle */
+        right: 20px;                  /* Align to right edge */
     }
     
     .chatbotContainer {
-        bottom: 10px;
-        right: 10px;
+        bottom: 10px;                 /* Closer to bottom edge */
+        right: 10px;                  /* Closer to right edge */
     }
     
     .chatToggle {
-        width: 50px;
-        height: 50px;
+        width: 50px;                  /* Smaller toggle button */
+        height: 50px;                 /* Maintain circular shape */
     }
-} 
+}

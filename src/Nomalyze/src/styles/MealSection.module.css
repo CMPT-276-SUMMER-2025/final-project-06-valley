@@ -1,191 +1,222 @@
-/* MealSection.module.css */
+/* MealSection Component Styles
+ * 
+ * Individual meal type display and management interface
+ * Features expandable content, nutrition details, and food item controls
+ * Uses modern card-based design with interactive elements and animations
+ */
 
+/* Main meal section container with card-like appearance */
 .mealSection {
-  margin-bottom: 0.5rem;
-  background: #0DB58A;
-  color: white;
-  border-radius: 0.5rem;
-  font-family: 'Gabarito', sans-serif;
-  overflow: hidden;
-  padding-bottom: 0.625rem;
+  margin-bottom: 0.5rem;            /* Space between different meal sections */
+  background: #0DB58A;              /* Brand green background */
+  color: white;                     /* White text for contrast */
+  border-radius: 0.5rem;            /* Rounded corners for modern look */
+  font-family: 'Gabarito', sans-serif; /* Brand typography */
+  overflow: hidden;                 /* Prevent content from extending beyond corners */
+  padding-bottom: 0.625rem;         /* Bottom padding for visual breathing room */
 }
 
+/* Meal section header containing title and add button */
 .mealHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: bold;
-  font-size: 1rem;
-  padding: 0.75rem 1rem;
-  background: #0DB58A;
+  display: flex;                    /* Horizontal layout for header elements */
+  justify-content: space-between;   /* Space between title and add button */
+  align-items: center;              /* Vertical centering of header content */
+  font-weight: bold;                /* Bold text for header emphasis */
+  font-size: 1rem;                  /* Standard readable font size */
+  padding: 0.75rem 1rem;            /* Padding for touch-friendly targets */
+  background: #0DB58A;              /* Brand green background matching section */
 }
 
+/* Meal type title (Breakfast, Lunch, etc.) */
 .mealTitle {
-  color: white;
+  color: white;                     /* White text on green background */
 }
 
+/* Add food item button with circular design */
 .addButton {
-  background: transparent;
-  border: 0.125rem solid white;
-  border-radius: 50%;
-  width: 1.5rem;
-  height: 1.5rem;
-  color: white;
-  font-size: 1rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: transparent;          /* Transparent background for minimal look */
+  border: 0.125rem solid white;     /* White border for visibility */
+  border-radius: 50%;               /* Perfect circle shape */
+  width: 1.5rem;                    /* Fixed dimensions for consistency */
+  height: 1.5rem;                   /* Fixed dimensions for consistency */
+  color: white;                     /* White text/icon color */
+  font-size: 1rem;                  /* Standard font size for + symbol */
+  cursor: pointer;                  /* Interactive cursor indicator */
+  display: flex;                    /* Flexbox for perfect centering */
+  align-items: center;              /* Vertical centering of content */
+  justify-content: center;          /* Horizontal centering of content */
 }
 
+/* Add button hover effect for user feedback */
 .addButton:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1); /* Subtle white overlay on hover */
 }
 
+/* Container for list of food items with light background */
 .foodList {
-  background: #F8FFE5;
-  padding: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  background: #F8FFE5;              /* Light cream background for contrast */
+  padding: 0.75rem;                 /* Internal padding for content spacing */
+  display: flex;                    /* Flexbox for food item arrangement */
+  flex-direction: column;           /* Stack food items vertically */
+  gap: 0.75rem;                     /* Space between individual food items */
 }
 
+/* Individual food item container with card styling */
 .foodItem {
-  background: white;
-  color: #333;
-  border-radius: 0.5rem;
-  box-shadow: 0 0.0625rem 0.25rem rgba(0,0,0,0.1);
-  font-size: 0.9rem;
-  overflow: hidden;
+  background: white;                /* White background for maximum contrast */
+  color: #333;                      /* Dark text for readability */
+  border-radius: 0.5rem;            /* Rounded corners matching section style */
+  box-shadow: 0 0.0625rem 0.25rem rgba(0,0,0,0.1); /* Subtle shadow for depth */
+  font-size: 0.9rem;                /* Slightly smaller text for compact display */
+  overflow: hidden;                 /* Prevent content overflow */
 }
 
+/* Clickable header area of each food item */
 .foodHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.875rem 1rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  display: flex;                    /* Horizontal layout for item content */
+  justify-content: space-between;   /* Space between food info and controls */
+  align-items: center;              /* Vertical centering of content */
+  padding: 0.875rem 1rem;           /* Generous padding for touch targets */
+  cursor: pointer;                  /* Interactive cursor for expandable items */
+  transition: background-color 0.2s ease; /* Smooth background change on hover */
 }
 
+/* Food header hover effect for interactive feedback */
 .foodHeader:hover {
-  background: #f8f9fa;
+  background: #f8f9fa;              /* Light gray background on hover */
 }
 
+/* Container for food name and amount information */
 .foodInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  display: flex;                    /* Vertical layout for food details */
+  flex-direction: column;           /* Stack name above amount */
+  gap: 0.25rem;                     /* Small gap between name and amount */
 }
 
+/* Food name styling with brand colors */
 .foodName {
-  font-weight: 600;
-  font-size: 1rem;
-  color: #0A8465;
+  font-weight: 600;                 /* Semi-bold weight for emphasis */
+  font-size: 1rem;                  /* Standard readable font size */
+  color: #0A8465;                   /* Dark green brand color */
 }
 
+/* Food amount display with secondary styling */
 .foodAmount {
-  font-size: 0.875rem;
-  color: #666;
-  font-weight: 500;
+  font-size: 0.875rem;              /* Smaller font for secondary information */
+  color: #666;                      /* Gray text for less emphasis */
+  font-weight: 500;                 /* Medium font weight */
 }
 
+/* Right side controls container */
 .foodHeaderRight {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: flex;                    /* Horizontal layout for controls */
+  align-items: center;              /* Vertical centering */
+  gap: 0.5rem;                      /* Space between control elements */
 }
 
+/* Remove food item button */
 .removeButton {
-  background: transparent;
-  border: none;
-  color: #999;
-  font-size: 1.125rem;
-  cursor: pointer;
-  padding: 0.25rem;
-  width: 1.5rem;
-  height: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
+  background: transparent;          /* Transparent background */
+  border: none;                     /* No border for clean look */
+  color: #999;                      /* Light gray for subtle appearance */
+  font-size: 1.125rem;              /* Medium-large size for × symbol */
+  cursor: pointer;                  /* Interactive cursor */
+  padding: 0.25rem;                 /* Small padding for touch targets */
+  width: 1.5rem;                    /* Fixed dimensions */
+  height: 1.5rem;                   /* Fixed dimensions */
+  display: flex;                    /* Flexbox for centering */
+  align-items: center;              /* Vertical centering */
+  justify-content: center;          /* Horizontal centering */
+  border-radius: 50%;               /* Circular button shape */
 }
 
+/* Remove button hover effect */
 .removeButton:hover {
-  background: #f0f0f0;
-  color: #666;
+  background: #f0f0f0;              /* Light gray background on hover */
+  color: #666;                      /* Darker text color on hover */
 }
 
+/* Dropdown arrow indicator for expandable nutrition details */
 .dropdownArrow {
-  font-size: 0.75rem;
-  color: #0A8465;
-  margin-left: 0.25rem;
+  font-size: 0.75rem;               /* Small arrow size */
+  color: #0A8465;                   /* Brand green color */
+  margin-left: 0.25rem;             /* Left spacing from other elements */
 }
 
+/* Expandable nutrition information section */
 .nutritionSection {
-  padding: 0 1rem 1rem 1rem;
-  background: #f8f9fa;
-  border-top: 0.0625rem solid #e9ecef;
+  padding: 0 1rem 1rem 1rem;        /* Padding excluding top for seamless expansion */
+  background: #f8f9fa;              /* Light gray background for section distinction */
+  border-top: 0.0625rem solid #e9ecef; /* Top border to separate from food header */
 }
 
+/* Amount display row with highlighted background */
 .amountRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.375rem 0.625rem;
-  background: #eef5e6;
-  border-radius: 0.25rem;
-  margin-bottom: 0.625rem;
+  display: flex;                    /* Horizontal layout */
+  justify-content: space-between;   /* Space between label and value */
+  align-items: center;              /* Vertical centering */
+  padding: 0.375rem 0.625rem;       /* Internal padding */
+  background: #eef5e6;              /* Light green background for emphasis */
+  border-radius: 0.25rem;           /* Rounded corners */
+  margin-bottom: 0.625rem;          /* Space below amount row */
 }
 
+/* Amount label styling */
 .amountLabel {
-  font-weight: 600;
-  color: #666;
-  font-size: 0.875rem;
+  font-weight: 600;                 /* Semi-bold weight for emphasis */
+  color: #666;                      /* Gray text color */
+  font-size: 0.875rem;              /* Small font size */
 }
 
+/* Amount value styling */
 .amountValue {
-  font-weight: 600;
-  color: #333;
-  font-size: 0.875rem;
+  font-weight: 600;                 /* Semi-bold weight for emphasis */
+  color: #333;                      /* Dark text for readability */
+  font-size: 0.875rem;              /* Small font size */
 }
 
+/* Grid layout for nutrition facts display */
 .nutritionGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.625rem;
-  margin-top: 0.5rem;
+  display: grid;                    /* CSS Grid for structured layout */
+  grid-template-columns: repeat(3, 1fr); /* Three equal columns */
+  gap: 0.625rem;                    /* Space between grid items */
+  margin-top: 0.5rem;               /* Top spacing from amount row */
 }
 
+/* Individual nutrition fact item */
 .nutritionItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 0.375rem;
+  display: flex;                    /* Vertical layout */
+  flex-direction: column;           /* Stack value above label */
+  align-items: center;              /* Center horizontally */
+  text-align: center;               /* Center-aligned text */
+  padding: 0.375rem;                /* Internal padding */
 }
 
+/* Nutrition value number styling */
 .nutritionValue {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 0.125rem;
+  font-size: 0.9rem;                /* Medium font size for values */
+  font-weight: 600;                 /* Semi-bold weight for emphasis */
+  color: #333;                      /* Dark text for readability */
+  margin-bottom: 0.125rem;          /* Small space below value */
 }
 
+/* Nutrition label text styling */
 .nutritionLabel {
-  font-size: 0.75rem;
-  color: #666;
+  font-size: 0.75rem;               /* Small font size for labels */
+  color: #666;                      /* Gray text for secondary information */
 }
 
+/* Section collapse/expand toggle button */
 .dropdownToggle {
-  text-align: center;
-  cursor: pointer;
-  font-size: 0.75rem;
-  padding: 0.5rem;
-  background: #0DB58A;
-  color: white;
+  text-align: center;               /* Center-aligned toggle text */
+  cursor: pointer;                  /* Interactive cursor */
+  font-size: 0.75rem;               /* Small font size for toggle */
+  padding: 0.5rem;                  /* Internal padding for touch target */
+  background: #0DB58A;              /* Brand green background */
+  color: white;                     /* White text on green background */
 }
 
+/* Toggle button hover effect */
 .dropdownToggle:hover {
-  background: #0a9d76;
+  background: #0a9d76;              /* Darker green on hover for feedback */
 }

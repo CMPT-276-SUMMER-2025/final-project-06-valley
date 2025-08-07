@@ -1,104 +1,122 @@
+/* SearchBar Component Styles
+ * 
+ * Food search interface with real-time results display
+ * Features search input with icon, scrollable results, and custom scrollbars
+ * Uses debounced search with loading states and error handling
+ */
+
+/* Main search input container with icon and input field */
 .searchContainer {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 85%;
-    padding: 5px;
-    margin-left: 40px;
-    margin-right: 4%;
-    margin-top: 30px;
-    border-radius: 15px;
-    background-color: #F8FFE5;
-
+    display: flex;                   /* Horizontal layout for icon and input */
+    align-items: center;             /* Vertical centering of contents */
+    gap: 10px;                       /* Space between icon and input field */
+    width: 85%;                      /* 85% of parent container width */
+    padding: 5px;                    /* Small internal padding */
+    margin-left: 40px;               /* Left margin for alignment */
+    margin-right: 4%;                /* Right margin for spacing */
+    margin-top: 30px;                /* Top margin for section separation */
+    border-radius: 15px;             /* Rounded corners for modern look */
+    background-color: #F8FFE5;       /* Light cream background */
 }
 
-
-
+/* Search icon styling */
 .image {
-    width: 16px;
-    margin-left: 5px;
+    width: 16px;                     /* Small icon size */
+    margin-left: 5px;                /* Left spacing within container */
 }
 
+/* Search input field with clean styling */
 .searchbar {
-    all: unset;
-    font-family: "Gabarito";
-    color: #0A8465;
-    width: 100%;
+    all: unset;                      /* Remove all default input styles */
+    font-family: "Gabarito";         /* Brand typography */
+    color: #0A8465;                  /* Dark green text color */
+    width: 100%;                     /* Take remaining container width */
 }
 
+/* Placeholder text styling to match input color */
 .searchbar::placeholder {
-    color: #0A8465
+    color: #0A8465;                  /* Dark green placeholder text */
 }
 
+/* Container for search results with scrollable area */
 .resultsContainer {
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    margin-left: 40px;
-    margin-right: 4%;
-    padding-top: 10px;
-    margin-top: 10px;
-    gap: 10px;
-    overflow-y: auto;
-    max-height: 300px;
+    display: flex;                   /* Flexbox for result items */
+    flex-direction: column;          /* Stack results vertically */
+    position: relative;              /* Positioning context for absolute elements */
+    margin-left: 40px;               /* Left margin matching search container */
+    margin-right: 4%;                /* Right margin matching search container */
+    padding-top: 10px;               /* Top padding for visual separation */
+    margin-top: 10px;                /* Top margin for spacing */
+    gap: 10px;                       /* Space between individual results */
+    overflow-y: auto;                /* Vertical scrolling when needed */
+    max-height: 300px;               /* Maximum height before scrolling */
 }
+
+/* Custom scrollbar styling for results container */
 .resultsContainer::-webkit-scrollbar {
-    width: 4px;
+    width: 4px;                      /* Thin scrollbar width */
 }
 
 .resultsContainer::-webkit-scrollbar-track {
-    background: transparent;
+    background: transparent;          /* Invisible scrollbar track */
 }
 
 .resultsContainer::-webkit-scrollbar-thumb {
-    background: rgba(10, 132, 101, 0.5);
-    border-radius: 2px;
+    background: rgba(10, 132, 101, 0.5); /* Semi-transparent brand color thumb */
+    border-radius: 2px;              /* Rounded scrollbar thumb */
 }
+
+/* Individual result content container */
 .result {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
+    display: flex;                   /* Flexbox for result content */
+    flex-direction: column;          /* Stack product name above brand */
+    margin: 0;                       /* No external margins */
 }
 
+/* Complete result item container with styling */
 .resultContainer {
-    margin: 0;
-    padding-left: 10px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    background-color: #F8FFE5;
-    border-radius: 10px;
-    border: 2px solid #0A8465;
+    margin: 0;                       /* No external margins */
+    padding-left: 10px;              /* Left padding for text content */
+    display: flex;                   /* Horizontal layout */
+    flex-direction: row;             /* Side-by-side arrangement */
+    justify-content: space-between;  /* Space between content and add button */
+    background-color: #F8FFE5;       /* Light cream background */
+    border-radius: 10px;             /* Rounded corners */
+    border: 2px solid #0A8465;       /* Dark green border */
 }
 
+/* Product name styling within results */
 .resultProduct {
-    font-family: "Gabarito";
-    color: #0A8465;
-    font-weight: 600;
-    font-size: 15px;
-    margin-bottom: 0px;
+    font-family: "Gabarito";         /* Brand typography */
+    color: #0A8465;                  /* Dark green text color */
+    font-weight: 600;                /* Semi-bold weight for emphasis */
+    font-size: 15px;                 /* Medium font size */
+    margin-bottom: 0px;              /* No bottom margin */
 }
 
+/* Brand name styling within results */
 .resultBrand {
-    font-family: "Gabarito";
-    color: #0A8465;
-    font-weight: 600;
-    font-size: 10px;   
-    margin-top: 0px; 
+    font-family: "Gabarito";         /* Brand typography */
+    color: #0A8465;                  /* Dark green text color */
+    font-weight: 600;                /* Semi-bold weight for consistency */
+    font-size: 10px;                 /* Smaller font for secondary information */
+    margin-top: 0px;                 /* No top margin for tight spacing */
 }
 
-
+/* Add button for individual search results */
 .resultButton {
-    all: unset;
-    padding-right: 4%;
-    cursor: pointer;
+    all: unset;                      /* Remove all default button styles */
+    padding-right: 4%;               /* Right padding for button spacing */
+    cursor: pointer;                 /* Interactive cursor indicator */
 }
 
+/* Add button icon sizing */
 .resultAdd {
-    width: 15px;
+    width: 15px;                     /* Small icon size for add button */
 }
 
+/* Add food form container when displayed */
 .addfood {
-    display: flex;
-    margin: 0 auto
+    display: flex;                   /* Flexbox for form centering */
+    margin: 0 auto;                  /* Center horizontally */
 }

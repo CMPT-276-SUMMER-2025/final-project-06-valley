@@ -1,47 +1,59 @@
+/* Member Component Styles
+ * 
+ * Team member card styling for About page display
+ * Features circular profile images, centered layout, and brand color scheme
+ * Uses flexbox for consistent alignment and responsive behavior
+ */
+
+/* Main member card container with vertical layout */
 #memCard
 {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 200px;
-    margin-bottom: 2rem;
+    display: flex;                   /* Flexbox layout for card elements */
+    flex-direction: column;          /* Stack image above text content */
+    align-items: center;             /* Center all elements horizontally */
+    width: 100%;                     /* Full available width */
+    max-width: 200px;                /* Maximum width constraint for consistency */
+    margin-bottom: 2rem;             /* Space below each member card */
 }
 
+/* Profile image with circular design and brand styling */
 #memCard > img
 {
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 50%;
-    border: 3px solid #0DB58A;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 150px;                    /* Fixed square dimensions for consistency */
+    height: 150px;                   /* Fixed square dimensions for consistency */
+    object-fit: cover;               /* Crop image to fit container while maintaining aspect */
+    object-position: center;         /* Center the image crop area */
+    border-radius: 50%;              /* Perfect circle shape */
+    border: 3px solid #0DB58A;       /* Brand green border for visual consistency */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth and elevation */
 }
 
+/* Text content container positioned below image */
 #memCard > div
 {
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    margin-top: 1rem;
-    text-align: center;
+    align-items: center;             /* Center text content horizontally */
+    display: flex;                   /* Flexbox layout for text elements */
+    flex-direction: column;          /* Stack name above position vertically */
+    margin-top: 1rem;                /* Space between image and text */
+    text-align: center;              /* Center-aligned text for symmetry */
 }
 
+/* Member name styling with emphasis */
 .memNames
 {
-    color: #31313D;
-    font-size: 1.5rem;
-    font-weight: bolder;
-    height: fit-content;
-    margin-bottom: 0.5rem;
-    margin-top: 0;
+    color: #31313D;                  /* Dark gray for high readability */
+    font-size: 1.5rem;               /* Large font size for name prominence */
+    font-weight: bolder;             /* Heavy font weight for strong emphasis */
+    height: fit-content;             /* Height based on text content */
+    margin-bottom: 0.5rem;           /* Space below name */
+    margin-top: 0;                   /* No top margin for tight spacing */
 }
 
+/* Member position/title styling with brand color */
 .memPositions
 {
-    color: #0DB58A;
-    font-size: 1rem;
-    height: fit-content;
-    margin: 0;
+    color: #0DB58A;                  /* Brand green color for positions */
+    font-size: 1rem;                 /* Standard readable font size */
+    height: fit-content;             /* Height based on text content */
+    margin: 0;                       /* No margins for clean layout */
 }
