@@ -4,10 +4,17 @@ import styles from '../styles/ChatBot.module.css';
 import aiAvatar from '../assets/ChatBot/ai-avatar.png';
 import { getApiKey } from "../utils/api";
 
+/**
+ * ChatBot Component - AI-powered nutrition assistant
+ * Uses Google Gemini AI to provide meal planning and nutrition advice
+ * Features: real-time chat, scroll position memory, typing indicators
+ */
 const ChatBot = () => {
-
+    // UI state management
     const [isOpen, setIsOpen] = useState(false);
     const [isClosing, setIsClosing] = useState(false);
+    
+    // Message state - array of {id, text, sender, timestamp, isError?}
     const [messages, setMessages] = useState([
         {
         id: 1,
@@ -16,10 +23,10 @@ const ChatBot = () => {
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }
     ]);
-    const [inputMessage, setInputMessage] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
-    const [hasNewMessage, setHasNewMessage] = useState(false);
-    const [savedScrollPosition, setSavedScrollPosition] = useState(0);
+    const [inputMessage, setInputMessage] = useState(''); // User input text
+    const [isLoading, setIsLoading] = useState(false); // AI response loading state
+    const [hasNewMessage, setHasNewMessage] = useState(false); // Notification indicator
+    const [savedScrollPosition, setSavedScrollPosition] = useState(0); // Preserve scroll on close/open
     const messagesEndRef = useRef(null);
     const messagesContainerRef = useRef(null);
 
@@ -39,6 +46,7 @@ const ChatBot = () => {
     
     const model = getModel();
 
+    // Auto-scroll to latest message
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     };
@@ -84,6 +92,12 @@ const ChatBot = () => {
         }
     }, [isOpen, savedScrollPosition]);
 
+    /**
+     * Send message to AI and handle response
+     * Input: inputMessage (string) - user's text input
+     * Output: adds user message and AI response to messages array
+     * Handles API errors and loading states
+     */
     const handleSendMessage = async () => {
         if (!inputMessage.trim() || isLoading) return;
 
@@ -113,7 +127,7 @@ const ChatBot = () => {
         setIsLoading(true);
 
         try {
-            // Create a context-aware prompt
+            // Create a context-aware prompt for nutrition-focused responses
             const prompt = `You are a friendly nutrition assistant for the Nomalyze app. 
 
             Rules:
@@ -152,7 +166,8 @@ const ChatBot = () => {
             }
 
         } catch (error) {
-            
+
+            // Handle different API error types with specific messages
             let errorText = "Sorry, I'm having trouble connecting. Please try again.";
             
             if (error.message?.includes('API_KEY_INVALID')) {
@@ -174,6 +189,7 @@ const ChatBot = () => {
         setIsLoading(false);
     };
 
+    // Handle Enter key to send message (Shift+Enter for new line)
     const handleKeyDown = (e) => {
         if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
@@ -181,6 +197,7 @@ const ChatBot = () => {
         }
     };
 
+    // Reset chat to initial welcome message
     const clearChat = () => {
         setMessages([
         {
@@ -192,6 +209,7 @@ const ChatBot = () => {
         ]);
     };
 
+    // Toggle chat window with smooth animation
     const toggleChat = () => {
         if (isOpen) {
             // Start closing animation
@@ -209,6 +227,11 @@ const ChatBot = () => {
         }
     };
 
+    /**
+     * Parse markdown-like syntax to HTML
+     * Input: text (string) - message text with markdown
+     * Output: HTML string with formatted elements
+     */
     const parseMarkdown = (text) => {
         // Convert markdown to HTML-like elements
         return text
@@ -220,6 +243,7 @@ const ChatBot = () => {
             ).join('');
     };
 
+    // Render message with HTML formatting support
     const renderMessage = (text) => {
         const parsedText = parseMarkdown(text);
         return <div dangerouslySetInnerHTML={{ __html: parsedText }} />;
