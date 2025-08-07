@@ -41,8 +41,10 @@ To run tests, run `npm test -- --watchAll=false` to run all the tests at once.
 ### Disclaimers
 
 Because our app uses localStoage to store data, you may run out of space if you continue to create meals without deleting them
+- If you run out of localStorage space, you can right click anywhere on the webiste, click inspect, navigate to the console tab, and type localStorage.clear() to clear the localStorage.
 
 As we are using the free tier version of Render to deploy our site, it may take a couple minutes for the site to build. 
+
 
 
 
