@@ -1,119 +1,131 @@
-/* Pie chart specific styles */
+/* PieChart Component Styles
+ * 
+ * Nutrition visualization chart container styling
+ * Features dark theme design, responsive layout, and custom legend
+ * Uses flexbox for adaptive content arrangement and modern aesthetics
+ */
 
+/* Main chart panel container with dark theme */
 .rightPanel {
-  flex: 0 0 28rem; /* Fixed width */
-  background: #1d1d1d;
-  color: #f8ffe5;
-  border-radius: 0.5rem;
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  min-height: 28rem;
-  overflow: hidden; /* Prevent content from overflowing */
+  flex: 0 0 28rem;                 /* Fixed width of 28rem, no grow or shrink */
+  background: #1d1d1d;             /* Dark background for chart contrast */
+  color: #f8ffe5;                  /* Light text color for dark theme */
+  border-radius: 0.5rem;           /* Rounded corners for modern appearance */
+  padding: 1.25rem;                /* Internal padding for content spacing */
+  display: flex;                   /* Flexbox layout for chart components */
+  flex-direction: column;          /* Vertical stacking of chart elements */
+  min-height: 28rem;               /* Minimum height for consistency */
+  overflow: hidden;                /* Prevent content from extending beyond container */
 }
 
+/* Chart layout container organizing title, legend, and visualization */
 .chartLayout {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  align-items: center;
-  height: 100%;
+  display: flex;                   /* Flexbox for chart component arrangement */
+  flex-direction: column;          /* Stack components vertically */
+  gap: 1.5rem;                     /* Space between chart components */
+  align-items: center;             /* Center components horizontally */
+  height: 100%;                    /* Use full panel height */
 }
 
-/* Left section: Title and custom legend */
+/* Chart information section containing title and legend */
 .leftChartInfo {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  text-align: center;
-  width: 100%;
+  display: flex;                   /* Flexbox for info components */
+  flex-direction: column;          /* Stack title above legend */
+  justify-content: flex-start;     /* Align to top of container */
+  align-items: center;             /* Center components horizontally */
+  text-align: center;              /* Center-aligned text content */
+  width: 100%;                     /* Full container width */
 }
 
+/* Chart title styling with emphasis */
 .chartTitle {
-  margin: 0 0 1rem 0;
-  font-size: 1.1rem;
-  font-weight: bold;
-  text-align: center;
+  margin: 0 0 1rem 0;              /* Bottom margin only for spacing */
+  font-size: 1.1rem;               /* Medium-large font size */
+  font-weight: bold;               /* Bold text for title emphasis */
+  text-align: center;              /* Center-aligned title text */
 }
 
-/* Custom legend styles */
+/* Custom legend container for nutrition information */
 .customLegend {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  font-size: 0.9rem;
-  width: 100%;
-  max-width: 20rem;
+  display: flex;                   /* Flexbox for legend items */
+  flex-direction: column;          /* Stack legend items vertically */
+  gap: 0.625rem;                   /* Space between individual legend items */
+  font-size: 0.9rem;               /* Medium font size for readability */
+  width: 100%;                     /* Full container width */
+  max-width: 20rem;                /* Maximum width constraint */
 }
 
+/* Individual legend item with color indicator and text */
 .legendItem {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.625rem;
-  padding: 0.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 0.25rem;
+  display: flex;                   /* Horizontal layout for legend elements */
+  align-items: center;             /* Vertical centering of content */
+  justify-content: space-between;  /* Space between color box and text */
+  gap: 0.625rem;                   /* Space between legend elements */
+  padding: 0.5rem;                 /* Internal padding for touch targets */
+  background: rgba(255, 255, 255, 0.05); /* Subtle semi-transparent background */
+  border-radius: 0.25rem;          /* Rounded corners for modern appearance */
 }
 
+/* Color indicator box for legend items */
 .colorBox {
-  width: 0.875rem;
-  height: 0.875rem;
-  border-radius: 0.1875rem;
-  display: inline-block;
-  flex-shrink: 0;
+  width: 0.875rem;                 /* Fixed square dimensions */
+  height: 0.875rem;                /* Fixed square dimensions */
+  border-radius: 0.1875rem;        /* Slightly rounded corners */
+  display: inline-block;           /* Inline block for proper positioning */
+  flex-shrink: 0;                  /* Prevent shrinking to maintain size */
 }
 
-/* Pie chart section - made much larger */
+/* Chart visualization container with centering */
 .chartWrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex: 1;
-  width: 100%;
-  max-width: 100%; /* Allow full width usage */
-  margin: 0 auto;
-  overflow: visible; /* Allow chart to use available space */
+  display: flex;                   /* Flexbox for chart centering */
+  justify-content: center;         /* Center chart horizontally */
+  align-items: center;             /* Center chart vertically */
+  flex: 1;                         /* Take remaining vertical space */
+  width: 100%;                     /* Full container width */
+  max-width: 100%;                 /* Allow full width usage */
+  margin: 0 auto;                  /* Center container horizontally */
+  overflow: visible;               /* Allow chart to use full available space */
 }
 
+/* Message displayed when no nutritional data is available */
 .noMeals {
-  margin-top: 0.625rem;
-  font-size: 0.9rem;
-  color: #ccc;
-  text-align: center;
+  margin-top: 0.625rem;            /* Top spacing from other elements */
+  font-size: 0.9rem;               /* Medium font size for secondary text */
+  color: #ccc;                     /* Light gray color for placeholder text */
+  text-align: center;              /* Center-aligned placeholder message */
 }
 
-/* Responsive adjustments */
+/* Large screen responsive adjustments */
 @media (max-width: 75rem) {
   .chartLayout {
-    gap: 1rem;
+    gap: 1rem;                     /* Reduced gap between chart components */
   }
   
   .chartTitle {
-    font-size: 1rem;
+    font-size: 1rem;               /* Smaller title font for medium screens */
   }
   
   .customLegend {
-    font-size: 0.8rem;
+    font-size: 0.8rem;             /* Smaller legend font for medium screens */
   }
 }
 
+/* Mobile and small tablet responsive adjustments */
 @media (max-width: 48rem) {
   .rightPanel {
-    padding: 1rem;
+    padding: 1rem;                 /* Reduced panel padding for mobile */
   }
   
   .chartTitle {
-    font-size: 0.95rem;
+    font-size: 0.95rem;            /* Even smaller title for mobile devices */
   }
   
   .customLegend {
-    font-size: 0.75rem;
-    gap: 0.5rem;
+    font-size: 0.75rem;            /* Smaller legend font for mobile */
+    gap: 0.5rem;                   /* Reduced gap between legend items */
   }
   
   .legendItem {
-    padding: 0.375rem;
+    padding: 0.375rem;             /* Reduced legend item padding for mobile */
   }
 }

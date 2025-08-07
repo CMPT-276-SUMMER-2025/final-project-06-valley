@@ -1,71 +1,78 @@
-/* Navbar Container */
+/* Navbar Component Styles
+ * 
+ * Fixed navigation bar with modern glass morphism effect
+ * Features responsive design, brand styling, and smooth transitions
+ * Uses backdrop-filter for contemporary visual appeal
+ */
+
+/* Main navbar container with fixed positioning and glass effect */
 .navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  background: #F8FFE5;
-  backdrop-filter: blur(10px);
-  z-index: 1000;
-  transition: all 0.3s ease;
+  position: fixed;                  /* Fixed positioning to stay at top during scroll */
+  top: 0;                          /* Align to top edge of viewport */
+  left: 0;                         /* Align to left edge of viewport */
+  right: 0;                        /* Extend to right edge of viewport */
+  background: #F8FFE5;             /* Light cream background color */
+  backdrop-filter: blur(10px);     /* Modern backdrop blur for glass morphism effect */
+  z-index: 1000;                   /* High z-index to appear above page content */
+  transition: all 0.3s ease;       /* Smooth transitions for any property changes */
 }
 
+/* Navbar content container with max width and centering */
 .navContainer {
-  max-width: 75rem;
-  margin: 0 auto;
-  padding: 0 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 70px;
+  max-width: 1200px;               /* Maximum width for large screens */
+  margin: 0 auto;                  /* Center container horizontally */
+  padding: 0 100px;                /* Large horizontal padding for desktop */
+  display: flex;                   /* Flexbox layout for navbar elements */
+  justify-content: space-between;  /* Space between logo and navigation menu */
+  align-items: center;             /* Vertical centering of navbar content */
+  height: 70px;                    /* Fixed navbar height for consistency */
 }
 
-/* Logo Style */
+/* Logo image styling with responsive sizing */
 .logoImg {
-  height: 50px;
-  width: auto;
-  display: block;
+  height: 50px;                    /* Fixed height maintaining aspect ratio */
+  width: auto;                     /* Auto width to maintain image proportions */
+  display: block;                  /* Block-level element for proper spacing */
 }
 
-
-/* Desktop Navigation */
+/* Navigation menu container with flexbox layout */
 .navMenu {
-  display: flex;
-  gap: 2rem;
-  align-items: center;
+  display: flex;                   /* Horizontal layout for menu items */
+  gap: 2rem;                       /* Generous space between navigation items */
+  align-items: center;             /* Vertical centering of menu items */
 }
 
+/* Navigation link styling with hover effects */
 .navLink {
-  color: #0DB58A;
-  text-decoration: none;
-  font-family: 'Gabarito', sans-serif;
-  font-weight: 500;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  transition: all 0.3s ease;
-  position: relative;
+  color: #0DB58A;                  /* Brand green color for links */
+  text-decoration: none;           /* Remove default underlines */
+  font-family: 'Gabarito', sans-serif; /* Brand typography */
+  font-weight: 500;                /* Medium font weight */
+  padding: 0.5rem 1rem;            /* Internal padding for larger click targets */
+  border-radius: 6px;              /* Rounded corners for modern appearance */
+  transition: all 0.3s ease;       /* Smooth transitions for hover effects */
+  position: relative;              /* Positioning context for pseudo-elements */
 }
 
-
-/* Responsive Design */
+/* Tablet responsive design adjustments */
 @media (max-width: 768px) {
   .navContainer {
-    padding: 0 1rem;
-    height: 60px;
+    padding: 0 15px;                /* Reduced horizontal padding for tablets */
+    height: 60px;                   /* Smaller navbar height for tablets */
   }
   
   .logoLink {
-    font-size: 1.3rem;
+    font-size: 1.3rem;              /* Smaller logo text size for tablets */
   }
 }
 
+/* Mobile responsive design adjustments */
 @media (max-width: 480px) {
   .navContainer {
-    padding: 0 1rem;
+    padding: 0 10px;                /* Minimal horizontal padding for mobile */
   }
   
   .logoLink {
-    font-size: 1.2rem;
+    font-size: 1.2rem;              /* Even smaller logo text for mobile devices */
   }
-
 }

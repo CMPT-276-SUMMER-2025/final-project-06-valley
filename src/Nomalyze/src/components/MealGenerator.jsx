@@ -6,53 +6,102 @@ import {ClipLoader} from "react-spinners";
 import plusSign from "../assets/YourMealPlans/plusSign.png"
 import { getApiKey } from "../utils/api";
 
-
+/**
+ * MealGenerator Component
+ * 
+ * An AI-powered meal plan generation component using Google's Gemini AI.
+ * Allows users to input dietary preferences and generates a complete weekly meal plan.
+ * Handles duplicate name validation, loading states, and localStorage persistence.
+ * 
+ * @returns {JSX.Element} The MealGenerator component with modal interface
+ */
 export default function MealGenerator() {
 
+    // State to control modal visibility
     const [show, setShow] = useState(null);
+    
+    // State for user input describing dietary preferences and requirements
     const [userInput, setUserInput] = useState("");
+    
+    // State for the meal plan name
     const [planName, setPlanName] = useState(null);
+    
+    // State to track AI generation loading status
     const [isLoading, setIsLoading] = useState(false);
+    
+    // State to control duplicate name warning display
     const [duplicate, setDuplicate] = useState(null);
     
-
+    // Initialize Google Gemini AI with API key
     const apiKey = getApiKey();
     const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
     
+    /**
+     * Gets the appropriate Gemini model with fallback support
+     * Attempts to use the latest model, falls back to stable version if unavailable
+     * 
+     * @returns {Object|null} The Gemini model instance or null if no API key
+     */
     const getModel = () => {
-    if (!genAI) return null;
-    try {
-        return genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
-    } catch (error) {
-        return genAI.getGenerativeModel({ model: "gemini-pro" });
-    }
+        if (!genAI) return null;
+        try {
+            return genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+        } catch (error) {
+            // Fallback to older, more stable model
+            return genAI.getGenerativeModel({ model: "gemini-pro" });
+        }
     };
 
     const model = getModel();
     
+    /**
+     * DuplicateWarning Component
+     * 
+     * A temporary warning component that displays when user tries to use an existing meal plan name.
+     * Auto-disappears after 3 seconds to avoid UI clutter.
+     * 
+     * @param {Object} props - Component props
+     * @param {Function} props.onClose - Function to hide the warning
+     * 
+     * @returns {JSX.Element} The duplicate warning message
+     */
     function DuplicateWarning({ onClose }) {
         React.useEffect(() => {
             const timer = setTimeout(() => {
-            onClose();
-            }, 3000); // hides after 3 seconds
+                onClose();
+            }, 3000); // Auto-hide after 3 seconds
 
+            // Cleanup timer on component unmount
             return () => clearTimeout(timer);
         }, [onClose]);
 
         return (
-            <div data-testid = "duplicate-warning" className={styles.duplicateContainer}>
-            <h1 className={styles.warn}>This name is already in use! Please try another name</h1>
+            <div data-testid="duplicate-warning" className={styles.duplicateContainer}>
+                <h1 className={styles.warn}>This name is already in use! Please try another name</h1>
             </div>
         );
     }
 
-
-    
+    /**
+     * Handles user input changes for dietary preferences
+     * 
+     * @param {Event} e - Input change event
+     */
     const handleInputChange = (e) => setUserInput(e.target.value);
 
+    /**
+     * Handles meal plan name input changes
+     * 
+     * @param {Event} e - Input change event
+     */
     const handleNameChange = (e) => setPlanName(e.target.value);
 
+    /**
+     * Submits user preferences to AI and generates a complete meal plan
+     * Validates name uniqueness, processes AI response, and saves to localStorage
+     */
     const onSubmit = async() => {
+        // Check for existing meal plans and validate name uniqueness
         const allMealPlansJSON = localStorage.getItem("MealPlans")
         const allMealPlans = allMealPlansJSON ? JSON.parse(allMealPlansJSON) : {};
 
@@ -63,6 +112,10 @@ export default function MealGenerator() {
 
         setIsLoading(true)
         try {
+            /**
+             * Comprehensive prompt for AI meal plan generation
+             * Defines exact JSON structure, nutritional requirements, and formatting rules
+             */
             const prompt = `You are a nutrition assistant generating meal plans.
                 Format your response as a JSON object containing a meal plan with:
                 - name (string) — the name of the meal plan.
@@ -202,22 +255,26 @@ export default function MealGenerator() {
                 meal plan. If the name has spaces, include the spaces. Calories and other nutrition information should be rounded to two decimals.
                 User message: ${userInput}`;
             
-            
+            // Generate meal plan using AI
             const result = await model.generateContent(prompt);
             const responseText = await result.response.text();
             
+            // Clean and parse AI response
             let cleanedResponse = responseText.replace(/```json|```/g, "").trim();
             const parsedMealPlan = JSON.parse(cleanedResponse);
 
-
-
-            // deconstructure
+            /**
+             * Ensure complete meal plan structure
+             * Fill in any missing days or meal types to prevent errors
+             */
             const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
             const mealTypes = ["Breakfast", "Lunch", "Dinner", "Snack"];
 
+            // Iterate through all days and ensure complete structure
             days.forEach(day => {
                 if (!parsedMealPlan[day]) parsedMealPlan[day] = {}
 
+                // Ensure each day has all meal types
                 mealTypes.forEach(type => {
                     if (!parsedMealPlan[day][type]) {
                         parsedMealPlan[day][type] = {items:[]}
@@ -225,8 +282,10 @@ export default function MealGenerator() {
                 })
             })
 
+            // Destructure the completed meal plan
             const {name, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday} = parsedMealPlan;
 
+            // Add to existing meal plans if name is unique
             if (!allMealPlans[name]) {
                 allMealPlans[name] = {
                     name,
@@ -240,22 +299,25 @@ export default function MealGenerator() {
                 };
             }
 
+            // Save the new meal plan to localStorage
             localStorage.setItem("MealPlans", JSON.stringify(allMealPlans))
 
         } catch (error) {
+            // Show user-friendly error message for generation failures
             alert("Unable to generate a meal plan, please try again")
         
         } finally {
+            // Reset component state and refresh page to show new meal plan
             setIsLoading(false);
             setShow(false);
             setDuplicate(false);
             window.location.reload();
         }
-
     }
 
     return (
         <>
+            {/* Main generator button */}
             <div className={styles.mealgenContainer}>
                 <button className={styles.mealgenButton} onClick={()=> setShow(true)}>
                     <span>Generate a Meal Plan</span> 
@@ -263,6 +325,7 @@ export default function MealGenerator() {
                 </button>
             </div>
 
+            {/* Modal for meal plan generation */}
             {show && (
                 <>
                     <div className={styles.overlay} onClick={()=> setDuplicate(false)}>
@@ -273,23 +336,40 @@ export default function MealGenerator() {
                                 and any dietary restrictions you may have. The more details you provide, 
                                 the more personalized your meal plan will be! 
                             </p>
+                            
+                            {/* Loading spinner during AI generation */}
                             {isLoading && <ClipLoader color="#9dbd9eff" />}
-                            <input className={styles.nameInput} placeholder="Enter meal plan name" value={planName} onChange={handleNameChange}/>
+                            
+                            {/* Meal plan name input */}
+                            <input 
+                                className={styles.nameInput} 
+                                placeholder="Enter meal plan name" 
+                                value={planName} 
+                                onChange={handleNameChange}
+                            />
+                            
+                            {/* Duplicate name warning */}
                             {duplicate && (
                                 <DuplicateWarning onClose={() => setDuplicate(false)}/>
                             )}
-                            <textarea className={styles.input} placeholder="Begin your journey right here, right now" value={userInput} onChange={handleInputChange}/>
+                            
+                            {/* User preferences textarea */}
+                            <textarea 
+                                className={styles.input} 
+                                placeholder="Begin your journey right here, right now" 
+                                value={userInput} 
+                                onChange={handleInputChange}
+                            />
+                            
+                            {/* Action buttons */}
                             <div className={styles.button2Container}>
                                 <button className={styles.button2} onClick={onSubmit}>Generate</button>
-                                <button className={styles.button2} onClick = {() => setShow(null)}>Cancel</button>
+                                <button className={styles.button2} onClick={() => setShow(null)}>Cancel</button>
                             </div>
                         </div>
                     </div>
                 </>
             )}
-
-
-            
         </>
     )
 }
