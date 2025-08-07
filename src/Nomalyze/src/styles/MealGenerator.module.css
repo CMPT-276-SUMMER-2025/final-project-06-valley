@@ -1,163 +1,184 @@
+/* ==========================================
+ * MealGenerator Component Styles
+ * 
+ * AI meal plan generation interface
+ * Features modal dialog, form inputs, and animation effects
+ * Includes loading states and duplicate validation
+ * ========================================== */
+
+/* Main generator button styling */
 .mealgenButton {
-    all: unset;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    text-decoration: none;
-    color: #F8FFE5;
-    font-family: 'Gabarito';
-    font-size: 25px;
-    cursor: pointer;
+    all: unset;                      /* Remove default button styles */
+    display: flex;                   /* Flexbox layout */
+    justify-content: space-between;  /* Space between text and icon */
+    align-items: center;             /* Vertical centering */
+    width: 100%;                     /* Full container width */
+    text-decoration: none;           /* No text decoration */
+    color: #F8FFE5;                  /* Light text color */
+    font-family: 'Gabarito';         /* Brand typography */
+    font-size: 25px;                 /* Large button text */
+    cursor: pointer;                 /* Interactive cursor */
 }
 
+/* Button container with styling */
 .mealgenContainer {
-    width: 300px;
-    background-color:#0A8465;
-    border-radius: 15px;
-    padding: 15px;
+    width: 300px;                    /* Fixed container width */
+    background-color:#0A8465;        /* Dark green background */
+    border-radius: 15px;             /* Rounded corners */
+    padding: 15px;                   /* Internal padding */
 }
 
+/* Plus icon sizing */
 .plus {
-    width: 18px;
+    width: 18px;                     /* Small plus icon */
 }
 
+/* Layout wrapper for components */
 .wrapper {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 3px;
-
+    display: flex;                   /* Flexbox layout */
+    flex-direction: row;             /* Horizontal arrangement */
+    align-items: flex-start;         /* Align to top */
+    gap: 3px;                        /* Small gap between items */
 }
 
+/* Main input textarea for user preferences */
 .input {
-    all: unset;
-    background-color: #F8FFE5;
-    border-radius: 10px;
-    border: 2px solid ;
-    width: 300px;
-    height: 150px;
-    margin-bottom: 20px;
-    padding: 10px;
-    font-family: "Gabarito";
-    color:#0A8465;
+    all: unset;                      /* Remove default styles */
+    background-color: #F8FFE5;       /* Light background */
+    border-radius: 10px;             /* Rounded corners */
+    border: 2px solid ;              /* Border (color inherited) */
+    width: 300px;                    /* Fixed width */
+    height: 150px;                   /* Fixed height for textarea */
+    margin-bottom: 20px;             /* Space below input */
+    padding: 10px;                   /* Internal padding */
+    font-family: "Gabarito";         /* Brand typography */
+    color:#0A8465;                   /* Dark green text */
 }
 
+/* Meal plan name input field */
 .nameInput {
-    all: unset;
-    background-color: #F8FFE5;
-    margin-bottom: 20px;
-    font-family: 'Gabarito';
-    color: #0A8465;
-    border-radius: 10px;
-    border: 2px solid #0A8465;
-    width: 300px;
-    padding: 10px
+    all: unset;                      /* Remove default styles */
+    background-color: #F8FFE5;       /* Light background */
+    margin-bottom: 20px;             /* Space below input */
+    font-family: 'Gabarito';         /* Brand typography */
+    color: #0A8465;                  /* Dark green text */
+    border-radius: 10px;             /* Rounded corners */
+    border: 2px solid #0A8465;       /* Dark green border */
+    width: 300px;                    /* Fixed width */
+    padding: 10px;                   /* Internal padding */
 }
 
+/* Modal overlay background */
 .overlay {
-    position: fixed;
+    position: fixed;                 /* Cover entire viewport */
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0,0,0,0.2);
-    z-index: 1000;
-    animation: fadeIn 0.5s ease-out
+    width: 100vw;                    /* Full viewport width */
+    height: 100vh;                   /* Full viewport height */
+    background-color: rgba(0,0,0,0.2); /* Semi-transparent overlay */
+    z-index: 1000;                   /* High z-index for modal */
+    animation: fadeIn 0.5s ease-out; /* Fade-in animation */
 }
 
-
+/* Modal title styling */
 .title {
-    margin: 0;
-    font-family: "Gabarito";
-    color:#F8FFE5;
-    text-align: center;
-    font-size: 25px;
+    margin: 0;                       /* No margins */
+    font-family: "Gabarito";         /* Brand typography */
+    color:#F8FFE5;                   /* Light text */
+    text-align: center;              /* Center-aligned */
+    font-size: 25px;                 /* Large title size */
 }
 
+/* Modal description text */
 .description {
-    margin: 50 0px;
-    font-family: "Gabarito";
-    color:#F8FFE5;
-    text-align: center;
-    font-size: 15px;
+    margin: 50 0px;                  /* Vertical margins (should be 50px) */
+    font-family: "Gabarito";         /* Brand typography */
+    color:#F8FFE5;                   /* Light text */
+    text-align: center;              /* Center-aligned */
+    font-size: 15px;                 /* Medium text size */
 }
 
+/* Main modal container */
 .popupContainer {
-    position: fixed;
-    z-index: 1000;
-    top: 50vh;
-    left:50vw;
-    transform: translate(-50%, -50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: #0DB58A;
-    padding: 25px;
-    border-radius: 10px;
-    animation: slideIn 0.3s ease-out;
+    position: fixed;                 /* Fixed positioning */
+    z-index: 1000;                   /* High z-index */
+    top: 50vh;                       /* Center vertically */
+    left:50vw;                       /* Center horizontally */
+    transform: translate(-50%, -50%); /* Perfect centering */
+    display: flex;                   /* Flexbox layout */
+    flex-direction: column;          /* Stack elements vertically */
+    align-items: center;             /* Center items horizontally */
+    background-color: #0DB58A;       /* Brand green background */
+    padding: 25px;                   /* Internal padding */
+    border-radius: 10px;             /* Rounded corners */
+    animation: slideIn 0.3s ease-out; /* Slide-in animation */
 }
 
+/* Button container with spacing */
 .button2Container {
-    display: flex;
-    gap: 75px;
+    display: flex;                   /* Horizontal layout */
+    gap: 75px;                       /* Large gap between buttons */
 }
 
+/* Modal action buttons */
 .button2 {
-    all: unset;
-    background-color: #0A8465;
-    border: 2px solid #F8FFE5;
-    border-radius: 10px;
-    cursor: pointer;
-    padding: 10px;
-    color: #F8FFE5;
-    font-family: "Gabarito";
-    font-size: 20px;
-    font-weight: 600;
+    all: unset;                      /* Remove default styles */
+    background-color: #0A8465;       /* Dark green background */
+    border: 2px solid #F8FFE5;       /* Light border */
+    border-radius: 10px;             /* Rounded corners */
+    cursor: pointer;                 /* Interactive cursor */
+    padding: 10px;                   /* Internal padding */
+    color: #F8FFE5;                  /* Light text */
+    font-family: "Gabarito";         /* Brand typography */
+    font-size: 20px;                 /* Large button text */
+    font-weight: 600;                /* Semi-bold weight */
 }
 
+/* Duplicate warning container */
 .duplicateContainer {
-    display: flex;
-    position: absolute;
-    justify-content: center;
-    align-items: center;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: #0A8465;
-    width: 400px;
-    margin-top: 10px;
-    padding: 10px;
-    border: 1px solid #F8FFE5;
-    border-radius: 6px;
-    z-index: 1000;
+    display: flex;                   /* Flexbox for centering */
+    position: absolute;              /* Absolute positioning */
+    justify-content: center;         /* Center horizontally */
+    align-items: center;             /* Center vertically */
+    top: 50%;                        /* Center vertically */
+    left: 50%;                       /* Center horizontally */
+    transform: translate(-50%, -50%); /* Perfect centering */
+    background-color: #0A8465;       /* Dark green background */
+    width: 400px;                    /* Fixed width */
+    margin-top: 10px;                /* Top margin */
+    padding: 10px;                   /* Internal padding */
+    border: 1px solid #F8FFE5;       /* Light border */
+    border-radius: 6px;              /* Rounded corners */
+    z-index: 1000;                   /* High z-index */
 }
 
+/* Warning message text */
 .warn {
-    color:#F8FFE5;
-    font-size: 14px;
-    margin: 0;
-    font-family: "Gabarito";
-    text-align: center;
+    color:#F8FFE5;                   /* Light text */
+    font-size: 14px;                 /* Medium text size */
+    margin: 0;                       /* No margins */
+    font-family: "Gabarito";         /* Brand typography */
+    text-align: center;              /* Center-aligned */
 }
 
-
+/* Slide-in animation for modal */
 @keyframes slideIn {
     from {
-        opacity: 0;
-        transform: translate(-50%, 1000px);
+        opacity: 0;                  /* Start invisible */
+        transform: translate(-50%, 1000px); /* Start below viewport */
     }
     to {
-        opacity: 1;
-        transform: translate(-50%, -50%);
+        opacity: 1;                  /* End fully visible */
+        transform: translate(-50%, -50%); /* End centered */
     }
 }
 
+/* Fade-in animation for overlay */
 @keyframes fadeIn {
     from {
-        background-color: rgba(0,0,0,0);
+        background-color: rgba(0,0,0,0); /* Start transparent */
     }
     to {
-        background-color: rgba(0,0,0,0.2);
+        background-color: rgba(0,0,0,0.2); /* End semi-transparent */
     }
 }

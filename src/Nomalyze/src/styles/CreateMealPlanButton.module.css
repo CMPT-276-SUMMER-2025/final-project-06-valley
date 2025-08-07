@@ -1,100 +1,114 @@
+/* CreateMealPlanButton Component Styles
+ * 
+ * Modal dialog styling for meal plan creation
+ * Features overlay background, slide-in animation, and form controls
+ * Includes duplicate warning system and smooth transitions
+ */
 
+/* Full-screen modal overlay */
 .popupoverlay {
-    display: flex;
-    position: fixed;
-    justify-content: center;
-    align-items: center;
-    width: 100vw;
-    height: 100vh;
-    z-index: 1000;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0,0,0,0.2);
-    animation: fadeIn 0.5s ease-out;
+    display: flex;                   /* Flexbox for centering */
+    position: fixed;                 /* Fixed positioning for overlay */
+    justify-content: center;         /* Center horizontally */
+    align-items: center;             /* Center vertically */
+    width: 100vw;                    /* Full viewport width */
+    height: 100vh;                   /* Full viewport height */
+    z-index: 1000;                   /* High z-index for modal behavior */
+    top: 0;                          /* Cover from top */
+    left: 0;                         /* Cover from left */
+    right: 0;                        /* Cover to right */
+    bottom: 0;                       /* Cover to bottom */
+    background-color: rgba(0,0,0,0.2); /* Semi-transparent dark overlay */
+    animation: fadeIn 0.5s ease-out; /* Fade-in animation */
 }
 
+/* Main modal container */
 .popupcontainer {
-    background-color: #0DB58A;
-    padding: 0 30px;
-    border-radius: 15px;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    animation: slideIn 0.3s ease-out;
+    background-color: #0DB58A;       /* Brand green background */
+    padding: 0 30px;                 /* Horizontal padding only */
+    border-radius: 15px;             /* Rounded corners */
+    display: flex;                   /* Flexbox layout */
+    align-items: center;             /* Center content vertically */
+    flex-direction: column;          /* Stack elements vertically */
+    animation: slideIn 0.3s ease-out; /* Slide-in animation */
 }
 
+/* Modal header styling */
 .header {
-    font-family: 'Gabarito';
-    color: #F8FFE5;
+    font-family: 'Gabarito';         /* Brand typography */
+    color: #F8FFE5;                  /* Light text on dark background */
 }
 
-
+/* Name input field styling */
 .input {
-    all: unset;
-    background-color: #F8FFE5;
-    margin-bottom: 20px;
-    font-size: 20px;
-    padding: 10px 20px;
-    font-family: 'Gabarito';
-    color: #0DB58A;
-    border-radius: 20px;
+    all: unset;                      /* Remove default input styles */
+    background-color: #F8FFE5;       /* Light background for contrast */
+    margin-bottom: 20px;             /* Space below input */
+    font-size: 20px;                 /* Large, readable text */
+    padding: 10px 20px;              /* Generous padding */
+    font-family: 'Gabarito';         /* Brand typography */
+    color: #0DB58A;                  /* Brand green text */
+    border-radius: 20px;             /* Rounded pill shape */
 }
 
+/* Button container with spacing */
 .buttoncontainer {
-    display: flex;
-    gap: 50px;
-    padding: 15px;
-
+    display: flex;                   /* Horizontal layout */
+    gap: 50px;                       /* Large gap between buttons */
+    padding: 15px;                   /* Internal padding */
 }
 
+/* Modal action buttons */
 .button {
-    all: unset;
-    background-color: #0A8465;
-    padding: 10px;
-    padding-left: 20px;
-    padding-right: 20px;
-    border-radius: 20px;
-    font-family: 'Gabarito';
-    color: #F8FFE5;
-    cursor:pointer;
+    all: unset;                      /* Remove default button styles */
+    background-color: #0A8465;       /* Dark green background */
+    padding: 10px;                   /* Internal padding */
+    padding-left: 20px;              /* Extra left padding */
+    padding-right: 20px;             /* Extra right padding */
+    border-radius: 20px;             /* Rounded corners */
+    font-family: 'Gabarito';         /* Brand typography */
+    color: #F8FFE5;                  /* Light text */
+    cursor:pointer;                  /* Interactive cursor */
 }
 
+/* Duplicate name warning container */
 .duplicateContainer {
-    position: fixed;
-    background-color: #0A8465;
-    width: 400px;
-    margin-top: 10px;
-    padding: 10px;
-    border: 1px solid #F8FFE5;
-    border-radius: 6px;
+    position: fixed;                 /* Fixed positioning for overlay */
+    background-color: #0A8465;       /* Dark green background */
+    width: 400px;                    /* Fixed width for consistency */
+    margin-top: 10px;                /* Top spacing */
+    padding: 10px;                   /* Internal padding */
+    border: 1px solid #F8FFE5;       /* Light border for definition */
+    border-radius: 6px;              /* Rounded corners */
 }
 
+/* Warning message text */
 .warn {
-    color:#F8FFE5;
-    font-size: 14px;
-    margin: 0;
-    font-family: "Gabarito";
-    text-align: center;
+    color:#F8FFE5;                   /* Light text for visibility */
+    font-size: 14px;                 /* Medium text size */
+    margin: 0;                       /* Remove default margins */
+    font-family: "Gabarito";         /* Brand typography */
+    text-align: center;              /* Center-aligned text */
 }
 
+/* Slide-in animation for modal container */
 @keyframes slideIn {
     from {
-        opacity: 1;
-        transform: translateY(1000px);
+        opacity: 1;                  /* Start fully visible */
+        transform: translateY(1000px); /* Start far below viewport */
     }
     to {
-        opacity: 1;
-        transform: translateY(0);
+        opacity: 1;                  /* End fully visible */
+        transform: translateY(0);    /* End at normal position */
     }
 }
 
+/* Fade-in animation for overlay background */
 @keyframes fadeIn {
     from {
-        background-color: rgba(0,0,0,0);
+        background-color: rgba(0,0,0,0); /* Start transparent */
     }
     to {
-        background-color: rgba(0,0,0,0.2);
+        background-color: rgba(0,0,0,0.2); /* End semi-transparent */
     }
 }

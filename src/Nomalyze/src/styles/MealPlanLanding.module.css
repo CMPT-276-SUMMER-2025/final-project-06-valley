@@ -1,61 +1,76 @@
+/* MealPlanLanding Component Styles
+ * 
+ * Landing page for meal plan functionality
+ * Features centered layout, responsive buttons, and adaptive design
+ * Uses viewport units and flexbox for modern responsive behavior
+ */
+
+/* Global body styling for consistent background */
 body {
-    background-color: #F8FFE5;
-
+    background-color: #F8FFE5;       /* Light cream background throughout page */
 }
 
+/* Main page wrapper with centered content */
 .wrapper {
-    width: 900px;
-    max-width: 100%;
-    margin: 0 auto;
+    width: 900px;                    /* Fixed max width for large screens */
+    max-width: 100%;                 /* Responsive constraint for smaller screens */
+    margin: 0 auto;                  /* Center horizontally with auto margins */
 }
 
+/* Main page title with large, impactful styling */
 .title {
-    color: #0DB58A;
-    font-family: 'Gabarito';
-    font-weight: 600;
-    font-size: 70px;
+    color: #0DB58A;                  /* Brand green color */
+    font-family: 'Gabarito';         /* Brand typography */
+    font-weight: 600;                /* Semi-bold weight for emphasis */
+    font-size: 70px;                 /* Large, attention-grabbing title */
 }
 
+/* Bio text container with responsive width */
 .biocontainer {
-    width: 90%;
+    width: 90%;                      /* 90% of wrapper width for breathing room */
 }
 
+/* Biographical description text styling */
 .bio {
-    color: #31313D;
-    font-family: "Gabarito";
-    
+    color: #31313D;                  /* Dark gray for good readability */
+    font-family: "Gabarito";         /* Brand typography for consistency */
 }
 
+/* Button container with responsive flexbox layout */
 .buttoncontainer {
-    margin-top: 5%;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
+    margin-top: 5%;                  /* Top spacing as percentage for responsiveness */
+    display: flex;                   /* Flexbox layout for button arrangement */
+    align-items: center;             /* Vertical centering of buttons */
+    gap: 20px;                       /* Fixed space between buttons */
+    flex-direction: row;             /* Horizontal layout by default */
+    flex-wrap: wrap;                 /* Allow wrapping on smaller screens */
+    justify-content: center;         /* Center buttons within container */
 }
 
+/* Mobile responsive adjustment for button layout */
 @media (max-width: 500px) {
     .buttoncontainer {
-        flex-direction: column;
-        align-items: center;
+        flex-direction: column;       /* Stack buttons vertically on small screens */
+        align-items: center;          /* Center items when stacked */
     }
 }
 
+/* Button reset styling for clean appearance */
 .button {
-    all: unset;
-    display: flex;
-    cursor: pointer;
+    all: unset;                      /* Remove all default button styles */
+    display: flex;                   /* Flexbox for content alignment */
+    cursor: pointer;                 /* Interactive cursor indicator */
 }
 
+/* Button image sizing for large, clickable targets */
 .image {
-    width: 440px;
+    width: 440px;                    /* Large button images for visual impact */
 }
 
+/* Footer section with percentage-based spacing */
 .footer
 {
-    margin : 0;
-    margin-top: 10%;
-    padding: 0;
+    margin : 0;                      /* No default margins */
+    margin-top: 10%;                 /* Top spacing as percentage for responsiveness */
+    padding: 0;                      /* No internal padding */
 }
