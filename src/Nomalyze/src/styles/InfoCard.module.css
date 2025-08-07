@@ -8,12 +8,14 @@
 /* Main card container with fixed dimensions and overflow control */
 .container{
     position: relative;
-    width: 31%;
     height: 500px;
     overflow: hidden;
     border-radius: 12px;
     margin-bottom: 2rem;
     font-family: 'Gabarito', sans-serif;
+    width: 31%;
+    min-width: 18rem;
+    max-width: 45rem;
 }
 
 /* Text content overlay positioned absolutely over background image */

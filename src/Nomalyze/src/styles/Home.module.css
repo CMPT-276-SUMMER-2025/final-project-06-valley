@@ -124,3 +124,9 @@
     margin-bottom: 40px;
     align-items: center;
 }
+
+@media (min-width: 1024px) {
+  .cards {
+    flex-wrap: nowrap;         /* Keep in one row on large screens */
+  }
+}
