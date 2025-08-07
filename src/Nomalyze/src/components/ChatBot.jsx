@@ -30,7 +30,7 @@ const ChatBot = () => {
     const messagesEndRef = useRef(null);
     const messagesContainerRef = useRef(null);
 
-    // Initialize Gemini AI with fallback model support
+    // Initialize Gemini AI
     const apiKey = getApiKey();
     const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
     
@@ -166,6 +166,7 @@ const ChatBot = () => {
             }
 
         } catch (error) {
+
             // Handle different API error types with specific messages
             let errorText = "Sorry, I'm having trouble connecting. Please try again.";
             

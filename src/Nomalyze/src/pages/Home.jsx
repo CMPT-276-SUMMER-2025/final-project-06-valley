@@ -8,8 +8,7 @@ import createMealPlanCard from '/src/assets/Home/createMealPlanCard.png';
 import scanBarcodeCard from '/src/assets/Home/scanBarcodeCard.png';
 import viewMacroCard from '/src/assets/Home/viewMacroCard.png';
 import InfoCard from '../components/InfoCard';
-
-
+import Footer from '../components/Footer.jsx';
 
 function Home(){
     const navigate = useNavigate();
@@ -22,48 +21,54 @@ function Home(){
         <div className={styles.app}>
             {/* Hero section */}
             <section className={styles.hero}>
-                <div className={styles.heroText}>
-                    <h1>nomalyze</h1>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit officia dolorum qui, minus officiis iure ratione quae eum totam provident voluptatum corrupti blanditiis eos numquam aliquam corporis veniam suscipit amet.</p>
-                    <div className={styles.buttons}>
-                        {/* Place get started and learn more buttons here later */}
+                <div className="page-container">
+                    <div className={styles.heroContent}>
+                        <div className={styles.heroText}>
+                            <h1>nomalyze</h1>
+                            <p>Nomalyze is your nutrition companion for simplified meal planning and health tracking. Create personalized meal plans, scan barcodes to analyze food products, and track your macronutrients to achieve your fitness goals.</p>
+                            <div className={styles.buttons}>
+                                {/* Place get started and learn more buttons here later */}
+                            </div>
+                        </div>
+                        <div className={styles.heroImg}>
+                            <img src={heroGuy} alt="Man lifting weights with dumbbells in hand and a barbell on the ground"/>
+                        </div>
                     </div>
-                </div>
-                <div className={styles.heroImg}>
-                    <img src={heroGuy} alt="Man lifting weights with dumbbells in hand and a barbell on the ground"/>
                 </div>
             </section>
 
             {/* Banner section */}
             <section className={styles.banner}>
-                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aliquam perferendis iure mollitia explicabo esse hic. Quas et animi temporibus est dicta, corrupti odit non vitae. Ipsam accusamus numquam eos cupiditate?</p>
-                <div className={styles.logoInline}>
-                    <img src={whiteLogo} alt="white Nomalyze logo" />
+                <div className="page-container">
+                    <p>Did you know? The average person makes over 200 food-related decisions every day! With Nomalyze, we help make those choices easier and healthier by providing instant nutrition insights at your fingertips.</p>
+                    <div className={styles.logoInline}>
+                        <img src={whiteLogo} alt="white Nomalyze logo" />
+                    </div>
                 </div>
             </section>
 
             {/* Meal plans section */}
             <section className={styles.mealPlans}>
-                <div className={styles.mealPlansHeader}>
-                    <h2>Meal Plans</h2>
-                    <Button text="Create a Meal Plan" bvariant="green" tvariant="textStyle1" arrow={true} onClick={handleCreateMealPlan}/>
-                    {/* <button className={styles.primaryBtn}>Create a Meal Plan</button> */}
+                <div className="page-container">
+                    <div className={styles.mealPlansHeader}>
+                        <h2>Meal Plans</h2>
+                        <Button text="Create a Meal Plan" bvariant="green" tvariant="textStyle1" arrow={true} onClick={handleCreateMealPlan}/>
+                    </div>
+                    <p className={styles.mealPlansDesc}>
+                    Take control of your nutrition with Nomalyze's three powerful features. Create personalized meal plans tailored to your goals. Instantly scan barcodes for detailed nutritional information. Track your daily macros with easy-to-read charts.
+                    </p>
+                    
+
+                    <div className={styles.cards}>
+                        <InfoCard title="Create Meal Plan" desc="Design custom meal plans tailored to your fitness goals and dietary preferences. Whether you're an expert or beginner, get personalized nutrition advice that fit your lifestyle." image={createMealPlanCard} alt="three food containers stacked on top of each other"/>
+
+                        <InfoCard title="Scan a Barcode" desc="Instantly access detailed nutritional information by importing a picture of a barcode. Make informed food choices with comprehensive macro breakdowns." image={scanBarcodeCard} alt="a shopping basket with groceries and a barcode on the top left"/>
+
+                        <InfoCard title="View Your Macros" desc="Track your daily macro intake with intuitive charts and visualizations. Monitor your progress and stay on target with your nutrition goals through clear, direct data." image={viewMacroCard} alt="A woman eating salad with a pie chart behind her"/>
+                    </div>
                 </div>
-                <p className={styles.mealPlansDesc}>
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Magni nihil placeat laborum voluptatibus laboriosam architecto, eius debitis odit soluta, ipsam doloremque excepturi consequuntur officiis accusamus neque iure commodi quasi! Optio.
-                </p>
-                
-
-                <div className={styles.cards2}>
-                    <InfoCard title="Create Meal Plan" desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam expedita exercitationem a amet quibusdam doloremque vero ut dolor dolorem, dignissimos consequatur officia reprehenderit nisi porro? Sequi adipisci cumque repellendus tempora!" image={createMealPlanCard} alt="three food containers stacked on top of each other"/>
-
-                    <InfoCard title="Scan a Barcode" desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam expedita exercitationem a amet quibusdam doloremque vero ut dolor dolorem, dignissimos consequatur officia reprehenderit nisi porro? Sequi adipisci cumque repellendus tempora!" image={scanBarcodeCard} alt="a shopping basket with groceries and a barcode on the top left"/>
-
-                    <InfoCard title="View Your Macros" desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam expedita exercitationem a amet quibusdam doloremque vero ut dolor dolorem, dignissimos consequatur officia reprehenderit nisi porro? Sequi adipisci cumque repellendus tempora!" image={viewMacroCard} alt="A woman eating salad with a pie chart behind her"/>
-                </div>
-
             </section>
-
+            <Footer beigeBG={true}/>
         </div>
     );
 }

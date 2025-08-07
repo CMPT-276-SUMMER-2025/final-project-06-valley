@@ -1,3 +1,13 @@
+.pageWrapper {
+    min-height: calc(100vh - 80px); /* Full height minus navbar */
+    display: flex;
+    flex-direction: column;
+}
+
+.pageWrapper :global(.page-container) {
+    flex: 1; /* Take up available space */
+}
+
 .wrapper {
     display: flex;
     position: relative;
@@ -8,6 +18,7 @@
     color:#0DB58A;
     font-family: "Gabarito";
     font-size: 25px;
+    margin: 0;
 }
 
 .title {
@@ -15,15 +26,17 @@
     font-family: 'Gabarito';
     font-weight: 600;
     font-size: 70px;
-    padding-left: 20px;
+    /* padding-left: 20px; */
 }
 
 .container {
-    padding-left: 20px;
+    /* padding-left: 20px; */
     display: flex;
     gap: 20px;
     flex-wrap: wrap;
     margin-top: 40px;
+    margin-bottom: 40px;
+    align-items: center;
 }
 
 .mealplancontainer {
@@ -145,8 +158,6 @@
     display: flex;
     gap: 50px;
 }
-
-
 
 .plus {
     width: 18px;

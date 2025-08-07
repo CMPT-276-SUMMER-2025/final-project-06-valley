@@ -1,9 +1,63 @@
+/* Overlay that covers the entire screen */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.overlayOpen {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Menu container that slides in from the left */
+.menuContainer {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    top: 0;
+    left: 0;
+    width: 400px;
+    height: 100vh;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+
+.menuContainer::-webkit-scrollbar {
+    width: 4px;
+}
+
+.menuContainer::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.menuContainer::-webkit-scrollbar-thumb {
+    background: rgba(10, 132, 101, 0.5);
+    border-radius: 2px;
+}
+
+.menuOpen {
+    transform: translateX(0);
+}
 
 .top {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     margin: 0;
     padding: 0;
-    width: 40vw;
-    min-width: 400px;
+    width: 100%;
     background-color: #0DB58A;
 }
 
@@ -17,7 +71,14 @@
 
 .exit {
     all: unset;
-    
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+}
+
+.exit:hover {
+    background-color: rgba(255, 255, 255, 0.1);
 }
 
 .exitImage {
@@ -34,34 +95,29 @@
 
 .buttonimageContainer {
     display: flex;
-    flex-direction: row;
-    margin-left: 40px;
-    margin-right: 4%;
     align-items: center;
-    justify-content: space-between;
-    padding-top: 30px;
-    padding-bottom: 30px;
-    gap: 10px;
+    justify-content: center;
+    width: 100%;
+    padding: 10px;
 }
-
-
 
 .button {
     all: unset;
     cursor: pointer;
 }
 
+
 .buttonimage {
-    width: 100%;
+    width: 150px;
 }
 
 .bottom {
     margin: 0;
     padding: 0;
-    width: 40vw;
-    min-width: 400px;
-    height: 50vh;
+    width: 100%;
     background-color: #0A8465;
+    flex: 1;
+    overflow-y: auto;
 }
 
 .subheader {
@@ -74,7 +130,8 @@
     font-size: 25px;
 }
 
-.overlay {
+/* Separate overlay for barcode scanner to ensure it's on top */
+.scannerOverlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -84,5 +141,78 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    z-index: 1100;
+}
+
+.historyWrapper {
+    max-height: 50vh;
+    margin-top: 10px;
+}
+
+.bottom::-webkit-scrollbar {
+    width: 4px;
+}
+
+.bottom::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.bottom::-webkit-scrollbar-thumb {
+    background: #0DB58A;
+    border-radius: 2px;
+}
+
+.history {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.historyContainer {
+    max-height: 70vh;
+    overflow-y: auto;
+    margin: 0;
+    margin-left: 40px;
+    margin-right: 4%;
+    padding: 5px 10px;
+    margin-top: 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: #F8FFE5;
+    border-radius: 10px;
+    border: 2px solid #0A8465;
+}
+
+.historyProduct {
+    font-family: "Gabarito";
+    color: #0A8465;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 0px;
+}
+
+.historyBrand {
+    font-family: "Gabarito";
+    color: #0A8465;
+    font-weight: 600;
+    font-size: 10px;   
+    margin-top: 0px; 
+}
+
+
+.historyButton {
+    all: unset;
+    padding-right: 4%;
+    cursor: pointer;
+}
+
+.historyAdd {
+    width: 15px;
+}
+
+.addfood {
+    position: relative;
+    display: flex;
+    margin: 0 auto;
 }

@@ -1,0 +1,1 @@
+export const getApiKey = jest.fn(() => 'test-api-key');

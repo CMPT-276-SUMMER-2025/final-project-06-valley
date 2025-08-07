@@ -11,9 +11,9 @@
 }
 
 .navContainer {
-  max-width: 1200px;
+  max-width: 75rem;
   margin: 0 auto;
-  padding: 0 100px;
+  padding: 0 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -49,12 +49,8 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .navMenu {
-    display: none;
-  }
-  
   .navContainer {
-    padding: 0 15px;
+    padding: 0 1rem;
     height: 60px;
   }
   
@@ -65,7 +61,7 @@
 
 @media (max-width: 480px) {
   .navContainer {
-    padding: 0 10px;
+    padding: 0 1rem;
   }
   
   .logoLink {

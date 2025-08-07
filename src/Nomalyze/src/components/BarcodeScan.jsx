@@ -4,7 +4,7 @@ import styles from "../styles/BarcodeScan.module.css";
 import exitButton from "../assets/AddFoodMenu/exit.png";
 import AddFoodForm from './AddFoodForm';
 
-const BarcodeScan = forwardRef(({ onClose, mealPlanName }, ref) => {
+const BarcodeScan = forwardRef(({ onClose, mealPlanName, day, mealType }, ref) => {
     const barcodeReader = new BrowserMultiFormatReader();
     const [imageURL, setImageURL] = useState(null);
     const [barcode, setBarcode] = useState("");
@@ -35,8 +35,7 @@ const BarcodeScan = forwardRef(({ onClose, mealPlanName }, ref) => {
                 fetchProduct(scannedCode);
             })
             .catch((error) => {
-                console.error("Failed to decode barcode:", error);
-                setError("Cannot read barcode. Please try another image");
+                setError("Cannot read barcode! Please try another image");
             });
     };
 
@@ -53,7 +52,6 @@ const BarcodeScan = forwardRef(({ onClose, mealPlanName }, ref) => {
                 setError("Product not found");
             }
         } catch (error) {
-            console.error("API error:", error);
             setError("Failed to fetch product data");
         }
     };
@@ -69,7 +67,7 @@ const BarcodeScan = forwardRef(({ onClose, mealPlanName }, ref) => {
     return (
         <div>
             <input
-            data-testid="file-input"
+                data-testid="file-input"
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
@@ -96,6 +94,7 @@ const BarcodeScan = forwardRef(({ onClose, mealPlanName }, ref) => {
                         {error && <p className={styles.errorText}>{error}</p>}
 
                         {product && (
+                            <>
                             <div className={styles.productInfo}>
                                 <div>
                                     <h1 className={styles.productName}>{product.product_name}</h1>
@@ -109,13 +108,15 @@ const BarcodeScan = forwardRef(({ onClose, mealPlanName }, ref) => {
                                     <img src={product.image_front_url || product.image_thumb_url} alt={product.product_name} width="100"/> )}
                                 </div>
                             </div>
-                            
+
+                             <div className={styles.buttonContainer}>
+                                <button className={styles.addButton} onClick={() => setShowForm(product)}>Add to Meal Plan</button>
+                            </div>
+                            </>
                         )}
-                        <div className={styles.buttonContainer}>
-                            <button className={styles.addButton} onClick={() => setShowForm(product)}>Add to Meal Plan</button>
-                        </div>
+
                         {showForm && (
-                        <AddFoodForm foodItem={showForm} mealPlanName={mealPlanName} onAdded={() => setShowForm(null)} onClose={() => setShowForm(null)}/>
+                        <AddFoodForm foodItem={showForm} mealPlanName={mealPlanName} day={day} mealType={mealType} onAdded={() => setShowForm(null)} onClose={() => setShowForm(null)}/>
                         )}
                     </div>
 

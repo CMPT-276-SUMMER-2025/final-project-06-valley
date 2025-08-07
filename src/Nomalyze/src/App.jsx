@@ -1,18 +1,20 @@
-import { BrowserRouter, Routes, Route} from "react-router-dom"
-import YourMealPlans from "./pages/YourMealPlans"
-import MealPlanLanding from "./pages/MealPlanLanding"
-import MealPlanOverview from "./pages/MealPlanOverview"
+import { BrowserRouter, Routes, Route} from "react-router-dom";
+import About from './pages/About';
+import YourMealPlans from "./pages/YourMealPlans";
+import MealPlanLanding from "./pages/MealPlanLanding";
+import MealPlanOverview from "./pages/MealPlanOverview";
 import Home from './pages/Home';
-import Navbar from "./components/Navbar"
-import ChatBot from "./components/ChatBot"
-import About from './pages/About.jsx'
-import './App.css'
+import Navbar from "./components/Navbar";
+import ChatBot from "./components/ChatBot";
+import ScrollToTop from "./components/ScrollToTop";
+import './App.css';
 
 
 function App() {
   return (
     <div className="app-container">
       <BrowserRouter>
+        <ScrollToTop />
         <Navbar/>
         <Routes>
           <Route path="/" element={<Home/>}/>

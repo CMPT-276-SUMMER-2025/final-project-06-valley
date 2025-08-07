@@ -1,0 +1,163 @@
+.mealgenButton {
+    all: unset;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    text-decoration: none;
+    color: #F8FFE5;
+    font-family: 'Gabarito';
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.mealgenContainer {
+    width: 300px;
+    background-color:#0A8465;
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.plus {
+    width: 18px;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 3px;
+
+}
+
+.input {
+    all: unset;
+    background-color: #F8FFE5;
+    border-radius: 10px;
+    border: 2px solid ;
+    width: 300px;
+    height: 150px;
+    margin-bottom: 20px;
+    padding: 10px;
+    font-family: "Gabarito";
+    color:#0A8465;
+}
+
+.nameInput {
+    all: unset;
+    background-color: #F8FFE5;
+    margin-bottom: 20px;
+    font-family: 'Gabarito';
+    color: #0A8465;
+    border-radius: 10px;
+    border: 2px solid #0A8465;
+    width: 300px;
+    padding: 10px
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.2);
+    z-index: 1000;
+    animation: fadeIn 0.5s ease-out
+}
+
+
+.title {
+    margin: 0;
+    font-family: "Gabarito";
+    color:#F8FFE5;
+    text-align: center;
+    font-size: 25px;
+}
+
+.description {
+    margin: 50 0px;
+    font-family: "Gabarito";
+    color:#F8FFE5;
+    text-align: center;
+    font-size: 15px;
+}
+
+.popupContainer {
+    position: fixed;
+    z-index: 1000;
+    top: 50vh;
+    left:50vw;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #0DB58A;
+    padding: 25px;
+    border-radius: 10px;
+    animation: slideIn 0.3s ease-out;
+}
+
+.button2Container {
+    display: flex;
+    gap: 75px;
+}
+
+.button2 {
+    all: unset;
+    background-color: #0A8465;
+    border: 2px solid #F8FFE5;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 10px;
+    color: #F8FFE5;
+    font-family: "Gabarito";
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.duplicateContainer {
+    display: flex;
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #0A8465;
+    width: 400px;
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid #F8FFE5;
+    border-radius: 6px;
+    z-index: 1000;
+}
+
+.warn {
+    color:#F8FFE5;
+    font-size: 14px;
+    margin: 0;
+    font-family: "Gabarito";
+    text-align: center;
+}
+
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 1000px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        background-color: rgba(0,0,0,0);
+    }
+    to {
+        background-color: rgba(0,0,0,0.2);
+    }
+}

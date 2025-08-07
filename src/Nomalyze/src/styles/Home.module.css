@@ -7,11 +7,14 @@
 
 /* Hero Section */
 .hero {
+  background-color: #F8FFE5;
+  padding: 4rem 0; /* Remove horizontal padding, keep vertical */
+}
+
+.heroContent {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 4rem 8rem;
-  background-color: #F8FFE5;
 }
 
 .heroText {
@@ -75,7 +78,7 @@
 /* Meal Plans Section */
 .mealPlans {
   position: relative;
-  padding: 4rem 8rem;
+  padding: 4rem 0; /* Remove horizontal padding, keep vertical */
   background-color: #F8FFE5;
 }
 
@@ -97,18 +100,22 @@
   text-align: left;
 }
 
-/* features cards section */
-.cards {
+/* .cards{ 
   display: flex;
-  justify-content: center;  
-  gap: 2rem;                
-  margin-top: 2rem;
-}
-
-.cards2{
-  display: grid;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 100%;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 2rem;
   position: relative;
-  /* max-width: ; */
+ } */
+
+.cards {
+    /* padding-left: 20px; */
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    align-items: center;
 }
