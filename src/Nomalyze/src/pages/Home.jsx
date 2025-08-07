@@ -52,7 +52,7 @@ function Home(){
                 </p>
                 
 
-                <div className={styles.cards2}>
+                <div className={styles.cards}>
                     <InfoCard title="Create Meal Plan" desc="Design custom meal plans tailored to your fitness goals and dietary preferences. Whether you're bulking, cutting, or maintaining, get personalized nutrition recommendations that fit your lifestyle." image={createMealPlanCard} alt="three food containers stacked on top of each other"/>
 
                     <InfoCard title="Scan a Barcode" desc="Instantly access detailed nutritional information by scanning product barcodes with your camera. Make informed food choices on the go with comprehensive ingredient lists and macro breakdowns." image={scanBarcodeCard} alt="a shopping basket with groceries and a barcode on the top left"/>
