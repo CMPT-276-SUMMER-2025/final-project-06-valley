@@ -49,7 +49,10 @@ As we are using the free tier version of Render to deploy our site, it may take 
 
 
 ### Links to project website, reports and videos
-![Link to our milestone 1 video](https://www.youtube.com/watch?v=fINY45zbx0Q)
+[Link to our milestone 1 video](https://www.youtube.com/watch?v=fINY45zbx0Q)
+
+
+
 
 
 
