@@ -23,9 +23,11 @@ const MealPlanOverview = () => {
   const location = useLocation();
   const mealPlanName = location.state?.mealPlanName || name;
 
-
   return (
     <div className={styles.container}>
+      {/* Title of meal plan */}
+      <h1 className={styles.title}>{mealPlanName}</h1>
+      
       {/* Day Selector Bar */}
       <div className={styles.daySelector}>
         {daysOfWeek.map((day) => (

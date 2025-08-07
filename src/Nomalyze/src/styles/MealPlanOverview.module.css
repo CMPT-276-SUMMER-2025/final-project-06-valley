@@ -5,6 +5,20 @@
   font-family: 'Gabarito', sans-serif;
 }
 
+/* Meal plan title */
+.title {
+  margin: 0 0 1.5rem 0;
+  padding: 0;
+  color: #0DB58A;
+  font-family: "Gabarito", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: left;
+  max-width: 75rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* Day selector container - styled like the target image */
 .daySelector {
   display: flex;
@@ -17,15 +31,6 @@
   margin: 0 auto 1.25rem auto; 
   border-radius: 0.5rem;
   overflow: hidden;
-}
-.title {
-    margin: 0;
-    padding-left: 50px;
-    padding-top: 50px;
-    color: #F8FFE5;
-    font-family: "Gabarito";
-    font-size: 70px;
-    font-weight: 600;
 }
 
 .footer
@@ -197,6 +202,11 @@
   .chartWrapper {
     justify-content: center;
   }
+  
+  .title {
+    font-size: 2rem;
+    text-align: center;
+  }
 }
 
 @media (max-width: 48rem) {
@@ -224,6 +234,11 @@
   .customLegend {
     font-size: 0.8125rem;
     gap: 0.5rem;
+  }
+  
+  .title {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
   }
 }
 
