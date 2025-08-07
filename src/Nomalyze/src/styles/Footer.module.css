@@ -8,7 +8,8 @@
 
 hr
 {
-    width : 90%;
+    max-width: 75rem; /* Match unified container system */
+    width: 100%;
     margin: 0 auto;
     padding: 0;
 }
@@ -87,11 +88,13 @@ a
 
 #footerContent
 {
-    width : 85%;
+    max-width: 75rem; /* Match unified container system */
+    width: 100%;
     display : flex;
     justify-content: space-between;
     margin : 20px auto;
     margin-bottom: 0;
+    padding: 0 2rem; /* Match page-container padding */
 }
 
 .popupBox
@@ -153,16 +156,16 @@ a
     background-color: #0A8465;
 }
 
-@media only screen and (max-width : 850px)
+@media only screen and (max-width : 768px)
 {
     #footerContent
     {
-        max-width: 1500px;
+        max-width: 75rem;
         display : flex;
         flex-direction: column;
-        width : 60%;
+        width : 100%;
         margin : 20px auto;
-        padding : 0 50px;
+        padding : 0 1rem; /* Match responsive padding */
         margin-bottom: 0;
         align-items: center;
         justify-content: center;

@@ -21,45 +21,52 @@ function Home(){
         <div className={styles.app}>
             {/* Hero section */}
             <section className={styles.hero}>
-                <div className={styles.heroText}>
-                    <h1>nomalyze</h1>
-                    <p>Nomalyze is your nutrition companion for simplified meal planning and health tracking. Create personalized meal plans, scan barcodes to analyze food products, and track your macronutrients to achieve your fitness goals.</p>
-                    <div className={styles.buttons}>
-                        {/* Place get started and learn more buttons here later */}
+                <div className="page-container">
+                    <div className={styles.heroContent}>
+                        <div className={styles.heroText}>
+                            <h1>nomalyze</h1>
+                            <p>Nomalyze is your nutrition companion for simplified meal planning and health tracking. Create personalized meal plans, scan barcodes to analyze food products, and track your macronutrients to achieve your fitness goals.</p>
+                            <div className={styles.buttons}>
+                                {/* Place get started and learn more buttons here later */}
+                            </div>
+                        </div>
+                        <div className={styles.heroImg}>
+                            <img src={heroGuy} alt="Man lifting weights with dumbbells in hand and a barbell on the ground"/>
+                        </div>
                     </div>
-                </div>
-                <div className={styles.heroImg}>
-                    <img src={heroGuy} alt="Man lifting weights with dumbbells in hand and a barbell on the ground"/>
                 </div>
             </section>
 
             {/* Banner section */}
             <section className={styles.banner}>
-                <p>Did you know? The average person makes over 200 food-related decisions every day! With Nomalyze, we help make those choices easier and healthier by providing instant nutrition insights at your fingertips.</p>
-                <div className={styles.logoInline}>
-                    <img src={whiteLogo} alt="white Nomalyze logo" />
+                <div className="page-container">
+                    <p>Did you know? The average person makes over 200 food-related decisions every day! With Nomalyze, we help make those choices easier and healthier by providing instant nutrition insights at your fingertips.</p>
+                    <div className={styles.logoInline}>
+                        <img src={whiteLogo} alt="white Nomalyze logo" />
+                    </div>
                 </div>
             </section>
 
             {/* Meal plans section */}
             <section className={styles.mealPlans}>
-                <div className={styles.mealPlansHeader}>
-                    <h2>Meal Plans</h2>
-                    <Button text="Create a Meal Plan" bvariant="green" tvariant="textStyle1" arrow={true} onClick={handleCreateMealPlan}/>
+                <div className="page-container">
+                    <div className={styles.mealPlansHeader}>
+                        <h2>Meal Plans</h2>
+                        <Button text="Create a Meal Plan" bvariant="green" tvariant="textStyle1" arrow={true} onClick={handleCreateMealPlan}/>
+                    </div>
+                    <p className={styles.mealPlansDesc}>
+                    Take control of your nutrition with Nomalyze's three powerful features. Create personalized meal plans tailored to your goals. Instantly scan barcodes for detailed nutritional information. Track your daily macros with easy-to-read charts.
+                    </p>
+                    
+
+                    <div className={styles.cards}>
+                        <InfoCard title="Create Meal Plan" desc="Design custom meal plans tailored to your fitness goals and dietary preferences. Whether you're an expert or beginner, get personalized nutrition advice that fit your lifestyle." image={createMealPlanCard} alt="three food containers stacked on top of each other"/>
+
+                        <InfoCard title="Scan a Barcode" desc="Instantly access detailed nutritional information by importing a picture of a barcode. Make informed food choices with comprehensive macro breakdowns." image={scanBarcodeCard} alt="a shopping basket with groceries and a barcode on the top left"/>
+
+                        <InfoCard title="View Your Macros" desc="Track your daily macro intake with intuitive charts and visualizations. Monitor your progress and stay on target with your nutrition goals through clear, direct data." image={viewMacroCard} alt="A woman eating salad with a pie chart behind her"/>
+                    </div>
                 </div>
-                <p className={styles.mealPlansDesc}>
-                Take control of your nutrition with Nomalyze's three powerful features. Create personalized meal plans tailored to your goals. Instantly scan barcodes for detailed nutritional information. Track your daily macros with easy-to-read charts.
-                </p>
-                
-
-                <div className={styles.cards}>
-                    <InfoCard title="Create Meal Plan" desc="Design custom meal plans tailored to your fitness goals and dietary preferences. Whether you're an expert or beginner, get personalized nutrition advice that fit your lifestyle." image={createMealPlanCard} alt="three food containers stacked on top of each other"/>
-
-                    <InfoCard title="Scan a Barcode" desc="Instantly access detailed nutritional information by importing a picture of a barcode. Make informed food choices with comprehensive macro breakdowns." image={scanBarcodeCard} alt="a shopping basket with groceries and a barcode on the top left"/>
-
-                    <InfoCard title="View Your Macros" desc="Track your daily macro intake with intuitive charts and visualizations. Monitor your progress and stay on target with your nutrition goals through clear, direct data." image={viewMacroCard} alt="A woman eating salad with a pie chart behind her"/>
-                </div>
-
             </section>
             <Footer beigeBG={true}/>
         </div>

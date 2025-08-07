@@ -1,3 +1,13 @@
+.pageWrapper {
+    min-height: calc(100vh - 80px); /* Full height minus navbar */
+    display: flex;
+    flex-direction: column;
+}
+
+.pageWrapper :global(.page-container) {
+    flex: 1; /* Take up available space */
+}
+
 .wrapper {
     display: flex;
     position: relative;
@@ -16,11 +26,11 @@
     font-family: 'Gabarito';
     font-weight: 600;
     font-size: 70px;
-    padding-left: 20px;
+    /* padding-left: 20px; */
 }
 
 .container {
-    padding-left: 20px;
+    /* padding-left: 20px; */
     display: flex;
     gap: 20px;
     flex-wrap: wrap;

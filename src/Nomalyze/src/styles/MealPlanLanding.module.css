@@ -3,12 +3,6 @@ body {
 
 }
 
-.wrapper {
-    width: 900px;
-    max-width: 100%;
-    margin: 0 auto;
-}
-
 .title {
     color: #0DB58A;
     font-family: 'Gabarito';
@@ -16,8 +10,17 @@ body {
     font-size: 70px;
 }
 
-.biocontainer {
-    width: 90%;
+@media (max-width: 768px) {
+    .title {
+        font-size: 50px; /* Smaller title on tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 40px; /* Even smaller on mobile */
+        text-align: center;
+    }
 }
 
 .bio {
@@ -51,6 +54,20 @@ body {
 
 .image {
     width: 440px;
+    max-width: 100%; /* Make responsive */
+    height: auto; /* Maintain aspect ratio */
+}
+
+@media (max-width: 768px) {
+    .image {
+        width: 300px; /* Smaller on mobile */
+    }
+}
+
+@media (max-width: 480px) {
+    .image {
+        width: 280px; /* Even smaller on very small screens */
+    }
 }
 
 .footer
