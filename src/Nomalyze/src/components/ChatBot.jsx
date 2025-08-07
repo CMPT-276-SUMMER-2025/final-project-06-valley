@@ -22,6 +22,7 @@ const ChatBot = () => {
     const [savedScrollPosition, setSavedScrollPosition] = useState(0);
     const messagesEndRef = useRef(null);
     const messagesContainerRef = useRef(null);
+    const inputRef = useRef(null);
 
     // Initialize Gemini AI
     const apiKey = getApiKey();
@@ -80,6 +81,8 @@ const ChatBot = () => {
                 } else {
                     scrollToBottom();
                 }
+                // Focus the input field when chat opens
+                inputRef.current?.focus();
             }, 100);
         }
     }, [isOpen, savedScrollPosition]);
@@ -111,6 +114,11 @@ const ChatBot = () => {
         const currentInput = inputMessage; // Store the input before clearing it
         setInputMessage('');
         setIsLoading(true);
+
+        // Refocus the input field after a short delay
+        setTimeout(() => {
+            inputRef.current?.focus();
+        }, 100);
 
         try {
             // Create a context-aware prompt
@@ -174,6 +182,11 @@ const ChatBot = () => {
         }
         
         setIsLoading(false);
+        
+        // Refocus the input field after response is received
+        setTimeout(() => {
+            inputRef.current?.focus();
+        }, 100);
     };
 
     const handleKeyDown = (e) => {
@@ -331,6 +344,7 @@ const ChatBot = () => {
             {/* Input Container */}
             <div className={styles.inputContainer}>
                 <input
+                ref={inputRef}
                 type="text"
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
