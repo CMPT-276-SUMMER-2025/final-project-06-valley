@@ -17,7 +17,8 @@
     color:#0DB58A;                   /* Brand green text color */
     font-family: "Gabarito";         /* Brand typography */
     font-size: 25px;                 /* Large font size for visibility */
-    margin: 0;                       /* No external margins */
+    margin: 0 0 20px 0;                       /* No external margins */
+    width : 100%;                   /* Give a seperate line to empty meal plan message */
 }
 
 /* Page title styling */
