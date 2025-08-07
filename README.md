@@ -49,6 +49,8 @@ As we are using the free tier version of Render to deploy our site, it may take 
 
 
 ### Links to project website, reports and videos
+[Link to our project website](https://nomalyze.onrender.com/)
+
 [Link to our milestone 0 report](docs/M0_Proposal_Report_Group6_Valley.pdf)
 
 [Link to our milestone 1 report](docs/M1_Planning_Report_Group6_Valley.pdf)
@@ -58,6 +60,7 @@ As we are using the free tier version of Render to deploy our site, it may take 
 [Link to our milestone 1.5 report](docs/M1.5_Progress_Report_Group6_Valley.pdf)
 
 [Link to our peer testing tasks](docs/Peer-Testing-Group6-Valleys.pdf)
+
 
 
 
