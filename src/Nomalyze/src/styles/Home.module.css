@@ -97,17 +97,11 @@
   text-align: left;
 }
 
-/* features cards section */
-.cards {
+.cards{
   display: flex;
-  justify-content: center;  
-  gap: 2rem;                
-  margin-top: 2rem;
-}
-
-.cards2{
-  display: grid;
+  flex-wrap: wrap;
+  justify-content: space-between;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 2rem;
+  gap: 1rem;
   position: relative;
 }
