@@ -8,7 +8,7 @@
 /* Main card container with fixed dimensions and overflow control */
 .container{
     position: relative;
-    width: 24rem;
+    width: 20rem;
     height: 500px;
     overflow: hidden;
     border-radius: 12px;
