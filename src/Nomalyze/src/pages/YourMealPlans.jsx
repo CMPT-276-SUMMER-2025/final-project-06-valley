@@ -79,7 +79,7 @@ export default function YourMealPlans() {
         <div className={styles.container}>
             {mealPlans.length === 0 ? (
                 <p className={styles.p}>
-                Nothing here so far! Create a new meal plan
+                    Nothing here so far! Create a new meal plan
                 </p>
             ) : (
                 mealPlans
