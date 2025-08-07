@@ -14,23 +14,27 @@ export default function AboutPage()
     return(
         <div id={styles.About}>
             <div id={styles.About1}>
-                <h1 id={styles.aboutTitle}>About Nomalyze</h1>
-                <h2 id={styles.members}>Team Members</h2>
-                <div id={styles.memberList}>
-                    <Member image={david} name="David Xia" position="Project Manager"></Member>
-                    <Member image={nick} name="Nicholas Cho" position="QA Tester"></Member>
-                    <Member image={rio} name="Rio Maruyama" position="Functionality Programmer"></Member>
-                    <Member image={mohid} name="Mohid Rashid" position="Graphic Designer"></Member>
+                <div className="page-container">
+                    <h1 id={styles.aboutTitle}>About Nomalyze</h1>
+                    <h2 id={styles.members}>Team Members</h2>
+                    <div id={styles.memberList}>
+                        <Member image={david} name="David Xia" position="Project Manager"></Member>
+                        <Member image={nick} name="Nicholas Cho" position="QA Tester"></Member>
+                        <Member image={rio} name="Rio Maruyama" position="Functionality Programmer"></Member>
+                        <Member image={mohid} name="Mohid Rashid" position="Graphic Designer"></Member>
+                    </div>
                 </div>
             </div>
 
             <div id={styles.About2}>
-                <div id={styles.About2Content}>
-                    <div>
-                        <h2>Why did we make this application?</h2>
-                        <p>Our project started with a simple question: <div>How can technology be used to improve how people take care of their diet?</div> <br></br> {Why}</p>
+                <div className="page-container">
+                    <div id={styles.About2Content}>
+                        <div>
+                            <h2>Why did we make this application?</h2>
+                            <p>Our project started with a simple question: <div>How can technology be used to improve how people take care of their diet?</div> <br></br> {Why}</p>
+                        </div>
+                        <img src={people} alt="Two people talking to each other with speech bubbles that have question marks in them. They seem confused"></img>
                     </div>
-                    <img src={people} alt="Two people talking to each other with speech bubbles that have question marks in them. They seem confused"></img>
                 </div>
             </div>
 

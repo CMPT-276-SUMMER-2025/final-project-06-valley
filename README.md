@@ -48,6 +48,27 @@ Because our app uses localStoage to store data, you may run out of space if you 
 As we are using the free tier version of Render to deploy our site, it may take a couple minutes for the site to build. 
 
 
+### Links to project website, reports and videos
+[Link to our milestone 0 report](docs/M0_Proposal_Report_Group6_Valley.pdf)
+
+[Link to our milestone 1 report](docs/M1_Planning_Report_Group6_Valley.pdf)
+
+[Link to our milestone 1 video](https://www.youtube.com/watch?v=fINY45zbx0Q)
+
+[Link to our milestone 1.5 report](docs/M1.5_Progress_Report_Group6_Valley.pdf)
+
+[Link to our peer testing tasks](docs/Peer-Testing-Group6-Valleys.pdf)
+
+
+
+
+
+
+
+
+
+
+
 
 
 

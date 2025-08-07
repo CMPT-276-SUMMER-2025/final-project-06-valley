@@ -73,73 +73,75 @@ export default function YourMealPlans() {
 
 
   return (
-    <div>
-        <h1 className={styles.title}>Your Meal Plans</h1>
+    <div className={styles.pageWrapper}>
+        <div className="page-container">
+            <h1 className={styles.title}>Your Meal Plans</h1>
 
-        <div className={styles.container}>
-            {mealPlans.length === 0 ? (
-                <p className={styles.p}>
-                Nothing here so far! Create a new meal plan
-                </p>
-            ) : (
-                mealPlans
-                .filter((plan) => plan && plan.name)
-                .map((plan, index) => (
-                    <div key={plan.name} className={styles.wrapper}>
-                        <div className={styles.mealplancontainer}>
-                            <Link state={{mealPlanName: plan.name}} className={styles.mealplan} key={index} to={`/meal-plan/${encodeURIComponent(plan.name)}`}>
-                                <span className={styles.text}>{plan.name}</span>
-                            </Link>
+            <div className={styles.container}>
+                {mealPlans.length === 0 ? (
+                    <p className={styles.p}>
+                    Nothing here so far! Create a new meal plan
+                    </p>
+                ) : (
+                    mealPlans
+                    .filter((plan) => plan && plan.name)
+                    .map((plan, index) => (
+                        <div key={plan.name} className={styles.wrapper}>
+                            <div className={styles.mealplancontainer}>
+                                <Link state={{mealPlanName: plan.name}} className={styles.mealplan} key={index} to={`/meal-plan/${encodeURIComponent(plan.name)}`}>
+                                    <span className={styles.text}>{plan.name}</span>
+                                </Link>
 
-                            <div className={styles.dropdown}>
-                                <button className={styles.dotsButton} onClick={() => setShowOptions(showOptions === plan.name ? null : plan.name)}>
-                                    <img className={styles.dots} src={dots} alt="3 dots"/>
-                                </button>
+                                <div className={styles.dropdown}>
+                                    <button className={styles.dotsButton} onClick={() => setShowOptions(showOptions === plan.name ? null : plan.name)}>
+                                        <img className={styles.dots} src={dots} alt="3 dots"/>
+                                    </button>
+                                </div>
                             </div>
-                        </div>
-                        
-                        {showOptions === plan.name && (
-                            <div key={plan.name} className={styles.options}>
-                                <Rename className={styles.optionButton} name={plan.name} onRenameComplete={onRenameComplete} onCancel={() => setShowOptions(null)}/>
-                                <button className={styles.optionButton}>
-                                    <div className={styles.deleteButton} onClick={() => {setWarn(plan.name); setShowOptions(null)}}>
-                                        <span>Delete Meal Plan</span>
-                                        <img className={styles.trash} src={trash} alt="trash button"/>
-                                    </div>
-                                </button>
-                            </div>
-                        )}
-
-                    </div>
-                
-            ))
                             
-            )}
+                            {showOptions === plan.name && (
+                                <div key={plan.name} className={styles.options}>
+                                    <Rename className={styles.optionButton} name={plan.name} onRenameComplete={onRenameComplete} onCancel={() => setShowOptions(null)}/>
+                                    <button className={styles.optionButton}>
+                                        <div className={styles.deleteButton} onClick={() => {setWarn(plan.name); setShowOptions(null)}}>
+                                            <span>Delete Meal Plan</span>
+                                            <img className={styles.trash} src={trash} alt="trash button"/>
+                                        </div>
+                                    </button>
+                                </div>
+                            )}
 
-            {warn && (
-                <>
-                    <div className={styles.overlay}></div>
-                    <div className={styles.warnWrapper}>
-                        <h1 className={styles.warn}>Are you sure you want delete {warn} ?</h1>
-                        <div className={styles.warnButtonContainer}>
-                            <Button text="Yes" bvariant="darkGreen" className={styles.warnButton} onClick={() => onDelete(warn)}/>
-                            <Button text="No" bvariant="darkGreen" className={styles.warnButton} onClick={() => {setWarn(null); setShowOptions(null)}}/>
                         </div>
-                    </div>
-                </>
-            
-            )}
-                
-            <div className={styles.createplancontainer}>
-                <button className={styles.createplan} type="button" onClick={() => setShow(true)}> 
-                    <span>Create a Meal Plan</span> 
-                    <img className={styles.plus} src={plusSign} alt="plus sign"></img>
-                </button>
-                <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/meal-plan/${encodeURIComponent(name)}`);}}/>    
-            </div>
+                    
+                ))
+                                
+                )}
 
-            <div className={styles.MealGeneratorContainer}>
-                <MealGenerator />
+                {warn && (
+                    <>
+                        <div className={styles.overlay}></div>
+                        <div className={styles.warnWrapper}>
+                            <h1 className={styles.warn}>Are you sure you want delete {warn} ?</h1>
+                            <div className={styles.warnButtonContainer}>
+                                <Button text="Yes" bvariant="darkGreen" className={styles.warnButton} onClick={() => onDelete(warn)}/>
+                                <Button text="No" bvariant="darkGreen" className={styles.warnButton} onClick={() => {setWarn(null); setShowOptions(null)}}/>
+                            </div>
+                        </div>
+                    </>
+                
+                )}
+                    
+                <div className={styles.createplancontainer}>
+                    <button className={styles.createplan} type="button" onClick={() => setShow(true)}> 
+                        <span>Create a Meal Plan</span> 
+                        <img className={styles.plus} src={plusSign} alt="plus sign"></img>
+                    </button>
+                    <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/meal-plan/${encodeURIComponent(name)}`);}}/>    
+                </div>
+
+                <div className={styles.MealGeneratorContainer}>
+                    <MealGenerator />
+                </div>
             </div>
         </div>
         
