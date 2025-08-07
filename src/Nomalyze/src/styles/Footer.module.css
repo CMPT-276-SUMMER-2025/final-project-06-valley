@@ -8,20 +8,21 @@
 /* Main footer container */
 .footer
 {
-    width : 100%;
-    font-family: Gabarito;
-    margin : 0px;
-    font-size : 1.1rem;
+    width : 100%;                    /* Full viewport width */
+    font-family: Gabarito;           /* Brand typography */
+    margin : 0px;                    /* Remove default margins */
+    font-size : 1.1rem;              /* Slightly larger base font */
 }
 
+/* Horizontal divider line */
 hr
 {
-    max-width: 75rem; /* Match unified container system */
-    width: 100%;
-    margin: 0 auto;
-    padding: 0;
+    width : 90%;                     /* 90% width for visual breathing room */
+    margin: 0 auto;                  /* Center the divider */
+    padding: 0;                      /* No padding */
 }
 
+/* Button reset styling for footer buttons */
 button
 {
     background-color: transparent;    /* Transparent background */
@@ -105,15 +106,14 @@ a
 /* Main footer content layout */
 #footerContent
 {
-    max-width: 75rem; /* Match unified container system */
-    width: 100%;
-    display : flex;
-    justify-content: space-between;
-    margin : 20px auto;
-    margin-bottom: 0;
-    padding: 0 2rem; /* Match page-container padding */
+    width : 85%;                     /* 85% of container width */
+    display : flex;                  /* Horizontal layout */
+    justify-content: space-between;  /* Space between sections */
+    margin : 20px auto;              /* Center with vertical spacing */
+    margin-bottom: 0;                /* No bottom margin */
 }
 
+/* Modal popup container */
 .popupBox
 {
     position : fixed;                /* Fixed positioning for modal */
@@ -177,19 +177,19 @@ a
     background-color: #0A8465;       /* Even darker green on hover */
 }
 
-@media only screen and (max-width : 768px)
+/* Responsive layout for smaller screens */
+@media only screen and (max-width : 1000px)
 {
     #footerContent
     {
-        max-width: 75rem;
-        display : flex;
-        flex-direction: column;
-        width : 100%;
-        margin : 20px auto;
-        padding : 0 1rem; /* Match responsive padding */
-        margin-bottom: 0;
-        align-items: center;
-        justify-content: center;
+        max-width: 1500px;            /* Maximum width constraint */
+        display : flex;               /* Maintain flexbox */
+        flex-direction: column;       /* Stack sections vertically */
+        width : 60%;                  /* Narrower width for mobile */
+        margin : 20px auto;           /* Center with spacing */
+        padding : 0 50px;             /* Horizontal padding */
+        margin-bottom: 0;             /* No bottom margin */
+        align-items: center;          /* Center items horizontally */
+        justify-content: center;      /* Center content */
     }
-    
 }

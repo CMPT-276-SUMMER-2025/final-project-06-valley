@@ -9,7 +9,7 @@ import Button from "../components/Button";
 import Rename from "../components/RenameMealPlan";
 import Footer from '../components/Footer.jsx';
 import MealGenerator from "../components/MealGenerator";
-import MealPlanOverview from "./MealPlanOverview.jsx";
+
 
 /**
  * YourMealPlans Component
