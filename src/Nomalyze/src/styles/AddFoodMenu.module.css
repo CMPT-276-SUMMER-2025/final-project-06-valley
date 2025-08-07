@@ -1,218 +1,244 @@
-/* Overlay that covers the entire screen */
+/* AddFoodMenu Component Styles
+ * 
+ * Sliding sidebar menu for food addition functionality
+ * Features overlay background, slide-in animation, and scrollable content areas
+ * Uses z-index layering for proper modal behavior
+ */
+
+/* Full-screen overlay that dims background content */
 .overlay {
-    position: fixed;
+    position: fixed;                    /* Cover entire viewport */
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+    width: 100vw;                      /* Full viewport width */
+    height: 100vh;                     /* Full viewport height */
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent dark overlay */
+    z-index: 1000;                     /* High z-index for modal behavior */
+    opacity: 0;                        /* Hidden by default */
+    visibility: hidden;                /* Not interactive when hidden */
+    transition: opacity 0.3s ease, visibility 0.3s ease; /* Smooth fade transition */
 }
 
+/* Overlay visible state */
 .overlayOpen {
-    opacity: 1;
-    visibility: visible;
+    opacity: 1;                        /* Fully visible */
+    visibility: visible;               /* Interactive */
 }
 
-/* Menu container that slides in from the left */
+/* Sliding menu container from left side */
 .menuContainer {
-    position: fixed;
-    display: flex;
-    flex-direction: column;
-    top: 0;
-    left: 0;
-    width: 400px;
-    height: 100vh;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
-    overflow-y: auto;
-    box-sizing: border-box;
-    overflow-x: hidden;
+    position: fixed;                   /* Fixed positioning for slide behavior */
+    display: flex;                     /* Flexbox for vertical layout */
+    flex-direction: column;            /* Stack sections vertically */
+    top: 0;                           /* Start from top of viewport */
+    left: 0;                          /* Align to left edge */
+    width: 400px;                     /* Fixed width sidebar */
+    height: 100vh;                    /* Full viewport height */
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3); /* Right shadow for depth */
+    overflow-y: auto;                 /* Vertical scrolling when needed */
+    box-sizing: border-box;           /* Include padding in width calculation */
+    overflow-x: hidden;               /* Prevent horizontal scrolling */
 }
 
-
+/* Custom scrollbar styling for main menu container */
 .menuContainer::-webkit-scrollbar {
-    width: 4px;
+    width: 4px;                       /* Thin scrollbar */
 }
 
 .menuContainer::-webkit-scrollbar-track {
-    background: transparent;
+    background: transparent;           /* Invisible track */
 }
 
 .menuContainer::-webkit-scrollbar-thumb {
-    background: rgba(10, 132, 101, 0.5);
-    border-radius: 2px;
+    background: rgba(10, 132, 101, 0.5); /* Semi-transparent brand color */
+    border-radius: 2px;               /* Rounded scrollbar thumb */
 }
 
+/* Menu slide-in animation state */
 .menuOpen {
-    transform: translateX(0);
+    transform: translateX(0);          /* Slide in from left */
 }
 
+/* Top section: Header and main controls */
 .top {
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex-shrink: 0;                   /* Prevent shrinking */
+    display: flex;                    /* Flexbox layout */
+    flex-direction: column;           /* Stack elements vertically */
+    justify-content: center;          /* Center content */
     margin: 0;
     padding: 0;
-    width: 100%;
-    background-color: #0DB58A;
+    width: 100%;                      /* Full container width */
+    background-color: #0DB58A;        /* Brand green background */
 }
 
+/* Header row with title and close button */
 .topRow {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 50px;
-    margin-right: 4.5%;
+    display: flex;                    /* Horizontal layout */
+    justify-content: space-between;   /* Space between title and close button */
+    align-items: center;              /* Vertical center alignment */
+    padding-top: 50px;                /* Top spacing */
+    margin-right: 4.5%;               /* Right margin for close button */
 }
 
+/* Close button styling with hover effect */
 .exit {
-    all: unset;
-    cursor: pointer;
-    padding: 5px;
-    border-radius: 50%;
-    transition: background-color 0.2s ease;
+    all: unset;                       /* Remove default button styles */
+    cursor: pointer;                  /* Indicate interactive element */
+    padding: 5px;                     /* Touch-friendly padding */
+    border-radius: 50%;               /* Circular button */
+    transition: background-color 0.2s ease; /* Smooth hover transition */
 }
 
 .exit:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.1); /* Subtle hover effect */
 }
 
+/* Close button icon sizing */
 .exitImage {
-    width: 20px;
+    width: 20px;                      /* Appropriately sized icon */
 }
 
+/* Main header text styling */
 .header {
-    margin: 0;
-    padding-left: 40px;
-    font-family: "Gabarito";
-    color: #F8FFE5;
-    font-weight: 600;
+    margin: 0;                        /* Remove default margins */
+    padding-left: 40px;               /* Left padding for alignment */
+    font-family: "Gabarito";          /* Brand typography */
+    color: #F8FFE5;                   /* Light text on dark background */
+    font-weight: 600;                 /* Semi-bold emphasis */
 }
 
+/* Container for barcode scan button */
 .buttonimageContainer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 10px;
+    display: flex;                    /* Flexbox for centering */
+    align-items: center;              /* Vertical centering */
+    justify-content: center;          /* Horizontal centering */
+    width: 100%;                      /* Full width */
+    padding: 10px;                    /* Internal spacing */
 }
 
+/* Barcode scan button reset */
 .button {
-    all: unset;
-    cursor: pointer;
+    all: unset;                       /* Remove default button styles */
+    cursor: pointer;                  /* Indicate interactive element */
 }
 
-
+/* Barcode button image sizing */
 .buttonimage {
-    width: 150px;
+    width: 150px;                     /* Medium-sized interactive button */
 }
 
+/* Bottom section: History and scrollable content */
 .bottom {
     margin: 0;
     padding: 0;
-    width: 100%;
-    background-color: #0A8465;
-    flex: 1;
-    overflow-y: auto;
+    width: 100%;                      /* Full width */
+    background-color: #0A8465;        /* Darker green background */
+    flex: 1;                          /* Take remaining space */
+    overflow-y: auto;                 /* Scrollable content */
 }
 
+/* History section header */
 .subheader {
-    margin: 0;
-    padding-left: 40px;
-    padding-top: 25px;
-    font-family: "Gabarito";
-    color: #F8FFE5;
-    font-weight: 600;
-    font-size: 25px;
+    margin: 0;                        /* Remove default margins */
+    padding-left: 40px;               /* Left alignment padding */
+    padding-top: 25px;                /* Top spacing */
+    font-family: "Gabarito";          /* Brand typography */
+    color: #F8FFE5;                   /* Light text */
+    font-weight: 600;                 /* Semi-bold */
+    font-size: 25px;                  /* Large header size */
 }
 
-/* Separate overlay for barcode scanner to ensure it's on top */
+/* Higher z-index overlay for scanner modal */
 .scannerOverlay {
-    position: fixed;
+    position: fixed;                  /* Cover entire viewport */
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: rgba(0, 0, 0, 0.4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1100;
+    background-color: rgba(0, 0, 0, 0.4); /* Darker overlay for scanner */
+    display: flex;                    /* Flexbox for centering */
+    align-items: center;              /* Vertical centering */
+    justify-content: center;          /* Horizontal centering */
+    z-index: 1100;                    /* Higher than main overlay */
 }
 
+/* History wrapper with limited height */
 .historyWrapper {
-    max-height: 50vh;
-    margin-top: 10px;
+    max-height: 50vh;                 /* Limit height to half viewport */
+    margin-top: 10px;                 /* Top spacing */
 }
 
+/* Custom scrollbar for bottom section */
 .bottom::-webkit-scrollbar {
-    width: 4px;
+    width: 4px;                       /* Thin scrollbar */
 }
 
 .bottom::-webkit-scrollbar-track {
-    background: transparent;
+    background: transparent;           /* Invisible track */
 }
 
 .bottom::-webkit-scrollbar-thumb {
-    background: #0DB58A;
-    border-radius: 2px;
+    background: #0DB58A;              /* Brand color thumb */
+    border-radius: 2px;               /* Rounded edges */
 }
 
+/* History item content container */
 .history {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
+    display: flex;                    /* Flexbox layout */
+    flex-direction: column;           /* Stack content vertically */
+    margin: 0;                        /* Remove default margins */
 }
 
+/* Individual history item container */
 .historyContainer {
-    max-height: 70vh;
-    overflow-y: auto;
+    max-height: 70vh;                 /* Limit maximum height */
+    overflow-y: auto;                 /* Scroll if content overflows */
     margin: 0;
-    margin-left: 40px;
-    margin-right: 4%;
-    padding: 5px 10px;
-    margin-top: 15px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    background-color: #F8FFE5;
-    border-radius: 10px;
-    border: 2px solid #0A8465;
+    margin-left: 40px;                /* Left alignment */
+    margin-right: 4%;                 /* Right spacing */
+    padding: 5px 10px;                /* Internal padding */
+    margin-top: 15px;                 /* Top spacing between items */
+    display: flex;                    /* Horizontal layout */
+    flex-direction: row;              /* Side-by-side content */
+    justify-content: space-between;   /* Space between content and button */
+    background-color: #F8FFE5;        /* Light background for contrast */
+    border-radius: 10px;              /* Rounded corners */
+    border: 2px solid #0A8465;        /* Dark green border */
 }
 
+/* History item product name styling */
 .historyProduct {
-    font-family: "Gabarito";
-    color: #0A8465;
-    font-weight: 600;
-    font-size: 15px;
-    margin-bottom: 0px;
+    font-family: "Gabarito";          /* Brand typography */
+    color: #0A8465;                   /* Dark green text */
+    font-weight: 600;                 /* Semi-bold */
+    font-size: 15px;                  /* Medium text size */
+    margin-bottom: 0px;               /* No bottom margin */
 }
 
+/* History item brand name styling */
 .historyBrand {
-    font-family: "Gabarito";
-    color: #0A8465;
-    font-weight: 600;
-    font-size: 10px;   
-    margin-top: 0px; 
+    font-family: "Gabarito";          /* Brand typography */
+    color: #0A8465;                   /* Dark green text */
+    font-weight: 600;                 /* Semi-bold */
+    font-size: 10px;                  /* Smaller text for secondary info */
+    margin-top: 0px;                  /* No top margin */
 }
 
-
+/* History item add button */
 .historyButton {
-    all: unset;
-    padding-right: 4%;
-    cursor: pointer;
+    all: unset;                       /* Remove default button styles */
+    padding-right: 4%;                /* Right padding for spacing */
+    cursor: pointer;                  /* Indicate interactive element */
 }
 
+/* History add button icon */
 .historyAdd {
-    width: 15px;
+    width: 15px;                      /* Small icon size */
 }
 
+/* Add food form positioning within menu */
 .addfood {
-    position: relative;
-    display: flex;
-    margin: 0 auto;
+    position: relative;               /* Relative positioning context */
+    display: flex;                    /* Flexbox layout */
+    margin: 0 auto;                   /* Center horizontally */
 }

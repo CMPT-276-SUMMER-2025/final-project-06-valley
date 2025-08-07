@@ -1,151 +1,186 @@
+/* About Page Styles
+ * 
+ * Responsive CSS module for the About page component
+ * Features team member displays and project motivation section
+ * Uses mobile-first responsive design with breakpoint-specific layouts
+ */
+
+/* Main container reset and base styles */
 #About
 {
     margin : 0;
     padding : 0;
 }
 
+/* Global body styling for consistent typography */
 body
 {
-    font-size: 100%;
-    margin: 0;
+    font-size: 100%;  /* Relative font sizing for accessibility */
+    margin: 0;        /* Remove default browser margins */
 }
 
+/* Top section: Team information area with light background */
 #About1
 {
-    background-color: #F8FFE5;
-    width : 100%;
-    font-family : Gabarito;
-    padding : 70px 0px 120px 0px;
+    background-color: #F8FFE5;  /* Light cream background */
+    width : 100%;               /* Full viewport width */
+    font-family : Gabarito;     /* Custom brand font */
+    padding : 70px 0px 120px 0px; /* Generous vertical padding for breathing room */
 }
 
+/* Hidden image by default - will be shown on larger screens */
 #About2 img
 {
     display : none;
 }
 
+/* Desktop Layout: 1200px and above
+ * Provides optimal spacing for large screens */
 @media only screen and (min-width : 1200px) {
 
+    /* Team member grid layout for desktop */
     #memberList
     {
-        display : flex;
-        justify-content: space-between;
-        margin-top: 60px;
+        display : flex;              /* Horizontal layout */
+        justify-content: space-between; /* Even distribution of team members */
+        margin-left: 15%;           /* Consistent left margin */
+        margin-top: 60px;           /* Space from header */
+        margin-right: 15%;          /* Consistent right margin */
     }
 
+    /* Main page title styling */
     #aboutTitle
     {
-        color : #0DB58A;
-        font-weight: bolder;
-        font-size: 3.125rem;
-        margin-bottom : 30px;
+        color : #0DB58A;            /* Brand green color */
+        font-weight: bolder;        /* Heavy font weight for emphasis */
+        margin-left : 15%;          /* Align with content margins */
+        font-size: 3.125rem;        /* Large, impactful title size (50px) */
+        margin-bottom : 30px;       /* Space before next section */
     }
 
+    /* Team members section header */
     #members
     {
-        color: #31313D;
-        font-weight: bolder;
-        font-size : 1.875rem;
+        color: #31313D;             /* Dark gray for readability */
+        font-weight: bolder;        /* Bold emphasis */
+        margin-left: 15%;           /* Align with other content */
+        font-size : 1.875rem;       /* Medium header size (30px) */
     }
 
+    /* Bottom section: Project motivation with green background */
     #About2
     {
-        font-family : Gabarito;
-        width : 100%;
-        background-color: #0DB58A;
-        color: #F8FFE5;
-        padding: 70px 0px 0px 0px;
+        font-family : Gabarito;     /* Consistent typography */
+        width : 100%;               /* Full width */
+        background-color: #0DB58A;  /* Brand green background */
+        color: #F8FFE5;             /* Light text on dark background */
+        padding: 70px 0px 0px 0px;  /* Top padding only */
     }
 
+    /* Content container with flexbox layout */
     #About2Content
     {
-        display : flex;
-        /* margin-left : 15%; */
+        display : flex;             /* Side-by-side layout */
+        margin-left : 15%;          /* Consistent margin */
     }
 
+    /* Text content sizing for optimal reading */
     #About2Content > div
     {
-        width : 42.5%;
-        max-width: 800px;
+        width : 42.5%;              /* Takes less than half width */
+        max-width: 800px;           /* Prevents overly wide text lines */
     }
 
+    /* Paragraph styling with line break preservation */
     #About2 p
     {
-        white-space: pre-line;
-        margin : 0px;
-        font-size: 1rem;
+        white-space: pre-line;      /* Preserves line breaks from content */
+        margin : 0px;               /* Remove default margins */
+        font-size: 1rem;            /* Standard body text size */
     }
 
+    /* Emphasized text within paragraphs */
     #About2 p div
     {
-        font-weight: bolder;
+        font-weight: bolder;        /* Bold styling for key phrases */
     }
 
+    /* Illustrative image display for desktop */
     #About2 img
     {
-        display: block;
-        height : 70%;
-        object-fit: contain;
-        max-width: 700px;
-        margin-left: 10rem;
+        display: block;             /* Show image on desktop */
+        height : 70%;               /* Responsive height */
+        object-fit: contain;        /* Maintain aspect ratio */
+        max-width: 700px;           /* Prevent oversized images */
     }
 
+    /* Section header styling */
     #About2 h2
     {
-        font-size: 3.125rem;
-        margin: 0px 0px 10% 0px;
-        font-weight: bold;
+        font-size: 3.125rem;        /* Large header (50px) */
+        margin: 0px 0px 10% 0px;    /* Bottom margin as percentage */
+        font-weight: bold;          /* Bold emphasis */
     }
 }
 
+/* Large Tablet Layout: 992px to 1199px
+ * Adapted layout for medium-large screens */
 @media only screen and (min-width : 992px) and (max-width : 1199px){
 
+    /* Team member layout adjusted for tablet */
     #memberList
     {
-        display : flex;
+        display : flex;              /* Horizontal layout maintained */
         justify-content: space-between;
-        width : 80%;
-        /* margin-left : 15%; */
+        width : 80%;                /* Slightly wider than desktop */
+        margin-left : 15%;
         margin-top: 60px;
     }
 
+    /* Title styling consistent with desktop */
     #aboutTitle
     {
         color : #0DB58A;
         font-weight: bolder;
-        /* margin-left : 15%; */
+        margin-left : 15%;
         font-size: 3.125rem;
         margin-bottom : 30px;
     }
 
+    /* Members header consistent */
     #members
     {
         color: #31313D;
         font-weight: bolder;
-        /* margin-left: 15%; */
+        margin-left: 15%;
         font-size : 1.875rem;
     }
 
+    /* Bottom section with adjusted padding */
     #About2
     {
         font-family : Gabarito;
         width : 100%;
         background-color: #0DB58A;
         color: #F8FFE5;
-        padding: 70px 0px 30px 0px;
+        padding: 70px 0px 30px 0px;  /* Reduced bottom padding */
     }
 
+    /* Content layout for tablet */
     #About2Content
     {
         display : flex;
-        /* margin-left : 15%; */
+        margin-left : 15%;
     }
 
+    /* Text content takes more width on tablets */
     #About2Content > div
     {
         max-width: 800px;
-        width : 80%;
+        width : 80%;                 /* Wider text area */
     }
 
+    /* Paragraph styling maintained */
     #About2 p
     {
         white-space: pre-line;
@@ -153,50 +188,58 @@ body
         font-size: 1rem;
     }
 
+    /* Bold text styling */
     #About2 p div
     {
         font-weight: bolder;
     }
     
+    /* Header with reduced margin */
     #About2 h2
     {
         font-size: 3.125rem;
-        margin: 0px 0px 30px 0px;
+        margin: 0px 0px 30px 0px;    /* Fixed margin instead of percentage */
         font-weight: bold;
     }
 }
 
+/* Medium Tablet Layout: 768px to 991px
+ * Team members begin to wrap for smaller screens */
 @media only screen and (min-width : 768px) and (max-width : 991px){
 
+    /* Team member grid with wrapping capability */
     #memberList
     {
         display : flex;
-        flex-wrap: wrap;
+        flex-wrap: wrap;             /* Allow wrapping for smaller screens */
         justify-content: space-between;
-        width : 60%;
-        min-width: 450px;
-        max-width : 500px;
-        margin : auto;
+        width : 60%;                 /* Narrower container */
+        min-width: 450px;            /* Ensure minimum usable width */
+        max-width : 500px;           /* Prevent over-expansion */
+        margin : auto;               /* Center the container */
         margin-top: 60px;
     }
 
+    /* Title styling remains consistent */
     #aboutTitle
     {
         color : #0DB58A;
         font-weight: bolder;
-        /* margin-left : 15%; */
+        margin-left : 15%;
         font-size: 3.125rem;
         margin-bottom : 30px;
     }
 
+    /* Members header styling */
     #members
     {
         color: #31313D;
         font-weight: bolder;
-        /* margin-left: 15%; */
+        margin-left: 15%;
         font-size : 1.875rem;
     }
 
+    /* Bottom section styling */
     #About2
     {
         font-family : Gabarito;
@@ -204,21 +247,23 @@ body
         background-color: #0DB58A;
         color: #F8FFE5;
         padding: 70px 0px 30px 0px;
-
     }
 
+    /* Content layout for medium tablets */
     #About2Content
     {
         display : flex;
-        /* margin-left : 15%; */
+        margin-left : 15%;
     }
 
+    /* Text content sizing */
     #About2Content > div
     {
         max-width: 800px;
         width : 80%;
     }
 
+    /* Paragraph and header styling maintained */
     #About2 p
     {
         white-space: pre-line;
@@ -239,25 +284,29 @@ body
     }
 }
 
+/* Small Tablet Layout: 601px to 767px
+ * Similar to medium tablet with refined sizing */
 @media only screen and (min-width : 601px) and (max-width : 767px){
 
+    /* Team member layout with wrapping */
     #memberList
     {
         display : flex;
         flex-wrap: wrap;
         justify-content: space-between;
         width : 60%;
-        min-width: 450px;
+        min-width: 450px;            /* Maintain minimum readable width */
         max-width : 500px;
-        margin : auto;
+        margin : auto;               /* Center alignment */
         margin-top: 60px;
     }
 
+    /* Consistent title styling across breakpoints */
     #aboutTitle
     {
         color : #0DB58A;
         font-weight: bolder;
-        /* margin-left : 15%; */
+        margin-left : 15%;
         font-size: 3.125rem;
         margin-bottom : 30px;
     }
@@ -266,10 +315,11 @@ body
     {
         color: #31313D;
         font-weight: bolder;
-        /* margin-left: 15%; */
+        margin-left: 15%;
         font-size : 1.875rem;
     }
 
+    /* Bottom section and content styling maintained */
     #About2
     {
         font-family : Gabarito;
@@ -277,13 +327,12 @@ body
         background-color: #0DB58A;
         color: #F8FFE5;
         padding: 70px 0px 30px 0px;
-
     }
 
     #About2Content
     {
         display : flex;
-        /* margin-left : 15%; */
+        margin-left : 15%;
     }
 
     #About2Content > div
@@ -312,38 +361,44 @@ body
     }
 }
 
+/* Mobile Layout: 600px and below
+ * Optimized for small screens with centered content */
 @media only screen and (max-width : 600px) {
 
+    /* Centered title for mobile */
     #aboutTitle
     {
         color : #0DB58A;
         font-weight: bolder;
-        margin: 0 auto;
+        margin: 0 auto;              /* Center horizontally */
         font-size: 3.125rem;
-        width : fit-content;
+        width : fit-content;         /* Only as wide as content */
     }
 
+    /* Centered members header */
     #members
     {
         color: #31313D;
         font-weight: bolder;
         width : fit-content;
-        margin : 0 auto;
+        margin : 0 auto;             /* Center alignment */
         font-size : 1.875rem;
     }
 
+    /* Mobile team member layout */
     #memberList
     {
         display : flex;
-        flex-wrap: wrap;
+        flex-wrap: wrap;             /* Essential for mobile layout */
         justify-content: space-between;
-        width : 90%;
-        max-width: 450px;
-        margin : 0 auto;
+        width : 90%;                 /* Use most of screen width */
+        max-width: 450px;            /* Prevent over-stretching */
+        margin : 0 auto;             /* Center the container */
         margin-top: 60px;
-        height : fit-content;
+        height : fit-content;        /* Dynamic height */
     }
 
+    /* Bottom section for mobile */
     #About2
     {
         font-family : Gabarito;
@@ -353,19 +408,21 @@ body
         padding: 70px 0px 30px 0px;
     }
 
+    /* Mobile content layout */
     #About2Content
     {
         display : flex;
-        /* margin-left : 15%; */
-
+        margin-left : 15%;
     }
 
+    /* Wide text area for mobile reading */
     #About2Content > div
     {
-        width : 90%;
+        width : 90%;                 /* Use most available width */
         max-width: 800px;
     }
 
+    /* Paragraph styling for mobile */
     #About2 p
     {
         white-space: pre-line;
@@ -378,13 +435,14 @@ body
         font-weight: bolder;
     }
 
+    /* Mobile header with reduced size and centered alignment */
     #About2 h2
     {
-        font-size: 2.5rem;
+        font-size: 2.5rem;           /* Smaller font for mobile (40px) */
         margin: 0px 0px 30px 0px;
         font-weight: bold;
         width : fit-content;
-        margin: auto;
+        margin: auto;                /* Center the header */
         margin-bottom: 30px;
     }
 }

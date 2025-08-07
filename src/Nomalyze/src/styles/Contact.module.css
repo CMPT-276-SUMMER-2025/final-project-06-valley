@@ -1,109 +1,130 @@
+/* Contact Component Styles
+ * 
+ * Form styling for email contact functionality
+ * Features responsive layout, input styling, and state-based display
+ * Uses brand colors and typography for consistency
+ */
+
+/* Main contact form container */
 #contactForm
 {
-    display : flex;
-    align-items: flex-end;
-    width : 80%;
-    min-width : 400px;
-    height: 300px;
-    font-family : Gabarito;
+    display : flex;                  /* Flexbox layout */
+    align-items: flex-end;           /* Align items to bottom */
+    width : 80%;                     /* 80% of container width */
+    min-width : 400px;               /* Minimum width for usability */
+    height: 300px;                   /* Fixed height for form */
+    font-family : Gabarito;          /* Brand typography */
 }
 
+/* Form label styling */
 label
 {
-    margin-bottom : 10px;
+    margin-bottom : 10px;            /* Space below labels */
 }
+
+/* Container for form input fields */
 #contactFields
 {
-    display : flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-    width: 100%;
+    display : flex;                  /* Flexbox layout */
+    flex-direction: column;          /* Stack fields vertically */
+    justify-content: space-between;  /* Distribute space evenly */
+    height: 100%;                    /* Full container height */
+    width: 100%;                     /* Full container width */
 }
 
+/* Email input section */
 #email
 {
-    display: flex;
-    flex-direction: column;
+    display: flex;                   /* Flexbox layout */
+    flex-direction: column;          /* Stack label and input */
 }
 
+/* Message input section */
 #message
 {
-    display: flex;
-    flex-direction: column;
+    display: flex;                   /* Flexbox layout */
+    flex-direction: column;          /* Stack label and input */
 }
 
+/* Submit button styling */
 form button
 {
-    width : fit-content;
-    height: fit-content;
-    font-size: 1rem;
-    margin : 20px;
-    margin-bottom: 5px;
-    background-color: #0A8465; 
-    padding : 10px;
-    color:#F8FFE5;
-    border-radius: 50px;
+    width : fit-content;             /* Width based on content */
+    height: fit-content;             /* Height based on content */
+    font-size: 1rem;                 /* Standard font size */
+    margin : 20px;                   /* External spacing */
+    margin-bottom: 5px;              /* Less bottom margin */
+    background-color: #0A8465;       /* Dark green background */
+    padding : 10px;                  /* Internal padding */
+    color:#F8FFE5;                   /* Light text color */
+    border-radius: 50px;             /* Pill-shaped button */
 }
 
+/* Submit button hover effect */
 form button:hover
 {
-    background-color: #0da57f;
+    background-color: #0da57f;       /* Lighter green on hover */
 }
 
+/* Form label text styling */
 .contLabel
 {
-    font-size: 1rem;
-    color : #F8FFE5;
+    font-size: 1rem;                 /* Standard text size */
+    color : #F8FFE5;                 /* Light text for dark backgrounds */
 }
 
+/* Input field styling */
 input
 {
-    font-family: inherit;
-    font-size: 0.8rem;
-    border: none;
-    background-color: #F8FFE5;
-    color : #0DB58A;
-    border-radius : 30px;
-    outline : none;
-    padding : 10px;
-
+    font-family: inherit;            /* Inherit parent font */
+    font-size: 0.8rem;               /* Slightly smaller text */
+    border: none;                    /* Remove default border */
+    background-color: #F8FFE5;       /* Light background */
+    color : #0DB58A;                 /* Brand green text */
+    border-radius : 30px;            /* Rounded pill shape */
+    outline : none;                  /* Remove focus outline */
+    padding : 10px;                  /* Internal padding */
 }
 
+/* Placeholder text styling */
 ::placeholder
 {
-    color : #0A8465;
+    color : #0A8465;                 /* Dark green placeholder text */
 }
 
+/* Textarea styling for message field */
 textarea
 {
-    font-family: inherit;
-    font-size: 0.8rem;
-    resize: none;
-    border: none;
-    background-color: #F8FFE5;
-    color : #0DB58A;
-    outline : none;
-    padding : 7px;
-    border-radius: 10px;
-    height : 150px;
+    font-family: inherit;            /* Inherit parent font */
+    font-size: 0.8rem;               /* Slightly smaller text */
+    resize: none;                    /* Disable resize handle */
+    border: none;                    /* Remove default border */
+    background-color: #F8FFE5;       /* Light background */
+    color : #0DB58A;                 /* Brand green text */
+    outline : none;                  /* Remove focus outline */
+    padding : 7px;                   /* Internal padding */
+    border-radius: 10px;             /* Rounded corners */
+    height : 150px;                  /* Fixed height for message area */
 }
 
+/* Status message styling for success/sending states */
 .status
 {
-    color : #F8FFE5;
-    font-size: xx-large;
+    color : #F8FFE5;                 /* Light text color */
+    font-size: xx-large;             /* Large status text */
 }
 
+/* "Send another message" button styling */
 .anotherMsg
 {
-    color : #F8FFE5;
-    background-color: #0da57f;
-    padding: 10px;
-    border-radius: 20px;
+    color : #F8FFE5;                 /* Light text color */
+    background-color: #0da57f;       /* Medium green background */
+    padding: 10px;                   /* Internal padding */
+    border-radius: 20px;             /* Rounded corners */
 }
 
+/* Hover effect for "send another message" button */
 .anotherMsg:hover
 {
-    background-color: #0A8465;
+    background-color: #0A8465;       /* Darker green on hover */
 }

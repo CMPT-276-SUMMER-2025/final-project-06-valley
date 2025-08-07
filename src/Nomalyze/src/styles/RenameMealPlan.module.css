@@ -1,67 +1,78 @@
+/* RenameMealPlan Component Styles
+ * 
+ * Modal dialog styling for meal plan renaming functionality
+ * Features overlay background, centered modal, and form controls
+ * Uses fixed positioning and transform for perfect centering
+ */
+
+/* Layout wrapper for rename trigger button */
 .wrapper {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 3px;
-
+    display: flex;                   /* Flexbox layout for button arrangement */
+    flex-direction: row;             /* Horizontal layout direction */
+    align-items: flex-start;         /* Align items to top of container */
+    gap: 3px;                        /* Small gap between wrapper elements */
 }
 
+/* Input field styling for new meal plan name */
 .input {
-    all: unset;
-    background-color: #F8FFE5;
-    margin-bottom: 20px;
-    font-size: 20px;
-    padding: 10px 20px;
-    font-family: 'Gabarito';
-    color: #0DB58A;
-    border-radius: 20px;
+    all: unset;                      /* Remove all default input styles */
+    background-color: #F8FFE5;       /* Light cream background for contrast */
+    margin-bottom: 20px;             /* Space below input field */
+    font-size: 20px;                 /* Large, readable font size */
+    padding: 10px 20px;              /* Generous internal padding */
+    font-family: 'Gabarito';         /* Brand typography */
+    color: #0DB58A;                  /* Brand green text color */
+    border-radius: 20px;             /* Rounded pill shape */
 }
 
+/* Trigger button styling for opening rename modal */
 .button {
-    all: unset;
-    background-color: #0A8465;
-    color: #F8FFE5;
-    padding: 7px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-family: "Gabarito";
-    width: 140px;
+    all: unset;                      /* Remove all default button styles */
+    background-color: #0A8465;       /* Dark green background */
+    color: #F8FFE5;                  /* Light text on dark background */
+    padding: 7px;                    /* Compact internal padding */
+    border-radius: 10px;             /* Rounded corners */
+    cursor: pointer;                 /* Interactive cursor indicator */
+    font-family: "Gabarito";         /* Brand typography */
+    width: 140px;                    /* Fixed width for consistency */
 }
 
+/* Full-screen overlay background for modal */
 .overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0,0,0,0.2);
-    z-index: 99;
+    position: fixed;                 /* Fixed positioning to cover viewport */
+    top: 0;                          /* Start from top edge */
+    left: 0;                         /* Start from left edge */
+    width: 100vw;                    /* Full viewport width */
+    height: 100vh;                   /* Full viewport height */
+    background-color: rgba(0,0,0,0.2); /* Semi-transparent dark overlay */
+    z-index: 99;                     /* High z-index for modal behavior */
 }
 
-
+/* Modal title styling */
 .title {
-    color:#F8FFE5;
-    font-family: "Gabarito";
+    color:#F8FFE5;                   /* Light text color for dark backgrounds */
+    font-family: "Gabarito";         /* Brand typography */
 }
 
+/* Main modal container with perfect centering */
 .renameContainer {
-   position: fixed;
-    display: flex;
-    top: 50vh;
-    left: 50vw;
-    transform: translate(-50%, -50%);
-    z-index: 100;
-    background-color: #0DB58A;
-    border-radius: 10px;
-    padding: 15px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+   position: fixed;                  /* Fixed positioning for modal overlay */
+    display: flex;                   /* Flexbox for content arrangement */
+    top: 50vh;                       /* Position at vertical center */
+    left: 50vw;                      /* Position at horizontal center */
+    transform: translate(-50%, -50%); /* Perfect centering with transform */
+    z-index: 100;                    /* Higher z-index than overlay */
+    background-color: #0DB58A;       /* Brand green background */
+    border-radius: 10px;             /* Rounded corners */
+    padding: 15px;                   /* Internal spacing */
+    flex-direction: column;          /* Stack elements vertically */
+    align-items: center;             /* Center items horizontally */
+    justify-content: center;         /* Center items vertically */
+    text-align: center;              /* Center-aligned text */
 }
 
+/* Container for modal action buttons */
 .button2Container {
-    display: flex;
-    justify-content: space-between;
-    
+    display: flex;                   /* Horizontal layout for buttons */
+    justify-content: space-between;  /* Space buttons apart */
 }

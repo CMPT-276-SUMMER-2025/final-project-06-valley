@@ -1,6 +1,14 @@
+/* InfoCard Component Styles
+ * 
+ * Feature card styling for home page showcases
+ * Features overlay text on background images with fixed dimensions
+ * Uses absolute positioning for text overlay effects and responsive image handling
+ */
+
+/* Main card container with fixed dimensions and overflow control */
 .container{
     position: relative;
-    width: 320px;
+    width: 24rem;
     height: 500px;
     overflow: hidden;
     border-radius: 12px;
@@ -8,33 +16,37 @@
     font-family: 'Gabarito', sans-serif;
 }
 
+/* Text content overlay positioned absolutely over background image */
 .content{
-    position: absolute;
-    margin-left: 2rem;
-    margin-top: 0.5rem;
-    color: #F8FFE5;
+    position: absolute;              /* Absolute positioning for overlay effect */
+    margin-left: 2rem;               /* Left spacing from card edge */
+    margin-top: 0.5rem;              /* Top spacing from card edge */
+    color: #F8FFE5;                  /* Light text color for visibility on images */
 }
 
+/* Card title styling with emphasis */
 .content h3{
-    font-size: 1rem;
-    margin-bottom: 0;
+    font-size: 1rem;                 /* Medium title size for readability */
+    margin-bottom: 0;                /* No bottom margin for tight text spacing */
 }
 
+/* Card description text styling */
 .content p{
-    color:#F8FFE5;
-    margin-top: 0.5rem;
-    font-size: 13px;
-    margin-right: 15px;
+    color:#F8FFE5;                   /* Light text color for overlay visibility */
+    margin-top: 0.5rem;              /* Small top margin from title */
+    font-size: 13px;                 /* Small description text for space efficiency */
+    margin-right: 15px;              /* Right margin to prevent text edge overflow */
 }
 
-
+/* Image styling for proper card background coverage */
 .img{
-    object-fit: cover;
+    object-fit: cover;               /* Cover entire container maintaining aspect ratio */
 }
 
+/* Image wrapper for centering and full card coverage */
 .imageWrapper{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
+    display: flex;                   /* Flexbox for image centering */
+    justify-content: center;         /* Center image horizontally */
+    align-items: center;             /* Center image vertically */
+    height: 100%;                    /* Full card height for background coverage */
 }

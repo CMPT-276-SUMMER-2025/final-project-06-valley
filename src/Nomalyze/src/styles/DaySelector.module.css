@@ -1,131 +1,155 @@
+/* DaySelector Component Styles
+ * 
+ * Compact day-specific meal plan interface
+ * Features collapsible meal sections, add/remove functionality, and selection highlighting
+ * Uses brand colors and responsive interactions
+ */
+
+/* Main day selector container */
 .daySelector {
-  background: #0DB58A;
-  border-radius: 0.5rem;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  min-height: 400px;
-  font-family: 'Gabarito', sans-serif;
+  background: #0DB58A;               /* Brand green background */
+  border-radius: 0.5rem;            /* Rounded corners */
+  overflow: hidden;                 /* Prevent content overflow */
+  display: flex;                    /* Flexbox layout */
+  flex-direction: column;           /* Stack sections vertically */
+  min-height: 400px;                /* Minimum height for consistency */
+  font-family: 'Gabarito', sans-serif; /* Brand typography */
 }
 
+/* Selected day highlighting with border and shadow */
 .daySelector.selected {
-  border: 3px solid #31313D;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 3px solid #31313D;        /* Dark border for selection */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
 }
 
+/* Day header with dark background */
 .dayHeader {
-  background: #31313D;
-  color: #F8FFE5;
-  padding: 1rem;
-  font-weight: bold;
-  font-size: 0.9rem;
-  text-align: center;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  background: #31313D;              /* Dark gray background */
+  color: #F8FFE5;                   /* Light text */
+  padding: 1rem;                    /* Generous padding */
+  font-weight: bold;                /* Bold text for emphasis */
+  font-size: 0.9rem;                /* Slightly smaller font */
+  text-align: center;               /* Center-aligned text */
+  cursor: pointer;                  /* Interactive cursor */
+  transition: background-color 0.2s ease; /* Smooth hover transition */
 }
 
+/* Day header hover effect */
 .dayHeader:hover {
-  background: #262626;
+  background: #262626;              /* Darker gray on hover */
 }
 
+/* Individual meal section container */
 .mealSection {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  flex: 1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle divider */
+  flex: 1;                          /* Equal height distribution */
 }
 
+/* Remove border from last meal section */
 .mealSection:last-child {
-  border-bottom: none;
+  border-bottom: none;              /* No border on last item */
 }
 
+/* Meal section header with controls */
 .mealHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.75rem 1rem;
-  background: #0DB58A;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;                    /* Horizontal layout */
+  justify-content: space-between;   /* Space between title and button */
+  align-items: center;              /* Vertical centering */
+  padding: 0.75rem 1rem;            /* Padding for touch targets */
+  background: #0DB58A;              /* Brand green background */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle divider */
 }
 
+/* Meal type title styling */
 .mealTitle {
-  color: white;
-  font-weight: 600;
-  font-size: 0.9rem;
+  color: white;                     /* White text on green background */
+  font-weight: 600;                 /* Semi-bold weight */
+  font-size: 0.9rem;                /* Readable size */
 }
 
+/* Add food button styling */
 .addButton {
-  background: transparent;
-  border: 1px solid white;
-  border-radius: 50%;
-  width: 1.25rem;
+  background: transparent;          /* Transparent background */
+  border: 1px solid white;          /* White border */
+  border-radius: 50%;               /* Circular button */
+  width: 1.25rem;                   /* Fixed dimensions */
   height: 1.25rem;
-  color: white;
-  font-size: 0.8rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s ease;
+  color: white;                     /* White text/icon */
+  font-size: 0.8rem;                /* Small font size */
+  cursor: pointer;                  /* Interactive cursor */
+  display: flex;                    /* Flexbox for centering */
+  align-items: center;              /* Vertical centering */
+  justify-content: center;          /* Horizontal centering */
+  transition: background-color 0.2s ease; /* Smooth hover effect */
 }
 
+/* Add button hover effect */
 .addButton:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1); /* Subtle white overlay */
 }
 
+/* Food items list container */
 .foodList {
-  background: #F8FFE5;
-  min-height: 60px;
-  padding: 0.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  background: #F8FFE5;              /* Light background for contrast */
+  min-height: 60px;                 /* Minimum height for empty state */
+  padding: 0.5rem;                  /* Internal padding */
+  display: flex;                    /* Flexbox layout */
+  flex-direction: column;           /* Stack items vertically */
+  gap: 0.25rem;                     /* Small gap between items */
 }
 
+/* Individual food item styling */
 .foodItem {
-  background: white;
-  border-radius: 0.25rem;
-  padding: 0.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  font-size: 0.8rem;
+  background: white;                /* White background for items */
+  border-radius: 0.25rem;           /* Rounded corners */
+  padding: 0.5rem;                  /* Internal padding */
+  display: flex;                    /* Horizontal layout */
+  justify-content: space-between;   /* Space between content and button */
+  align-items: center;              /* Vertical centering */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  font-size: 0.8rem;                /* Small, compact text */
 }
 
+/* Food item information container */
 .foodInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  flex: 1;
+  display: flex;                    /* Flexbox layout */
+  flex-direction: column;           /* Stack name and amount */
+  gap: 0.125rem;                    /* Small gap between elements */
+  flex: 1;                          /* Take available space */
 }
 
+/* Food name styling */
 .foodName {
-  color: #0A8465;
-  font-weight: 600;
-  font-size: 0.8rem;
+  color: #0A8465;                   /* Dark green text */
+  font-weight: 600;                 /* Semi-bold weight */
+  font-size: 0.8rem;                /* Small text size */
 }
 
+/* Food amount display */
 .foodAmount {
-  color: #666;
-  font-size: 0.7rem;
+  color: #666;                      /* Gray text for secondary info */
+  font-size: 0.7rem;                /* Smaller text for amount */
 }
 
+/* Remove food item button */
 .removeButton {
-  background: transparent;
-  border: none;
-  color: #999;
-  font-size: 1rem;
-  cursor: pointer;
-  padding: 0.125rem;
-  width: 1rem;
+  background: transparent;          /* Transparent background */
+  border: none;                     /* No border */
+  color: #999;                      /* Light gray color */
+  font-size: 1rem;                  /* Medium size for × symbol */
+  cursor: pointer;                  /* Interactive cursor */
+  padding: 0.125rem;                /* Small padding */
+  width: 1rem;                      /* Fixed dimensions */
   height: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition: background-color 0.2s ease;
+  display: flex;                    /* Flexbox for centering */
+  align-items: center;              /* Vertical centering */
+  justify-content: center;          /* Horizontal centering */
+  border-radius: 50%;               /* Circular button */
+  transition: background-color 0.2s ease; /* Smooth hover effect */
 }
 
+/* Remove button hover effect */
 .removeButton:hover {
-  background: #f0f0f0;
-  color: #666;
+  background: #f0f0f0;              /* Light gray background on hover */
+  color: #666;                      /* Darker text on hover */
 }
