@@ -59,6 +59,9 @@ As we are using the free tier version of Render to deploy our site, it may take 
 
 [Link to our peer testing tasks](docs/Peer-Testing-Group6-Valleys.pdf)
 
+[Link to our milestone 2 final report](docs/Milestone2_Final_Report_Group6_Valley.pdf)
+
+
 
 
 
