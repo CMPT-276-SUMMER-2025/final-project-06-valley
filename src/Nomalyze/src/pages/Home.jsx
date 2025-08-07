@@ -53,11 +53,11 @@ function Home(){
                 
 
                 <div className={styles.cards}>
-                    <InfoCard title="Create Meal Plan" desc="Design custom meal plans tailored to your fitness goals and dietary preferences. Whether you're bulking, cutting, or maintaining, get personalized nutrition recommendations that fit your lifestyle." image={createMealPlanCard} alt="three food containers stacked on top of each other"/>
+                    <InfoCard title="Create Meal Plan" desc="Design custom meal plans tailored to your fitness goals and dietary preferences. Whether you're an expert or beginner, get personalized nutrition advice that fit your lifestyle." image={createMealPlanCard} alt="three food containers stacked on top of each other"/>
 
-                    <InfoCard title="Scan a Barcode" desc="Instantly access detailed nutritional information by scanning product barcodes with your camera. Make informed food choices on the go with comprehensive ingredient lists and macro breakdowns." image={scanBarcodeCard} alt="a shopping basket with groceries and a barcode on the top left"/>
+                    <InfoCard title="Scan a Barcode" desc="Instantly access detailed nutritional information by importing a picture of a barcode. Make informed food choices with comprehensive macro breakdowns." image={scanBarcodeCard} alt="a shopping basket with groceries and a barcode on the top left"/>
 
-                    <InfoCard title="View Your Macros" desc="Track your daily protein, carbs, and fat intake with intuitive charts and visualizations. Monitor your progress and stay on target with your nutrition goals through clear, direct data." image={viewMacroCard} alt="A woman eating salad with a pie chart behind her"/>
+                    <InfoCard title="View Your Macros" desc="Track your daily macro intake with intuitive charts and visualizations. Monitor your progress and stay on target with your nutrition goals through clear, direct data." image={viewMacroCard} alt="A woman eating salad with a pie chart behind her"/>
                 </div>
 
             </section>
