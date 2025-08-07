@@ -7,13 +7,13 @@
 
 /* Main card container with fixed dimensions and overflow control */
 .container{
-    position: relative;              /* Positioning context for text overlay */
-    width: 320px;                    /* Fixed card width for consistent grid layout */
-    height: 500px;                   /* Fixed card height for uniform appearance */
-    overflow: hidden;                /* Hide any content extending beyond card bounds */
-    border-radius: 12px;             /* Rounded corners for modern card design */
-    margin-bottom: 2rem;             /* Space below each card in grid layout */
-    font-family: 'Gabarito', sans-serif; /* Brand typography for consistency */
+    position: relative;
+    width: 24rem;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    font-family: 'Gabarito', sans-serif;
 }
 
 /* Text content overlay positioned absolutely over background image */
