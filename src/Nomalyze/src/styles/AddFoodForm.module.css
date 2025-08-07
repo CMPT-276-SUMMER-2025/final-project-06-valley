@@ -1,62 +1,76 @@
+/* AddFoodForm Component Styles
+ * 
+ * Modal form styling for adding food items to meal plans
+ * Features centered modal positioning, dark theme, and form controls
+ * Uses fixed positioning for overlay behavior
+ */
+
+/* Main modal container with centered positioning */
 .container {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: #243F30;
-    padding: 20px;
-    border-radius: 15px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    margin: 0 auto;
+    position: fixed;              /* Fixed positioning for modal overlay */
+    top: 50%;                     /* Center vertically */
+    left: 50%;                    /* Center horizontally */
+    transform: translate(-50%, -50%); /* Precise centering with transform */
+    background-color: #243F30;    /* Dark green background for contrast */
+    padding: 20px;                /* Internal spacing */
+    border-radius: 15px;          /* Rounded corners for modern look */
+    display: flex;                /* Flexbox for internal layout */
+    justify-content: center;      /* Center content horizontally */
+    align-items: center;          /* Center content vertically */
+    flex-direction: column;       /* Stack elements vertically */
+    margin: 0 auto;              /* Additional centering fallback */
 }
 
+/* Modal title styling */
 .title {
-    font-family: 'Gabarito';
-    color: #F8FFE5;
+    font-family: 'Gabarito';     /* Brand typography */
+    color: #F8FFE5;              /* Light text on dark background */
 }
 
+/* Exit button container aligned to top-right */
 .exitContainer {
-    display: flex;
-    justify-content: flex-end;
-    width: 100%;
+    display: flex;               /* Flexbox for alignment */
+    justify-content: flex-end;   /* Push exit button to right */
+    width: 100%;                 /* Full width to enable right alignment */
 }
 
+/* Exit button reset and cursor styling */
 .exitButton {
-    all: unset;
-    display: flex;
-    cursor: pointer;
+    all: unset;                  /* Remove all default button styles */
+    display: flex;               /* Flexbox for icon alignment */
+    cursor: pointer;             /* Indicate interactive element */
 }
 
+/* Exit icon sizing */
 .exitImage {
-    width: 15px;
-    display: flex;
+    width: 15px;                 /* Small, unobtrusive icon */
+    display: flex;               /* Ensure proper rendering */
 }
 
+/* Product name display styling */
 .productName {
-    margin: 0;
-    margin-bottom: 15px;
-    font-family: "Gabarito";
-    color: #F8FFE5;
-    font-weight: 600;
+    margin: 0;                   /* Remove default margins */
+    margin-bottom: 15px;         /* Space below product name */
+    font-family: "Gabarito";     /* Brand typography */
+    color: #F8FFE5;              /* Light text color */
+    font-weight: 600;            /* Semi-bold for emphasis */
 }
 
+/* Error message styling for validation feedback */
 .errorText {
-    margin: 0;
-    margin-bottom: 15px;
-    color:#F8FFE5;
-    position: relative;
+    margin: 0;                   /* Remove default margins */
+    margin-bottom: 15px;         /* Space below error message */
+    color:#F8FFE5;               /* Light text for visibility */
+    position: relative;          /* Enable positioning context */
 }
 
+/* Form input field styling */
 .input {
-    all: unset;
-    padding: 3px;
-    background-color: #F8FFE5;
-    border-radius: 5px;
-    margin-bottom: 7px;
-    color:#0DB58A;
-    font-family: "Gabarito";
+    all: unset;                  /* Remove all default input styling */
+    padding: 3px;                /* Minimal internal padding */
+    background-color: #F8FFE5;   /* Light background for contrast */
+    border-radius: 5px;          /* Slightly rounded corners */
+    margin-bottom: 7px;          /* Space below input */
+    color:#0DB58A;               /* Brand green text color */
+    font-family: "Gabarito";     /* Consistent typography */
 }
-
