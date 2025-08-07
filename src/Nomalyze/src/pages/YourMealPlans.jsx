@@ -9,145 +9,266 @@ import Button from "../components/Button";
 import Rename from "../components/RenameMealPlan";
 import Footer from '../components/Footer.jsx';
 import MealGenerator from "../components/MealGenerator";
-import MealPlanOverview from "./MealPlanOverview.jsx";
 
 
+/**
+ * YourMealPlans Component
+ * 
+ * A comprehensive meal plan management page that displays all user's meal plans.
+ * Features include viewing, creating, renaming, and deleting meal plans.
+ * Integrates with localStorage for persistent data management and provides
+ * multiple ways to create meal plans (manual creation and AI generation).
+ * Includes confirmation dialogs for destructive actions.
+ * 
+ * @returns {JSX.Element} The complete meal plans management interface
+ */
 export default function YourMealPlans() {
+    // State to control CreateMealPlan modal visibility
     const [show, setShow] = useState(false);
+    
+    // Hook for programmatic navigation between routes
     const navigate = useNavigate();
+    
+    // State to store the array of meal plans loaded from localStorage
     const [mealPlans, setMealPlans] = useState([]);
+    
+    // State to control which meal plan's options menu is currently open
     const [showOptions, setShowOptions] = useState(null);
+    
+    // State to control deletion warning modal and track which plan to delete
     const [warn, setWarn] = useState(null);
 
-  useEffect(() => {
-    try {
-        const stored = localStorage.getItem("MealPlans");
-        const parsed = stored ? JSON.parse(stored) : {};
+    /**
+     * Effect hook to load meal plans from localStorage on component mount
+     * Handles potential JSON parsing errors and ensures graceful fallback
+     */
+    useEffect(() => {
+        try {
+            // Retrieve meal plans from localStorage
+            const stored = localStorage.getItem("MealPlans");
+            const parsed = stored ? JSON.parse(stored) : {};
 
-        const plansArray = Object.values(parsed);
-        setMealPlans(plansArray);
+            // Convert object to array for easier iteration in render
+            const plansArray = Object.values(parsed);
+            setMealPlans(plansArray);
         } catch (e) {
-        setMealPlans([]);
-    }
-  }, []);
+            // Handle JSON parsing errors gracefully
+            setMealPlans([]);
+        }
+    }, []);
 
-  const onRenameComplete = (oldName, newName) => {
-
+    /**
+     * Handles meal plan renaming functionality
+     * Updates localStorage with new name and refreshes the meal plans list
+     * Includes validation to prevent overwriting existing plans or renaming non-existent plans
+     * 
+     * @param {string} oldName - Current name of the meal plan
+     * @param {string} newName - New desired name for the meal plan
+     */
+    const onRenameComplete = (oldName, newName) => {
         const stored = localStorage.getItem("MealPlans");
         const plans = stored ? JSON.parse(stored) : {};
 
+        // Validate that old plan exists and new name doesn't already exist
         if (!plans[oldName] || plans[newName]) {
             return;
         }
 
+        // Create new plan entry with updated name
         plans[newName] = {...plans[oldName], name: newName}
+        
+        // Remove the old plan entry
         delete plans[oldName]
 
+        // Save updated plans to localStorage
         localStorage.setItem("MealPlans", JSON.stringify(plans));
     
+        // Update component state with new data
         setMealPlans(Object.values(plans))
-        setShowOptions(null)
-
-
         
+        // Close the options menu
+        setShowOptions(null)
     }
 
+    /**
+     * Handles meal plan deletion functionality
+     * Removes the specified meal plan from localStorage and updates the UI
+     * Includes validation to ensure the plan exists before deletion
+     * 
+     * @param {string} name - Name of the meal plan to delete
+     */
     const onDelete = (name) => {
         const stored = localStorage.getItem("MealPlans")
         const plans = stored ? JSON.parse(stored) : {}
 
+        // Validate that the plan exists before attempting deletion
         if (!plans[name]) {
             return;
         }
 
+        // Remove the meal plan from the plans object
         delete plans[name]
 
+        // Save updated plans to localStorage
         localStorage.setItem("MealPlans", JSON.stringify(plans))
 
+        // Update component state with new data
         setMealPlans(Object.values(plans))
 
+        // Close warning modal and options menu
         setWarn(null);
         setShowOptions(null);
     }
 
+    return (
+        <div>
+            {/* Page title */}
+            <h1 className={styles.title}>Your Meal Plans</h1>
 
+            <div className={styles.container}>
+                {/* Conditional rendering based on whether meal plans exist */}
+                {mealPlans.length === 0 ? (
+                    // Empty state message when no meal plans exist
+                    <p className={styles.p}>
+                        Nothing here so far! Create a new meal plan
+                    </p>
+                ) : (
+                    // Meal plans list when plans exist
+                    mealPlans
+                        .filter((plan) => plan && plan.name) // Filter out invalid plans
+                        .map((plan, index) => (
+                            <div key={plan.name} className={styles.wrapper}>
+                                {/* Individual meal plan container */}
+                                <div className={styles.mealplancontainer}>
+                                    {/* Clickable link to meal plan overview page */}
+                                    <Link 
+                                        state={{mealPlanName: plan.name}} 
+                                        className={styles.mealplan} 
+                                        key={index} 
+                                        to={`/meal-plan/${encodeURIComponent(plan.name)}`}
+                                    >
+                                        <span className={styles.text}>{plan.name}</span>
+                                    </Link>
 
-  return (
-    <div>
-        <h1 className={styles.title}>Your Meal Plans</h1>
-
-        <div className={styles.container}>
-            {mealPlans.length === 0 ? (
-                <p className={styles.p}>
-                Nothing here so far! Create a new meal plan
-                </p>
-            ) : (
-                mealPlans
-                .filter((plan) => plan && plan.name)
-                .map((plan, index) => (
-                    <div key={plan.name} className={styles.wrapper}>
-                        <div className={styles.mealplancontainer}>
-                            <Link state={{mealPlanName: plan.name}} className={styles.mealplan} key={index} to={`/meal-plan/${encodeURIComponent(plan.name)}`}>
-                                <span className={styles.text}>{plan.name}</span>
-                            </Link>
-
-                            <div className={styles.dropdown}>
-                                <button className={styles.dotsButton} onClick={() => setShowOptions(showOptions === plan.name ? null : plan.name)}>
-                                    <img className={styles.dots} src={dots} alt="3 dots"/>
-                                </button>
-                            </div>
-                        </div>
-                        
-                        {showOptions === plan.name && (
-                            <div key={plan.name} className={styles.options}>
-                                <Rename className={styles.optionButton} name={plan.name} onRenameComplete={onRenameComplete} onCancel={() => setShowOptions(null)}/>
-                                <button className={styles.optionButton}>
-                                    <div className={styles.deleteButton} onClick={() => {setWarn(plan.name); setShowOptions(null)}}>
-                                        <span>Delete Meal Plan</span>
-                                        <img className={styles.trash} src={trash} alt="trash button"/>
+                                    {/* Options dropdown menu trigger */}
+                                    <div className={styles.dropdown}>
+                                        <button 
+                                            className={styles.dotsButton} 
+                                            onClick={() => setShowOptions(
+                                                showOptions === plan.name ? null : plan.name
+                                            )}
+                                        >
+                                            <img className={styles.dots} src={dots} alt="3 dots"/>
+                                        </button>
                                     </div>
-                                </button>
+                                </div>
+                                
+                                {/* Conditional options menu when activated */}
+                                {showOptions === plan.name && (
+                                    <div key={plan.name} className={styles.options}>
+                                        {/* Rename meal plan option */}
+                                        <Rename 
+                                            className={styles.optionButton} 
+                                            name={plan.name} 
+                                            onRenameComplete={onRenameComplete} 
+                                            onCancel={() => setShowOptions(null)}
+                                        />
+                                        
+                                        {/* Delete meal plan option */}
+                                        <button className={styles.optionButton}>
+                                            <div 
+                                                className={styles.deleteButton} 
+                                                onClick={() => {
+                                                    setWarn(plan.name); 
+                                                    setShowOptions(null)
+                                                }}
+                                            >
+                                                <span>Delete Meal Plan</span>
+                                                <img 
+                                                    className={styles.trash} 
+                                                    src={trash} 
+                                                    alt="trash button"
+                                                />
+                                            </div>
+                                        </button>
+                                    </div>
+                                )}
                             </div>
-                        )}
+                        ))
+                )}
 
-                    </div>
-                
-            ))
+                {/* Deletion confirmation modal */}
+                {warn && (
+                    <>
+                        {/* Modal overlay background */}
+                        <div className={styles.overlay}></div>
+                        
+                        {/* Confirmation dialog */}
+                        <div className={styles.warnWrapper}>
+                            <h1 className={styles.warn}>
+                                Are you sure you want delete {warn} ?
+                            </h1>
                             
-            )}
-
-            {warn && (
-                <>
-                    <div className={styles.overlay}></div>
-                    <div className={styles.warnWrapper}>
-                        <h1 className={styles.warn}>Are you sure you want delete {warn} ?</h1>
-                        <div className={styles.warnButtonContainer}>
-                            <Button text="Yes" bvariant="darkGreen" className={styles.warnButton} onClick={() => onDelete(warn)}/>
-                            <Button text="No" bvariant="darkGreen" className={styles.warnButton} onClick={() => {setWarn(null); setShowOptions(null)}}/>
+                            {/* Confirmation buttons */}
+                            <div className={styles.warnButtonContainer}>
+                                {/* Confirm deletion button */}
+                                <Button 
+                                    text="Yes" 
+                                    bvariant="darkGreen" 
+                                    className={styles.warnButton} 
+                                    onClick={() => onDelete(warn)}
+                                />
+                                
+                                {/* Cancel deletion button */}
+                                <Button 
+                                    text="No" 
+                                    bvariant="darkGreen" 
+                                    className={styles.warnButton} 
+                                    onClick={() => {
+                                        setWarn(null); 
+                                        setShowOptions(null)
+                                    }}
+                                />
+                            </div>
                         </div>
-                    </div>
-                </>
-            
-            )}
-                
-            <div className={styles.createplancontainer}>
-                <button className={styles.createplan} type="button" onClick={() => setShow(true)}> 
-                    <span>Create a Meal Plan</span> 
-                    <img className={styles.plus} src={plusSign} alt="plus sign"></img>
-                </button>
-                <CreateMealPlan trigger={show} onClose={() => setShow(false)} onDone = {(name) => {setShow(false); navigate(`/meal-plan/${encodeURIComponent(name)}`);}}/>    
-            </div>
+                    </>
+                )}
+                    
+                {/* Manual meal plan creation section */}
+                <div className={styles.createplancontainer}>
+                    <button 
+                        className={styles.createplan} 
+                        type="button" 
+                        onClick={() => setShow(true)}
+                    > 
+                        <span>Create a Meal Plan</span> 
+                        <img className={styles.plus} src={plusSign} alt="plus sign"/>
+                    </button>
+                    
+                    {/* CreateMealPlan modal component */}
+                    <CreateMealPlan 
+                        trigger={show} 
+                        onClose={() => setShow(false)} 
+                        onDone={(name) => {
+                            // When meal plan creation is complete:
+                            // 1. Close the modal
+                            setShow(false); 
+                            // 2. Navigate to the newly created meal plan
+                            navigate(`/meal-plan/${encodeURIComponent(name)}`);
+                        }}
+                    />    
+                </div>
 
-            <div className={styles.MealGeneratorContainer}>
-                <MealGenerator />
+                {/* AI-powered meal plan generation section */}
+                <div className={styles.MealGeneratorContainer}>
+                    <MealGenerator />
+                </div>
+            </div>
+            
+            {/* Footer section */}
+            <div className={styles.footer}>
+                <Footer beigeBG={true} />
             </div>
         </div>
-        
-        <div className={styles.footer}>
-            <Footer beigeBG={true}></Footer>
-        </div>
-        
-    </div>
-        
     )
 }

@@ -1,171 +1,195 @@
+/* Footer Component Styles
+ * 
+ * Responsive footer with theme support (beige/green)
+ * Features navigation links, modal popups, and adaptive layout
+ * Includes API documentation and contact form integration
+ */
+
+/* Main footer container */
 .footer
 {
-    width : 100%;
-    font-family: Gabarito;
-    margin : 0px;
-    font-size : 1.1rem;
+    width : 100%;                    /* Full viewport width */
+    font-family: Gabarito;           /* Brand typography */
+    margin : 0px;                    /* Remove default margins */
+    font-size : 1.1rem;              /* Slightly larger base font */
 }
 
+/* Horizontal divider line */
 hr
 {
-    width : 90%;
-    margin: 0 auto;
-    padding: 0;
+    width : 90%;                     /* 90% width for visual breathing room */
+    margin: 0 auto;                  /* Center the divider */
+    padding: 0;                      /* No padding */
 }
 
+/* Button reset styling for footer buttons */
 button
 {
-    background-color: transparent;
-    border: 0px;
-    font-family: inherit;
-    font-size: inherit;
-    color : inherit;
-    padding : 0;
-    cursor : pointer;
+    background-color: transparent;    /* Transparent background */
+    border: 0px;                     /* No border */
+    font-family: inherit;            /* Inherit footer typography */
+    font-size: inherit;              /* Inherit footer font size */
+    color : inherit;                 /* Inherit footer text color */
+    padding : 0;                     /* No padding */
+    cursor : pointer;                /* Interactive cursor */
 }
 
+/* About link styling (consistent with buttons) */
 .aboutLink
 {
-    font-family: inherit;
-    font-size: inherit;
-    color : inherit;
-    padding : 0;
-    cursor : pointer;
+    font-family: inherit;            /* Inherit footer typography */
+    font-size: inherit;              /* Inherit footer font size */
+    color : inherit;                 /* Inherit footer text color */
+    padding : 0;                     /* No padding */
+    cursor : pointer;                /* Interactive cursor */
 }
 
+/* Beige theme styling */
 .beige
 {
-    background-color: #F8FFE5;
-    color : #0DB58A;
+    background-color: #F8FFE5;       /* Light cream background */
+    color : #0DB58A;                 /* Green text on light background */
 }
 
+/* Green theme styling */
 .green
 {
-    color: #F8FFE5;
-    background-color : #0DB58A;
+    color: #F8FFE5;                  /* Light text */
+    background-color : #0DB58A;      /* Green background */
 }
 
+/* Logo container with centering */
 #logo
 {
-    margin : auto;
-    width: fit-content;
-    display: flex;
-    justify-content: center;
+    margin : auto;                   /* Center horizontally */
+    width: fit-content;              /* Width based on content */
+    display: flex;                   /* Flexbox for alignment */
+    justify-content: center;         /* Center logo image */
 }
 
+/* Logo image responsive sizing */
 #logo img
 {
-    width : clamp(100px, 30%, 300px);
-    object-fit: contain;
-    margin : 20px;
-    padding : 0;
+    width : clamp(100px, 30%, 300px); /* Responsive width with min/max */
+    object-fit: contain;             /* Maintain aspect ratio */
+    margin : 20px;                   /* External spacing */
+    padding : 0;                     /* No internal padding */
 }
 
+/* Navigation links container */
 #links
 {
-    display : flex;
-    align-items: center;
-    justify-content: space-between;
-    min-width : 250px;
-    margin : 0;
-    padding : 0;
+    display : flex;                  /* Horizontal layout */
+    align-items: center;             /* Vertical centering */
+    justify-content: space-between;  /* Even distribution */
+    min-width : 250px;               /* Minimum width for spacing */
+    margin : 0;                      /* No external margins */
+    padding : 0;                     /* No internal padding */
 }
 
+/* Link styling reset */
 a
 {
-    text-decoration: none;
-    color : inherit;
+    text-decoration: none;           /* Remove underlines */
+    color : inherit;                 /* Inherit footer text color */
 }
 
+/* Course information section */
 #class
 {
-    margin : 0;
-    padding : 0;
-    min-width : 150px;
-    text-align: center;
+    margin : 0;                      /* No external margins */
+    padding : 0;                     /* No internal padding */
+    min-width : 150px;               /* Minimum width for text */
+    text-align: center;              /* Center-aligned text */
 }
 
+/* Main footer content layout */
 #footerContent
 {
-    width : 85%;
-    display : flex;
-    justify-content: space-between;
-    margin : 20px auto;
-    margin-bottom: 0;
+    width : 85%;                     /* 85% of container width */
+    display : flex;                  /* Horizontal layout */
+    justify-content: space-between;  /* Space between sections */
+    margin : 20px auto;              /* Center with vertical spacing */
+    margin-bottom: 0;                /* No bottom margin */
 }
 
+/* Modal popup container */
 .popupBox
 {
-    position : fixed;
-    width: 50%;
-    min-width : 500px;
-    align-items: center;
-    z-index : 1001;
-    display : flex;
-    flex-direction: column;
-    justify-content: center;
-    background-color: #0DB58A;
-    padding: 2% 0;
-    border-radius: 30px;
+    position : fixed;                /* Fixed positioning for modal */
+    width: 50%;                      /* Half viewport width */
+    min-width : 500px;               /* Minimum usable width */
+    align-items: center;             /* Center content vertically */
+    z-index : 1001;                  /* High z-index for modal */
+    display : flex;                  /* Flexbox layout */
+    flex-direction: column;          /* Stack content vertically */
+    justify-content: center;         /* Center content */
+    background-color: #0DB58A;       /* Brand green background */
+    padding: 2% 0;                   /* Percentage-based vertical padding */
+    border-radius: 30px;             /* Rounded corners */
 }
 
+/* Modal overlay background */
 .dim {
-  position: fixed;
+  position: fixed;                   /* Cover entire viewport */
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
+  width: 100vw;                      /* Full viewport width */
+  height: 100vh;                     /* Full viewport height */
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay */
+  display: flex;                     /* Flexbox for centering */
+  justify-content: center;           /* Center horizontally */
+  align-items: center;               /* Center vertically */
+  z-index: 1000;                     /* High z-index for modal behavior */
 }
 
+/* Modal close button positioning */
 .popupBox button
 {
-    width: fit-content;
-    align-self: flex-end;
-    margin-right : 5%;
+    width: fit-content;              /* Width based on content */
+    align-self: flex-end;            /* Align to right side */
+    margin-right : 5%;               /* Right margin for spacing */
 }
 
+/* Modal close button icon */
 .popupBox img
 {
-    width: 20px;
+    width: 20px;                     /* Icon size */
 }
 
-
+/* API documentation links styling */
 .APIdocs
 {
-    color : #F8FFE5;
-    align-self: flex-start;
-    margin-left : 10%;
-    margin-bottom : 5%;
-    width : 70%;
-    background-color: #0c9a76;
-    padding : 10px;
-    display : flex;
-    justify-content: space-between;
+    color : #F8FFE5;                 /* Light text */
+    align-self: flex-start;          /* Align to left side */
+    margin-left : 10%;               /* Left margin for spacing */
+    margin-bottom : 5%;              /* Bottom margin between links */
+    width : 70%;                     /* 70% of container width */
+    background-color: #0c9a76;       /* Darker green background */
+    padding : 10px;                  /* Internal padding */
+    display : flex;                  /* Flexbox layout */
+    justify-content: space-between;  /* Space between text and arrow */
 }
 
+/* API documentation link hover effect */
 .APIdocs:hover
 {
-    background-color: #0A8465;
+    background-color: #0A8465;       /* Even darker green on hover */
 }
 
+/* Responsive layout for smaller screens */
 @media only screen and (max-width : 1000px)
 {
     #footerContent
     {
-        max-width: 1500px;
-        display : flex;
-        flex-direction: column;
-        width : 60%;
-        margin : 20px auto;
-        padding : 0 50px;
-        margin-bottom: 0;
-        align-items: center;
-        justify-content: center;
+        max-width: 1500px;            /* Maximum width constraint */
+        display : flex;               /* Maintain flexbox */
+        flex-direction: column;       /* Stack sections vertically */
+        width : 60%;                  /* Narrower width for mobile */
+        margin : 20px auto;           /* Center with spacing */
+        padding : 0 50px;             /* Horizontal padding */
+        margin-bottom: 0;             /* No bottom margin */
+        align-items: center;          /* Center items horizontally */
+        justify-content: center;      /* Center content */
     }
-    
 }
