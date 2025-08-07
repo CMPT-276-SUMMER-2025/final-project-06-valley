@@ -116,11 +116,11 @@
 
 /* Feature cards container with modern layout */
 .cards {
-    display: flex;                  /* Horizontal layout */
-    justify-content: space-between; /* Even distribution */
-    gap: 10px;                      /* Small gap between cards */
-    flex-wrap: wrap;                /* Allow wrapping on smaller screens */
-    margin-top: 40px;               /* Top spacing from description */
-    margin-bottom: 40px;            /* Bottom spacing */
-    align-items: center;            /* Vertical centering */
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    align-items: center;
 }
