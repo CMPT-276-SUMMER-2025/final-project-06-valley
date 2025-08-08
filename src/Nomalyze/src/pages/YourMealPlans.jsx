@@ -208,20 +208,20 @@ export default function YourMealPlans() {
                             <span>Create a Meal Plan</span> 
                             <img className={styles.plus} src={plusSign} alt="plus sign"/>
                         </button>
-                        
-                        {/* CreateMealPlan modal component */}
-                        <CreateMealPlan 
-                            trigger={show} 
-                            onClose={() => setShow(false)} 
-                            onDone={(name) => {
-                                // When meal plan creation is complete:
-                                // 1. Close the modal
-                                setShow(false); 
-                                // 2. Navigate to the newly created meal plan
-                                navigate(`/meal-plan/${encodeURIComponent(name)}`);
-                            }}
-                        />    
                     </div>
+
+                    {/* CreateMealPlan modal component */}
+                    <CreateMealPlan 
+                        trigger={show} 
+                        onClose={() => setShow(false)} 
+                        onDone={(name) => {
+                            // When meal plan creation is complete:
+                            // 1. Close the modal
+                            setShow(false); 
+                            // 2. Navigate to the newly created meal plan
+                            navigate(`/meal-plan/${encodeURIComponent(name)}`);
+                        }}
+                    />    
 
                     {/* AI-powered meal plan generation section */}
                     <div className={styles.MealGeneratorContainer}>
