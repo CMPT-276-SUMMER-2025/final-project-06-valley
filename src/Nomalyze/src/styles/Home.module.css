@@ -156,13 +156,19 @@
 
 /* Feature cards container with modern layout */
 .cards {
-  display: flex;                    /* Flexbox layout for cards */
-  justify-content: space-between;   /* Even distribution */
-  gap: 2rem;                        /* Space between cards */
-  flex-wrap: wrap;                  /* Allow wrapping */
-  margin-top: 2rem;                 /* Top spacing */
-  margin-bottom: 2rem;              /* Bottom spacing */
-  align-items: stretch;             /* Equal height cards */
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .cards {
+    flex-wrap: nowrap;         /* Keep in one row on large screens */
+  }
 }
 
 /* Large desktop screens - align with navbar */
