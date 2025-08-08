@@ -2,27 +2,22 @@
  * 
  * Meal plan collection management interface
  * Features meal plan cards, dropdown menus, deletion confirmations, and creation buttons
- * Uses flexbox layout with responsive grid and modal overlays
+ * Uses consistent container alignment with navbar across all screen sizes
  */
 
-/* Main layout wrapper for meal plan items */
-.wrapper {
-    display: flex;                   /* Flexbox layout for meal plan items */
-    position: relative;              /* Positioning context for dropdowns */
-    flex-direction: column;          /* Stack meal plan elements vertically */
-}
-
+/* Main page wrapper with navbar compensation */
 .containerAll {
-    padding: 0 5%;
+    background-color: #F8FFE5;       /* Light cream background */
+    min-height: 100vh;               /* Full viewport height */
+    margin-top: 70px;                /* Account for fixed navbar */
+    padding-top: 2rem;               /* Top spacing after navbar */
 }
 
-/* Empty state message when no meal plans exist */
-.p {
-    color:#0DB58A;                   /* Brand green text color */
-    font-family: "Gabarito";         /* Brand typography */
-    font-size: 25px;                 /* Large font size for visibility */
-    margin: 0 0 20px 0;                       /* No external margins */
-    width : 100%;                   /* Give a seperate line to empty meal plan message */
+/* Page content container with consistent alignment */
+.pageContainer {
+    max-width: 75rem;                /* Consistent max-width with navbar */
+    margin: 0 auto;                  /* Center container horizontally */
+    padding: 0 5%;                   /* Consistent padding with navbar */
 }
 
 /* Page title styling */
@@ -30,17 +25,34 @@
     color: #0DB58A;                  /* Brand green color */
     font-family: 'Gabarito';         /* Brand typography */
     font-weight: 600;                /* Semi-bold weight for emphasis */
-    font-size: 70px;                 /* Large, prominent title size */              /* Left padding for alignment */
+    font-size: clamp(2.5rem, 5vw, 4.375rem); /* Responsive title size (70px max) */
+    margin: 0 0 1rem 0;              /* Clean margins with bottom spacing */
 }
 
-/* Main container for meal plan cards and creation button */
+/* Empty state message when no meal plans exist */
+.p {
+    color: #0DB58A;                  /* Brand green text color */
+    font-family: "Gabarito";         /* Brand typography */
+    font-size: clamp(1.25rem, 2vw, 1.5625rem); /* Responsive font size (25px max) */
+    margin: 0 0 1.25rem 0;           /* Bottom margin for spacing */
+    line-height: 1.4;                /* Comfortable line height */
+}
+
+/* Main container for meal plan cards and creation buttons */
 .container {
     display: flex;                   /* Flexbox for card layout */
-    gap: 20px;                       /* Space between meal plan cards */
+    gap: 1.25rem;                    /* Space between meal plan cards */
     flex-wrap: wrap;                 /* Allow wrapping on smaller screens */
-    margin-top: 40px;                /* Top spacing from title */
-    margin-bottom: 40px;             /* Bottom spacing before footer */
-    align-items: center;             /* Vertical centering of cards */
+    margin-top: 2.5rem;              /* Top spacing from title */
+    margin-bottom: 2.5rem;           /* Bottom spacing before footer */
+    align-items: flex-start;         /* Align cards to top */
+}
+
+/* Main layout wrapper for meal plan items */
+.wrapper {
+    display: flex;                   /* Flexbox layout for meal plan items */
+    position: relative;              /* Positioning context for dropdowns */
+    flex-direction: column;          /* Stack meal plan elements vertically */
 }
 
 /* Individual meal plan card container */
@@ -50,6 +62,14 @@
     border-radius: 15px;             /* Rounded corners */
     padding: 15px;                   /* Internal padding */
     display: flex;                   /* Flexbox for card contents */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Smooth hover effects */
+    cursor: pointer;                 /* Interactive cursor */
+}
+
+/* Hover effect for meal plan cards */
+.mealplancontainer:hover {
+    transform: translateY(-2px);     /* Subtle lift effect */
+    box-shadow: 0 4px 12px rgba(13, 181, 138, 0.2); /* Gentle shadow */
 }
 
 /* Clickable meal plan link area */
@@ -61,13 +81,19 @@
     text-decoration: none;           /* Remove link underline */
     color: #F8FFE5;                  /* Light text on dark background */
     font-family: 'Gabarito';         /* Brand typography */
-    font-size: 25px;                 /* Large, readable font size */
-    cursor: pointer;                 /* Interactive cursor */
+    font-size: clamp(1.25rem, 2vw, 1.5625rem); /* Responsive font size (25px max) */
+}
+
+/* Meal plan text content */
+.text {
+    flex: 1;                         /* Take available space */
+    margin-right: 0.5rem;            /* Space from dropdown button */
 }
 
 /* Options menu dots icon */
 .dots {
     width: 18px;                     /* Small icon size */
+    height: auto;                    /* Maintain aspect ratio */
 }
 
 /* Create new meal plan card container */
@@ -76,6 +102,13 @@
     background-color: #0DB58A;       /* Brand green background */
     border-radius: 15px;             /* Rounded corners */
     padding: 15px;                   /* Internal padding */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Smooth hover effects */
+}
+
+/* Hover effect for create plan card */
+.createplancontainer:hover {
+    transform: translateY(-2px);     /* Subtle lift effect */
+    box-shadow: 0 4px 12px rgba(13, 181, 138, 0.2); /* Gentle shadow */
 }
 
 /* Create meal plan button */
@@ -88,13 +121,14 @@
     text-decoration: none;           /* No text decoration */
     color: #F8FFE5;                  /* Light text color */
     font-family: 'Gabarito';         /* Brand typography */
-    font-size: 25px;                 /* Large font size matching meal plan cards */
+    font-size: clamp(1.25rem, 2vw, 1.5625rem); /* Responsive font size matching meal plan cards */
     cursor: pointer;                 /* Interactive cursor */
 }
 
 /* Dropdown trigger container */
 .dropdown {
     display: flex;                   /* Flexbox for dropdown button */
+    align-items: center;             /* Center the button */
 }
 
 /* Dropdown options menu */
@@ -107,6 +141,7 @@
     top: 100%;                       /* Position below trigger */
     z-index: 100;                    /* High z-index for overlay behavior */
     gap: 3px;                        /* Small gap between option buttons */
+    margin-top: 5px;                 /* Small gap from trigger */
 }
 
 /* Individual option button styling */
@@ -114,29 +149,46 @@
     all: unset;                      /* Remove all default button styles */
     background-color: #0A8465;       /* Dark green background */
     color: #F8FFE5;                  /* Light text color */
-    padding: 7px;                    /* Internal padding */
+    padding: 7px 10px;               /* Internal padding */
     border-radius: 10px;             /* Rounded corners */
     cursor: pointer;                 /* Interactive cursor */
     font-family: "Gabarito";         /* Brand typography */
     width: 140px;                    /* Fixed width for consistency */
+    font-size: 0.875rem;             /* Slightly smaller font */
+    transition: background-color 0.2s ease; /* Smooth hover effect */
+}
+
+/* Hover effect for option buttons */
+.optionButton:hover {
+    background-color: #085a47;       /* Darker green on hover */
 }
 
 /* Delete button content layout */
 .deleteButton {
     display: flex;                   /* Horizontal layout */
     align-items: center;             /* Vertical centering */
+    justify-content: space-between;  /* Space between text and icon */
     gap: 6px;                        /* Space between text and icon */
 }
 
 /* Trash icon sizing */
 .trash {
-    width: 10px;                     /* Small trash icon */
+    width: 12px;                     /* Small trash icon */
+    height: auto;                    /* Maintain aspect ratio */
 }
 
 /* Dots menu trigger button */
 .dotsButton {
     all: unset;                      /* Remove all default button styles */
     cursor: pointer;                 /* Interactive cursor */
+    padding: 0.25rem;                /* Small padding for better click area */
+    border-radius: 4px;              /* Subtle rounded corners */
+    transition: background-color 0.2s ease; /* Smooth hover effect */
+}
+
+/* Hover effect for dots button */
+.dotsButton:hover {
+    background-color: rgba(248, 255, 229, 0.2); /* Light hover background */
 }
 
 /* Modal overlay background for confirmations */
@@ -146,8 +198,9 @@
     left: 0;                         /* Start from left */
     width: 100vw;                    /* Full viewport width */
     height: 100vh;                   /* Full viewport height */
-    background-color: rgba(0,0,0,0.2); /* Semi-transparent dark overlay */
+    background-color: rgba(0,0,0,0.4); /* Semi-transparent dark overlay */
     z-index: 99;                     /* High z-index for modal behavior */
+    backdrop-filter: blur(2px);      /* Subtle blur effect */
 }
 
 /* Warning modal container for delete confirmation */
@@ -159,37 +212,110 @@
     transform: translate(-50%, -50%); /* Perfect centering with transform */
     z-index: 100;                    /* Higher z-index than overlay */
     background-color: #0DB58A;       /* Brand green background */
-    border-radius: 10px;             /* Rounded corners */
-    padding: 15px;                   /* Internal padding */
+    border-radius: 15px;             /* Rounded corners */
+    padding: 2rem;                   /* Generous internal padding */
     flex-direction: column;          /* Stack elements vertically */
     align-items: center;             /* Center items horizontally */
     text-align: center;              /* Center-aligned text */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); /* Drop shadow */
+    max-width: 90vw;                 /* Responsive width constraint */
 }
 
 /* Warning message text styling */
 .warn {
-    color:#F8FFE5;                   /* Light text color */
+    color: #F8FFE5;                  /* Light text color */
     font-family: "Gabarito";         /* Brand typography */
+    font-size: clamp(1.125rem, 2vw, 1.5rem); /* Responsive font size */
+    margin: 0 0 1.5rem 0;            /* Bottom margin */
+    line-height: 1.4;                /* Comfortable line height */
 }
 
 /* Container for warning modal buttons */
 .warnButtonContainer {
     display: flex;                   /* Horizontal layout */
-    gap: 50px;                       /* Large gap between yes/no buttons */
+    gap: 1.5rem;                     /* Space between yes/no buttons */
+    flex-wrap: wrap;                 /* Allow wrapping on small screens */
+    justify-content: center;         /* Center buttons */
+}
+
+/* Warning button styling */
+.warnButton {
+    min-width: 80px;                 /* Minimum button width */
+    padding: 0.75rem 1.5rem;         /* Button padding */
+    font-size: 1rem;                 /* Standard font size */
 }
 
 /* Plus icon for create button */
 .plus {
     width: 18px;                     /* Small plus icon size */
+    height: auto;                    /* Maintain aspect ratio */
+}
+
+/* Meal Generator container */
+.MealGeneratorContainer {
+    width: 100%;                     /* Full container width */
+    margin-top: 1rem;                /* Top spacing */
 }
 
 /* Footer section with top spacing */
-.footer
-{
-    margin-top : 50px;               /* Fixed top margin for consistent spacing */
+.footer {
+    margin-top: 3rem;                /* Top margin for separation */
 }
 
-.footer
-{
-    margin-top : 50px;
+/* Responsive adjustments for tablets */
+@media (max-width: 768px) {
+    .containerAll {
+        margin-top: 60px;            /* Account for smaller navbar */
+    }
+    
+    .container {
+        justify-content: center;     /* Center cards on tablets */
+        gap: 1rem;                   /* Reduced gap */
+    }
+    
+    .title {
+        text-align: center;          /* Center title on tablets */
+    }
+    
+    .p {
+        text-align: center;          /* Center empty message */
+    }
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 480px) {
+    .containerAll {
+        margin-top: 55px;            /* Account for mobile navbar */
+        padding-top: 1rem;           /* Reduced top padding */
+    }
+    
+    .pageContainer {
+        padding: 0 4%;               /* Reduced padding on mobile */
+    }
+    
+    .container {
+        flex-direction: column;      /* Stack cards vertically */
+        align-items: center;         /* Center cards */
+        gap: 1rem;                   /* Consistent gap */
+    }
+    
+    .mealplancontainer,
+    .createplancontainer {
+        width: 100%;                 /* Full width on mobile */
+        max-width: 300px;            /* But don't exceed card size */
+    }
+    
+    .warnWrapper {
+        padding: 1.5rem;             /* Reduced modal padding */
+        margin: 0 1rem;              /* Side margins for mobile */
+    }
+    
+    .warnButtonContainer {
+        flex-direction: column;      /* Stack buttons vertically */
+        gap: 0.75rem;                /* Reduced gap */
+    }
+    
+    .warnButton {
+        width: 100%;                 /* Full width buttons on mobile */
+    }
 }

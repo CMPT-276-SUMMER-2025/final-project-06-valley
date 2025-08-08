@@ -10,7 +10,6 @@ import Rename from "../components/RenameMealPlan";
 import Footer from '../components/Footer.jsx';
 import MealGenerator from "../components/MealGenerator";
 
-
 /**
  * YourMealPlans Component
  * 
@@ -18,7 +17,7 @@ import MealGenerator from "../components/MealGenerator";
  * Features include viewing, creating, renaming, and deleting meal plans.
  * Integrates with localStorage for persistent data management and provides
  * multiple ways to create meal plans (manual creation and AI generation).
- * Includes confirmation dialogs for destructive actions.
+ * Uses consistent container alignment with navbar across all screen sizes.
  * 
  * @returns {JSX.Element} The complete meal plans management interface
  */
@@ -122,148 +121,151 @@ export default function YourMealPlans() {
 
     return (
         <div className={styles.containerAll}>
-            {/* Page title */}
-            <h1 className={styles.title}>Your Meal Plans</h1>
+            {/* Page content container with consistent alignment */}
+            <div className={styles.pageContainer}>
+                {/* Page title */}
+                <h1 className={styles.title}>Your Meal Plans</h1>
 
-            <div className={styles.container}>
-                {/* Conditional rendering based on whether meal plans exist */}
-                {mealPlans.length === 0 ? (
-                    // Empty state message when no meal plans exist
-                    <p className={styles.p}>
-                        Nothing here so far! Create a new meal plan
-                    </p>
-                ) : (
-                    // Meal plans list when plans exist
-                    mealPlans
-                        .filter((plan) => plan && plan.name) // Filter out invalid plans
-                        .map((plan, index) => (
-                            <div key={plan.name} className={styles.wrapper}>
-                                {/* Individual meal plan container */}
-                                <div className={styles.mealplancontainer}>
-                                    {/* Clickable link to meal plan overview page */}
-                                    <Link 
-                                        state={{mealPlanName: plan.name}} 
-                                        className={styles.mealplan} 
-                                        key={index} 
-                                        to={`/meal-plan/${encodeURIComponent(plan.name)}`}
-                                    >
-                                        <span className={styles.text}>{plan.name}</span>
-                                    </Link>
-
-                                    {/* Options dropdown menu trigger */}
-                                    <div className={styles.dropdown}>
-                                        <button 
-                                            className={styles.dotsButton} 
-                                            onClick={() => setShowOptions(
-                                                showOptions === plan.name ? null : plan.name
-                                            )}
+                <div className={styles.container}>
+                    {/* Conditional rendering based on whether meal plans exist */}
+                    {mealPlans.length === 0 ? (
+                        // Empty state message when no meal plans exist
+                        <p className={styles.p}>
+                            Nothing here so far! Create a new meal plan
+                        </p>
+                    ) : (
+                        // Meal plans list when plans exist
+                        mealPlans
+                            .filter((plan) => plan && plan.name) // Filter out invalid plans
+                            .map((plan, index) => (
+                                <div key={plan.name} className={styles.wrapper}>
+                                    {/* Individual meal plan container */}
+                                    <div className={styles.mealplancontainer}>
+                                        {/* Clickable link to meal plan overview page */}
+                                        <Link 
+                                            state={{mealPlanName: plan.name}} 
+                                            className={styles.mealplan} 
+                                            key={index} 
+                                            to={`/meal-plan/${encodeURIComponent(plan.name)}`}
                                         >
-                                            <img className={styles.dots} src={dots} alt="3 dots"/>
-                                        </button>
-                                    </div>
-                                </div>
-                                
-                                {/* Conditional options menu when activated */}
-                                {showOptions === plan.name && (
-                                    <div key={plan.name} className={styles.options}>
-                                        {/* Rename meal plan option */}
-                                        <Rename 
-                                            className={styles.optionButton} 
-                                            name={plan.name} 
-                                            onRenameComplete={onRenameComplete} 
-                                            onCancel={() => setShowOptions(null)}
-                                        />
-                                        
-                                        {/* Delete meal plan option */}
-                                        <button className={styles.optionButton}>
-                                            <div 
-                                                className={styles.deleteButton} 
-                                                onClick={() => {
-                                                    setWarn(plan.name); 
-                                                    setShowOptions(null)
-                                                }}
+                                            <span className={styles.text}>{plan.name}</span>
+                                        </Link>
+
+                                        {/* Options dropdown menu trigger */}
+                                        <div className={styles.dropdown}>
+                                            <button 
+                                                className={styles.dotsButton} 
+                                                onClick={() => setShowOptions(
+                                                    showOptions === plan.name ? null : plan.name
+                                                )}
                                             >
-                                                <span>Delete Meal Plan</span>
-                                                <img 
-                                                    className={styles.trash} 
-                                                    src={trash} 
-                                                    alt="trash button"
-                                                />
-                                            </div>
-                                        </button>
+                                                <img className={styles.dots} src={dots} alt="3 dots"/>
+                                            </button>
+                                        </div>
                                     </div>
-                                )}
-                            </div>
-                        ))
-                )}
-
-                {/* Deletion confirmation modal */}
-                {warn && (
-                    <>
-                        {/* Modal overlay background */}
-                        <div className={styles.overlay}></div>
+                                    
+                                    {/* Conditional options menu when activated */}
+                                    {showOptions === plan.name && (
+                                        <div key={plan.name} className={styles.options}>
+                                            {/* Rename meal plan option */}
+                                            <Rename 
+                                                className={styles.optionButton} 
+                                                name={plan.name} 
+                                                onRenameComplete={onRenameComplete} 
+                                                onCancel={() => setShowOptions(null)}
+                                            />
+                                            
+                                            {/* Delete meal plan option */}
+                                            <button className={styles.optionButton}>
+                                                <div 
+                                                    className={styles.deleteButton} 
+                                                    onClick={() => {
+                                                        setWarn(plan.name); 
+                                                        setShowOptions(null)
+                                                    }}
+                                                >
+                                                    <span>Delete Meal Plan</span>
+                                                    <img 
+                                                        className={styles.trash} 
+                                                        src={trash} 
+                                                        alt="trash button"
+                                                    />
+                                                </div>
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                            ))
+                    )}
                         
-                        {/* Confirmation dialog */}
-                        <div className={styles.warnWrapper}>
-                            <h1 className={styles.warn}>
-                                Are you sure you want delete {warn} ?
-                            </h1>
-                            
-                            {/* Confirmation buttons */}
-                            <div className={styles.warnButtonContainer}>
-                                {/* Confirm deletion button */}
-                                <Button 
-                                    text="Yes" 
-                                    bvariant="darkGreen" 
-                                    className={styles.warnButton} 
-                                    onClick={() => onDelete(warn)}
-                                />
-                                
-                                {/* Cancel deletion button */}
-                                <Button 
-                                    text="No" 
-                                    bvariant="darkGreen" 
-                                    className={styles.warnButton} 
-                                    onClick={() => {
-                                        setWarn(null); 
-                                        setShowOptions(null)
-                                    }}
-                                />
-                            </div>
-                        </div>
-                    </>
-                )}
-                    
-                {/* Manual meal plan creation section */}
-                <div className={styles.createplancontainer}>
-                    <button 
-                        className={styles.createplan} 
-                        type="button" 
-                        onClick={() => setShow(true)}
-                    > 
-                        <span>Create a Meal Plan</span> 
-                        <img className={styles.plus} src={plusSign} alt="plus sign"/>
-                    </button>
-                    
-                    {/* CreateMealPlan modal component */}
-                    <CreateMealPlan 
-                        trigger={show} 
-                        onClose={() => setShow(false)} 
-                        onDone={(name) => {
-                            // When meal plan creation is complete:
-                            // 1. Close the modal
-                            setShow(false); 
-                            // 2. Navigate to the newly created meal plan
-                            navigate(`/meal-plan/${encodeURIComponent(name)}`);
-                        }}
-                    />    
-                </div>
+                    {/* Manual meal plan creation section */}
+                    <div className={styles.createplancontainer}>
+                        <button 
+                            className={styles.createplan} 
+                            type="button" 
+                            onClick={() => setShow(true)}
+                        > 
+                            <span>Create a Meal Plan</span> 
+                            <img className={styles.plus} src={plusSign} alt="plus sign"/>
+                        </button>
+                        
+                        {/* CreateMealPlan modal component */}
+                        <CreateMealPlan 
+                            trigger={show} 
+                            onClose={() => setShow(false)} 
+                            onDone={(name) => {
+                                // When meal plan creation is complete:
+                                // 1. Close the modal
+                                setShow(false); 
+                                // 2. Navigate to the newly created meal plan
+                                navigate(`/meal-plan/${encodeURIComponent(name)}`);
+                            }}
+                        />    
+                    </div>
 
-                {/* AI-powered meal plan generation section */}
-                <div className={styles.MealGeneratorContainer}>
-                    <MealGenerator />
+                    {/* AI-powered meal plan generation section */}
+                    <div className={styles.MealGeneratorContainer}>
+                        <MealGenerator />
+                    </div>
                 </div>
             </div>
+
+            {/* Deletion confirmation modal */}
+            {warn && (
+                <>
+                    {/* Modal overlay background */}
+                    <div className={styles.overlay}></div>
+                    
+                    {/* Confirmation dialog */}
+                    <div className={styles.warnWrapper}>
+                        <h1 className={styles.warn}>
+                            Are you sure you want delete {warn}?
+                        </h1>
+                        
+                        {/* Confirmation buttons */}
+                        <div className={styles.warnButtonContainer}>
+                            {/* Confirm deletion button */}
+                            <Button 
+                                text="Yes" 
+                                bvariant="darkGreen" 
+                                className={styles.warnButton} 
+                                onClick={() => onDelete(warn)}
+                            />
+                            
+                            {/* Cancel deletion button */}
+                            <Button 
+                                text="No" 
+                                bvariant="darkGreen" 
+                                className={styles.warnButton} 
+                                onClick={() => {
+                                    setWarn(null); 
+                                    setShowOptions(null)
+                                }}
+                            />
+                        </div>
+                    </div>
+                </>
+            )}
             
             {/* Footer section */}
             <div className={styles.footer}>
