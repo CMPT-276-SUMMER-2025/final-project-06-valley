@@ -5,19 +5,20 @@
  * Uses consistent container alignment with navbar across all screen sizes
  */
 
-/* Main page wrapper with navbar compensation */
-.containerAll {
-    background-color: #F8FFE5;       /* Light cream background */
-    min-height: 100vh;               /* Full viewport height */
-    margin-top: 70px;                /* Account for fixed navbar */
-    padding-top: 2rem;               /* Top spacing after navbar */
+/* Main layout wrapper for meal plan items */
+.wrapper {
+    display: flex;                   /* Flexbox layout for meal plan items */
+    position: relative;              /* Positioning context for dropdowns */
+    flex-direction: column;          /* Stack meal plan elements vertically */
 }
 
-/* Page content container with consistent alignment */
-.pageContainer {
-    max-width: 75rem;                /* Consistent max-width with navbar */
-    margin: 0 auto;                  /* Center container horizontally */
-    padding: 0 5%;                   /* Consistent padding with navbar */
+/* Empty state message when no meal plans exist */
+.p {
+    color:#0DB58A;                   /* Brand green text color */
+    font-family: "Gabarito";         /* Brand typography */
+    font-size: 25px;                 /* Large font size for visibility */
+    margin: 0 0 20px 0;                       /* No external margins */
+    width : 100%;                   /* Give a seperate line to empty meal plan message */
 }
 
 /* Page title styling */
@@ -25,8 +26,8 @@
     color: #0DB58A;                  /* Brand green color */
     font-family: 'Gabarito';         /* Brand typography */
     font-weight: 600;                /* Semi-bold weight for emphasis */
-    font-size: clamp(2.5rem, 5vw, 4.375rem); /* Responsive title size (70px max) */
-    margin: 0 0 1rem 0;              /* Clean margins with bottom spacing */
+    font-size: 70px;                 /* Large, prominent title size */
+    padding-left: 20px;              /* Left padding for alignment */
 }
 
 /* Empty state message when no meal plans exist */
@@ -40,6 +41,7 @@
 
 /* Main container for meal plan cards and creation buttons */
 .container {
+    padding-left: 20px;              /* Left padding matching title */
     display: flex;                   /* Flexbox for card layout */
     gap: 1.25rem;                    /* Space between meal plan cards */
     flex-wrap: wrap;                 /* Allow wrapping on smaller screens */

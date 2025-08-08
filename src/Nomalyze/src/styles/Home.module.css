@@ -15,15 +15,14 @@
 
 /* Hero section with improved layout and typography */
 .hero {
-  max-width: 75rem;                 /* Consistent max-width with navbar */
-  margin: 0 auto;                   /* Center container horizontally */
-  padding: 3rem 5%;                 /* Consistent padding with navbar */
   display: flex;                    /* Side-by-side layout */
   justify-content: space-between;   /* Space between text and image */
   align-items: center;              /* Vertical centering */
+  margin-top: 30px;                 /*margin for the top*/  
+  padding-left: 20px;               /*padding for left side*/
+  padding-right: 20px;              /*padding for right side*/
   background-color: #F8FFE5;        /* Light background */
-  min-height: 60vh;                 /* Minimum height for visual impact */
-  gap: 2rem;                        /* Space between text and image */
+  flex-direction: row;
 }
 
 /* Hero text content container */
