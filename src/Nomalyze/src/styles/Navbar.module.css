@@ -21,7 +21,7 @@
 .navContainer {
   max-width: 1200px;               /* Maximum width for large screens */
   margin: 0 auto;                  /* Center container horizontally */
-  padding: 0 5%;                /* Large horizontal padding for desktop */
+  padding: 0 100px;                /* Large horizontal padding for desktop */
   display: flex;                   /* Flexbox layout for navbar elements */
   justify-content: space-between;  /* Space between logo and navigation menu */
   align-items: center;             /* Vertical centering of navbar content */

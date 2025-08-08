@@ -121,7 +121,7 @@ export default function YourMealPlans() {
     }
 
     return (
-        <div className={styles.containerAll}>
+        <div>
             {/* Page title */}
             <h1 className={styles.title}>Your Meal Plans</h1>
 

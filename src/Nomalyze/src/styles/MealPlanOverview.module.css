@@ -7,7 +7,7 @@
 
 /* Main container with consistent padding and typography */
 .container {
-  padding: 0 5%;                 /* Internal spacing around content */
+  padding: 1.25rem;                 /* Internal spacing around content */
   background-color: #f8ffe5;        /* Light cream background */
   color: #333;                      /* Dark text for readability */
   font-family: 'Gabarito', sans-serif; /* Brand typography */
