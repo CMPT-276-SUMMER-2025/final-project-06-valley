@@ -120,12 +120,34 @@ export default function YourMealPlans() {
     }
 
     return (
-        <div className={styles.containerAll}>
-            {/* Page content container with consistent alignment */}
-            <div className={styles.pageContainer}>
-                {/* Page title */}
-                <h1 className={styles.title}>Your Meal Plans</h1>
+        <div>
+            {/* Page title */}
+            <h1 className={styles.title}>Your Meal Plans</h1>
 
+            <div className={styles.container}>
+                {/* Conditional rendering based on whether meal plans exist */}
+                {mealPlans.length === 0 ? (
+                    // Empty state message when no meal plans exist
+                    <p className={styles.p}>
+                        Nothing here so far! Create a new meal plan
+                    </p>
+                ) : (
+                    // Meal plans list when plans exist
+                    mealPlans
+                        .filter((plan) => plan && plan.name) // Filter out invalid plans
+                        .map((plan, index) => (
+                            <div key={plan.name} className={styles.wrapper}>
+                                {/* Individual meal plan container */}
+                                <div className={styles.mealplancontainer}>
+                                    {/* Clickable link to meal plan overview page */}
+                                    <Link 
+                                        state={{mealPlanName: plan.name}} 
+                                        className={styles.mealplan} 
+                                        key={index} 
+                                        to={`/meal-plan/${encodeURIComponent(plan.name)}`}
+                                    >
+                                        <span className={styles.text}>{plan.name}</span>
+                                    </Link>
                 <div className={styles.container}>
                     {/* Conditional rendering based on whether meal plans exist */}
                     {mealPlans.length === 0 ? (

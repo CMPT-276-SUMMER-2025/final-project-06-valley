@@ -34,9 +34,6 @@ export default function AddFoodMenu({ mealPlanName, isOpen, onClose, onAddFood, 
     // State to control AddFoodForm visibility and track selected food item
     const [showForm, setShowForm] = useState(null);
 
-    // State to control animations
-    const [render, setRender] = useState(isOpen)
-
     /**
      * Effect hook to automatically open file dialog when barcode scanner is shown
      * Ensures the file picker opens immediately when user clicks barcode button
@@ -47,20 +44,11 @@ export default function AddFoodMenu({ mealPlanName, isOpen, onClose, onAddFood, 
         }
     }, [showScanned]);
 
-    useEffect(() => {
-        if (isOpen) {
-            setRender(true)
-        } else {
-            const timeoutId = setTimeout(() => setRender(false), 1000)
-            return () => clearTimeout(timeoutId)
-        }
-    }, [isOpen])
-
     // Retrieve food search history from localStorage, defaulting to empty array
     const history = JSON.parse(localStorage.getItem("History")) || [];
 
     // Early return if menu is not open - prevents rendering when closed
-    if (!render) return null;
+    if (!isOpen) return null;
 
     return (
         <>
@@ -71,7 +59,7 @@ export default function AddFoodMenu({ mealPlanName, isOpen, onClose, onAddFood, 
             >
                 {/* Menu container with sliding animation - prevents event bubbling */}
                 <div 
-                    className={`${styles.menuContainer} ${isOpen ? styles.menuOpen : styles.menuClose}`}
+                    className={`${styles.menuContainer} ${isOpen ? styles.menuOpen : ''}`}
                     onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside menu
                 >
                     {/* Top section containing header and main controls */}
