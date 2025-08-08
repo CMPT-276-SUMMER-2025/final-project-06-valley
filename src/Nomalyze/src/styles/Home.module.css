@@ -1,8 +1,8 @@
 /* Home Page Styles
  * 
  * Landing page layout with hero section, banner, and feature cards
- * Features responsive design, brand typography, and interactive elements
- * Uses flexbox for modern layout patterns
+ * Features responsive design, brand typography, and consistent container alignment
+ * Uses standardized layout patterns matching navbar and other pages
  */
 
 /* Global app container */
@@ -10,9 +10,10 @@
   background-color: #F8FFE5;        /* Light cream background */
   color: #333;                      /* Dark text for readability */
   font-family: 'Gabarito', sans-serif; /* Brand typography */
+  margin-top: 70px;                 /* Account for fixed navbar height */
 }
 
-/* Hero section with split layout */
+/* Hero section with improved layout and typography */
 .hero {
   display: flex;                    /* Side-by-side layout */
   justify-content: space-between;   /* Space between text and image */
@@ -26,37 +27,46 @@
 
 /* Hero text content container */
 .heroText {
-  max-width: 50%;                   /* Half the hero section width */
+  flex: 1;                          /* Take available space */
+  max-width: 45%;                   /* Limit width for readability */
+  display: flex;                    /* Flexbox for content alignment */
+  flex-direction: column;           /* Stack title and description */
+  justify-content: center;          /* Center content vertically */
 }
 
-/* Main hero title with large typography */
+/* Main hero title with responsive typography */
 .heroText h1 {
-  font-size: 13vw;                 /* Extra large title for impact */
+  font-size: clamp(3rem, 8vw, 6rem); /* Responsive font size with limits */
   font-weight: 800;                 /* Heavy font weight */
   color: #0DB58A;                   /* Brand green color */
-  margin-top: -8rem;                /* Negative margin for tight spacing */
-  margin-bottom: 1rem;              /* Space below title */
+  margin: 0 0 1.5rem 0;             /* Clean margins with bottom spacing */
+  line-height: 0.9;                 /* Tight line height for impact */
+  letter-spacing: -0.02em;          /* Subtle negative letter spacing */
 }
 
 /* Hero description paragraph */
 .heroText p {
-  font-size: 2.5vw;                /* Large, readable text */
+  font-size: clamp(1rem, 1.5vw, 1.25rem); /* Responsive description text */
   margin-bottom: 2rem;              /* Space below description */
   color: #444;                      /* Slightly darker gray */
+  line-height: 1.6;                 /* Comfortable reading line height */
+  max-width: 90%;                   /* Prevent overly long lines */
 }
 
 /* Container for hero action buttons */
 .heroButtons {
   display: flex;                    /* Horizontal button layout */
   gap: 1rem;                        /* Space between buttons */
+  flex-wrap: wrap;                  /* Allow wrapping on small screens */
 }
 
-/* Hero image container sizing */
+/* Hero image container with improved responsive behavior */
 .heroImage {
-  width: 50%;                       /* Take up 50% of the container */
-  max-width: 100%;                  /* Prevent image from exceeding container width */
-  object-fit: cover;                /* Scale image to fill while maintaining aspect ratio */
-  
+  flex: 1;                          /* Take remaining space */
+  max-width: 50%;                   /* Limit maximum width */
+  height: auto;                     /* Maintain aspect ratio */
+  object-fit: contain;              /* Scale image appropriately */
+  display: block;                   /* Block display for proper sizing */
 }
 
 /* Primary button styling */
@@ -69,11 +79,13 @@
   font-size: 1rem;                  /* Standard font size */
   cursor: pointer;                  /* Interactive cursor */
   transition: 0.3s;                 /* Smooth transitions */
+  font-family: 'Gabarito', sans-serif; /* Brand typography */
 }
 
 /* Primary button hover effect */
 .primaryBtn:hover {
   background-color: #0aa078;        /* Darker green on hover */
+  transform: translateY(-1px);      /* Subtle lift effect */
 }
 
 /* Banner section with brand message */
@@ -81,25 +93,37 @@
   background-color: #0DB58A;        /* Brand green background */
   text-align: center;               /* Center-aligned content */
   color: white;                     /* White text on green */
-  padding: 2rem 1rem;               /* Vertical and horizontal padding */
+  padding: 3rem 5%;                 /* Consistent padding */
+  position: relative;               /* Positioning context */
 }
 
 /* Banner text styling */
 .banner p {
-  color : #F8FFE5;
+  color: #F8FFE5;                   /* Light cream text */
+  font-size: clamp(1rem, 2vw, 1.125rem); /* Responsive font size */
+  max-width: 75rem;                 /* Match container max-width */
+  margin: 0 auto 1rem auto;         /* Center with bottom spacing */
+  line-height: 1.6;                 /* Comfortable reading line height */
 }
 
-/* Banner logo styling */
-.bannerLogo {
-  margin-top: 0.5rem;               /* Top spacing */
-  font-size: 1.5rem;                /* Medium-large font size */
-  font-weight: bold;                /* Bold text */
+/* Inline logo container in banner */
+.logoInline {
+  display: flex;                    /* Flexbox for centering */
+  justify-content: center;          /* Center logo horizontally */
+  align-items: center;              /* Center logo vertically */
 }
 
-/* Meal plans feature section */
+/* Logo image in banner */
+.logoInline img {
+  height: 2rem;                     /* Appropriate size for inline logo */
+  width: auto;                      /* Maintain aspect ratio */
+}
+
+/* Meal plans feature section with consistent container */
 .mealPlans {
-  position: relative;               /* Positioning context */
-  padding: 4rem 8rem;               /* Generous padding matching hero */
+  max-width: 75rem;                 /* Consistent max-width */
+  margin: 0 auto;                   /* Center container */
+  padding: 4rem 5%;                 /* Consistent padding */
   background-color: #F8FFE5;        /* Light background */
 }
 
@@ -108,35 +132,132 @@
   display: flex;                    /* Horizontal layout */
   justify-content: space-between;   /* Space between title and button */
   align-items: center;              /* Vertical centering */
+  margin-bottom: 1.5rem;            /* Space below header */
+  flex-wrap: wrap;                  /* Allow wrapping on smaller screens */
+  gap: 1rem;                        /* Space between elements when wrapped */
 }
 
 /* Meal plans section title */
 .mealPlansHeader h2 {
-  font-size: 2rem;                  /* Large section title */
+  font-size: clamp(1.75rem, 3vw, 2.5rem); /* Responsive title size */
   color: #0DB58A;                   /* Brand green color */
+  margin: 0;                        /* Remove default margins */
+  font-weight: 700;                 /* Bold font weight */
 }
 
 /* Meal plans description text */
 .mealPlansDesc {
-  margin: 0 0 1rem 0;               /* Bottom margin only */
-  max-width: 100%;                  /* Full available width */
+  margin: 0 0 2rem 0;               /* Bottom margin only */
   color: #555;                      /* Medium gray text */
   text-align: left;                 /* Left-aligned text */
+  line-height: 1.6;                 /* Comfortable reading line height */
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem); /* Responsive font size */
 }
 
 /* Feature cards container with modern layout */
 .cards {
-    display: flex;
-    justify-content: space-between;
-    gap: 2rem;
-    flex-wrap: wrap;
-    margin-top: 40px;
-    margin-bottom: 40px;
-    align-items: center;
+  display: flex;                    /* Flexbox layout for cards */
+  justify-content: space-between;   /* Even distribution */
+  gap: 2rem;                        /* Space between cards */
+  flex-wrap: wrap;                  /* Allow wrapping */
+  margin-top: 2rem;                 /* Top spacing */
+  margin-bottom: 2rem;              /* Bottom spacing */
+  align-items: stretch;             /* Equal height cards */
 }
 
-@media (min-width: 1024px) {
+/* Large desktop screens - align with navbar */
+@media (min-width: 1200px) {
+  .hero {
+    padding-left: 15%;              /* Match navbar alignment on very large screens */
+    padding-right: 15%;             /* Match navbar alignment on very large screens */
+  }
+  
+  .mealPlans {
+    padding-left: 15%;              /* Match navbar alignment */
+    padding-right: 15%;             /* Match navbar alignment */
+  }
+  
+  .banner {
+    padding-left: 15%;              /* Match navbar alignment */
+    padding-right: 15%;             /* Match navbar alignment */
+  }
+}
+
+/* Tablet responsive adjustments */
+@media (max-width: 768px) {
+  .app {
+    margin-top: 60px;               /* Account for smaller navbar */
+  }
+  
+  .hero {
+    flex-direction: column;         /* Stack elements vertically */
+    text-align: center;             /* Center-align content */
+    padding: 2rem 5%;               /* Reduced padding */
+    min-height: auto;               /* Remove minimum height constraint */
+    gap: 1.5rem;                    /* Reduced gap */
+  }
+  
+  .heroText {
+    max-width: 100%;                /* Full width when stacked */
+    order: 1;                       /* Text comes first */
+  }
+  
+  .heroImage {
+    max-width: 80%;                 /* Larger image on tablets */
+    order: 2;                       /* Image comes second */
+  }
+  
+  .mealPlansHeader {
+    flex-direction: column;         /* Stack header elements */
+    align-items: flex-start;        /* Left-align when stacked */
+    text-align: center;             /* Center-align text */
+  }
+  
   .cards {
-    flex-wrap: nowrap;         /* Keep in one row on large screens */
+    flex-direction: column;         /* Stack cards vertically */
+    align-items: center;            /* Center cards */
+  }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 480px) {
+  .app {
+    margin-top: 55px;               /* Account for mobile navbar */
+  }
+  
+  .hero {
+    padding: 1.5rem 4%;             /* Reduced padding for mobile */
+    gap: 1rem;                      /* Smaller gap */
+  }
+  
+  .heroText h1 {
+    font-size: clamp(2.5rem, 10vw, 4rem); /* Adjusted for mobile */
+    margin-bottom: 1rem;            /* Reduced margin */
+  }
+  
+  .heroText p {
+    font-size: 1rem;                /* Fixed size for mobile */
+    margin-bottom: 1.5rem;          /* Reduced margin */
+  }
+  
+  .heroImage {
+    max-width: 90%;                 /* Larger image on mobile */
+  }
+  
+  .banner {
+    padding: 2rem 4%;               /* Reduced padding */
+  }
+  
+  .mealPlans {
+    padding: 2rem 4%;               /* Reduced padding */
+  }
+  
+  .mealPlansHeader {
+    text-align: center;             /* Center everything on mobile */
+    align-items: center;            /* Center-align items */
+  }
+  
+  .logoInline img {
+    height: 1.5rem;                 /* Smaller logo on mobile */
   }
 }
