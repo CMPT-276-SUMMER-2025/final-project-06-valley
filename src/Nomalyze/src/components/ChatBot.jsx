@@ -4,7 +4,7 @@ import styles from '../styles/ChatBot.module.css';
 import aiAvatar from '../assets/ChatBot/ai-avatar.png';
 import { getApiKey } from "../utils/api";
 
-const ChatBot = (mealPlan="") => {
+const ChatBot = ({mealPlan = ""}) => {
 
     const [isOpen, setIsOpen] = useState(false);
     const [isClosing, setIsClosing] = useState(false);
@@ -88,9 +88,12 @@ const ChatBot = (mealPlan="") => {
     }, [isOpen, savedScrollPosition]);
 
     // Retrieving the current meal plan information
-    if ({mealPlan} != "") {
-        
-    }
+    const allMealPlansJSON = localStorage.getItem("MealPlans");
+    const allMealPlans = allMealPlansJSON ? JSON.parse(allMealPlansJSON) : {};
+    const mealData = JSON.stringify(allMealPlans[mealPlan], null, 2)
+
+
+    console.log("mealPlan:", mealPlan);
 
     const handleSendMessage = async () => {
         if (!inputMessage.trim() || isLoading) return;
@@ -131,6 +134,11 @@ const ChatBot = (mealPlan="") => {
 
             Rules:
             - If user asks about nutrition/food/health: provide practical advice (max 100 words)
+            - If user asks for feedback on their current meal plan or something similar: 
+                - refer to the provided meal plan data and offer specific, constructive input (e.g., balance, variety, or nutritional improvement tips) 
+                - if th data is null, respond and tell the user that there are no meals logged and ask about their goals so that you can provide them with some suggestions
+                - you can also ask them what their personal goal and what they want to achieve with the meal plan they created to gain more insight
+                - max 200 words
             - If user just says hello: respond warmly and briefly (max 20 words)
             - Be friendly and conversational
             - Be concise and specific - no disclaimers, warnings, or limitations
@@ -138,7 +146,8 @@ const ChatBot = (mealPlan="") => {
             - Do NOT use code blocks, backticks, or markdown syntax in your response
             - Just give a direct, natural response
 
-            User message: "${currentInput}"`;
+            User message: "${currentInput}"
+            Provided meal plan data: "${mealData}"`;
 
             const result = await model.generateContent(prompt);
             

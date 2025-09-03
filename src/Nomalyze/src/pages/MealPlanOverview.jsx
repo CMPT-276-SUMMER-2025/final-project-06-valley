@@ -108,7 +108,7 @@ const MealPlanOverview = () => {
       <div className={styles.footer}>
         <Footer beigeBG={true} />
       </div>
-      <ChatBot />
+      <ChatBot mealPlan={mealPlanName}/>
     </div>
   );
 };
