@@ -9,6 +9,7 @@ import scanBarcodeCard from '/src/assets/Home/scanBarcodeCard.png';
 import viewMacroCard from '/src/assets/Home/viewMacroCard.png';
 import InfoCard from '../components/InfoCard';
 import Footer from '../components/Footer.jsx';
+import ChatBot from "../components/ChatBot";
 
 /**
  * Home Component
@@ -121,6 +122,7 @@ function Home(){
             
             {/* Footer with beige background theme */}
             <Footer beigeBG={true}/>
+            <ChatBot />
         </div>
     );
 }
