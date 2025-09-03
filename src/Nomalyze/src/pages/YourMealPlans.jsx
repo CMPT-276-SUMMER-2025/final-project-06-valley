@@ -9,6 +9,7 @@ import Button from "../components/Button";
 import Rename from "../components/RenameMealPlan";
 import Footer from '../components/Footer.jsx';
 import MealGenerator from "../components/MealGenerator";
+import ChatBot from "../components/ChatBot";
 
 /**
  * YourMealPlans Component
@@ -245,6 +246,7 @@ export default function YourMealPlans() {
             <div className={styles.footer}>
                 <Footer beigeBG={true} />
             </div>
+            <ChatBot />
         </div>
 
     )

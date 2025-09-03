@@ -4,7 +4,7 @@ import styles from '../styles/ChatBot.module.css';
 import aiAvatar from '../assets/ChatBot/ai-avatar.png';
 import { getApiKey } from "../utils/api";
 
-const ChatBot = () => {
+const ChatBot = (mealPlan="") => {
 
     const [isOpen, setIsOpen] = useState(false);
     const [isClosing, setIsClosing] = useState(false);
@@ -86,6 +86,11 @@ const ChatBot = () => {
             }, 100);
         }
     }, [isOpen, savedScrollPosition]);
+
+    // Retrieving the current meal plan information
+    if ({mealPlan} != "") {
+        
+    }
 
     const handleSendMessage = async () => {
         if (!inputMessage.trim() || isLoading) return;

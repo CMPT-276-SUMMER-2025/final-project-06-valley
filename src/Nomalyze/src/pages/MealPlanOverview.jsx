@@ -4,6 +4,7 @@ import Footer from '../components/Footer.jsx'
 import React, { useState } from "react";
 import MealSection from "../components/MealSection";
 import NutritionPieChart from "../components/PieChart";
+import ChatBot from "../components/ChatBot";
 import { useLocation } from "react-router-dom";
 
 /**
@@ -107,6 +108,7 @@ const MealPlanOverview = () => {
       <div className={styles.footer}>
         <Footer beigeBG={true} />
       </div>
+      <ChatBot />
     </div>
   );
 };

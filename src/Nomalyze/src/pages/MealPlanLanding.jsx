@@ -5,6 +5,7 @@ import CreateMealPlan from "../components/CreateMealPlanButton"
 import ViewMealPic from "../assets/MealPlanLanding/ViewMealPlan.png"
 import NewMealPic from "../assets/MealPlanLanding/NewMealPlan.png"
 import Footer from '../components/Footer.jsx'
+import ChatBot from "../components/ChatBot";
 
 /**
  * MealPlanMain Component
@@ -84,6 +85,7 @@ export default function MealPLanMain () {
             <div className={styles.footer}>
                 <Footer beigeBG={true}/>
             </div>
+            <ChatBot />
         </>
     )
 }

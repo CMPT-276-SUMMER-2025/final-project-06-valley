@@ -8,6 +8,7 @@ import people from '../assets/About/About-page-people.png'
 import styles from '../styles/About.module.css'
 import Why from '../assets/About/Why.txt?raw' // Import text file as raw string
 import Footer from '../components/Footer.jsx'
+import ChatBot from "../components/ChatBot";
 
 /**
  * AboutPage Component
@@ -87,6 +88,7 @@ export default function AboutPage()
 
             {/* Footer component with green background theme */}
             <Footer beigeBG={false} className={styles.foot}/>
+            <ChatBot />
         </div>
     )
 }

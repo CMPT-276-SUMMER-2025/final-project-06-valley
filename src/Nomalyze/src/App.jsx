@@ -23,7 +23,6 @@ function App() {
           <Route path="/your-meal-plans" element={<YourMealPlans/>}/>
           <Route path="/meal-plan/:name" element={<MealPlanOverview/>}/>
         </Routes>
-        <ChatBot />
       </BrowserRouter>
     </div>
   )
